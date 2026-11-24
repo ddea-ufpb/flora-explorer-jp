@@ -1,0 +1,27 @@
+{
+  "fonte": "GBIF — Global Biodiversity Information Facility, Occurrence API",
+  "url": "https://api.gbif.org/v1/occurrence/search",
+  "parametros": {
+    "taxonKey": "6",
+    "decimalLatitude": "-7.25,-7.05",
+    "decimalLongitude": "-34.98,-34.79",
+    "hasCoordinate": "true",
+    "hasGeospatialIssue": "false"
+  },
+  "pagina": 300,
+  "intervalo_s": 1.0,
+  "baixado_em": "2026-12-01T17:16:33+00:00",
+  "total_informado": 7746,
+  "registros_gravados": 7746,
+  "termos": "https://www.gbif.org/terms — licença por registro (campo `license`)",
+  "campos_removidos_antes_de_gravar": [
+    "recordedBy",
+    "recordedByIDs",
+    "identifiedBy",
+    "identifiedByIDs",
+    "rightsHolder",
+    "http://unknown.org/recordEnteredBy",
+    "media",
+    "extensions"
+  ]
+}
