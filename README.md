@@ -3,8 +3,9 @@
 Exploração urbana com propósito: fotografar a flora de João Pessoa, identificar a espécie e
 transformar o resultado em catálogo coletivo e mapa de incidência.
 
-> **Status:** repositório recém-criado. Nenhuma linha de aplicação escrita. Este README existe para
-> receber os artefatos que alimentam o `/paul:init` de cada módulo.
+> **Status:** a aplicação ainda não começou. Os módulos `catalogo` e `mapa` já têm os dados de referência do
+> Trabalho 2 (coleta, enriquecimento com modelo local e carga). Este README também recebe os artefatos que
+> alimentam o `/paul:init` de cada módulo.
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
@@ -50,8 +51,8 @@ concorrente, desempenho medido e testes — os cinco, sozinho.
 |---|---|---|---|
 | 1 | `captura` | *a definir* | Recebe foto geolocalizada, valida, comprime, enfileira e persiste o registro |
 | 2 | `identificacao` | *a definir* | Consulta o identificador, aplica limiar de confiança e guarda o resultado com a evidência |
-| 3 | `catalogo` | *a definir* | Catálogo pessoal e coletivo, missões, pontuação e progressão |
-| 4 | `mapa` | *a definir* | Consultas geoespaciais, incidência por espécie e painel do gestor |
+| 3 | `catalogo` | Lucas Gabriel | Catálogo pessoal e coletivo, missões, pontuação e progressão |
+| 4 | `mapa` | Deivily Breno | Consultas geoespaciais, incidência por espécie e painel do gestor |
 
 **Contrato principal:** o registro de observação — foto, coordenada, espécie sugerida e confiança.
 Captura publica; identificação enriquece; catálogo e mapa leem.
@@ -72,19 +73,33 @@ pessoa passando. A coordenada exata de um registro é, na prática, um endereço
 
 **Dados:** gerados pelos usuários, com enriquecimento opcional de base botânica pública.
 
+## Dados de referência (Trabalho 2)
+
+Cada módulo coletou uma fonte pública, enriqueceu com um modelo local e entrega um seed para o próprio banco.
+Detalhes, medições e limites no relatório de cada módulo.
+
+| Módulo | Fonte | O que entrega | Relatório |
+|---|---|---|---|
+| `catalogo` | Flora e Funga do Brasil (REFLORA), espécies com ocorrência na PB | `especie_catalogo` (nome aceito, nome popular, família, bioma, origem) e a tabela proposta `especie_nome_popular` (nome popular → espécie) | [`modulos/catalogo/enriquecimento/RELATORIO.md`](modulos/catalogo/enriquecimento/RELATORIO.md) |
+| `mapa` | GBIF, ocorrências georreferenciadas de plantas em João Pessoa | `ocorrencia_referencia` (4.573 ocorrências em células de 250 m) e `especie_equivalencia` (nomes que são a mesma espécie) | [`modulos/mapa/enriquecimento/RELATORIO.md`](modulos/mapa/enriquecimento/RELATORIO.md) |
+
 ## Estrutura do repositório
 
 ```
 flora-explorer-jp/
 ├── README.md              # este arquivo — brief do projeto
-├── CONTRATOS.md           # FI-02: módulos, contratos e duplos
+├── CONTRATOS.md           # FI-02: módulos, contratos e duplos (ainda não criado)
 ├── modulos/
 │   ├── captura/        .paul/
 │   ├── identificacao/  .paul/
-│   ├── catalogo/       .paul/
-│   └── mapa/           .paul/
+│   ├── catalogo/       .paul/  FONTE.md  coleta/  enriquecimento/
+│   └── mapa/           .paul/  FONTE.md  coleta/  enriquecimento/
 └── .gitignore             # .claude/ fora do versionamento
 ```
+
+Em `catalogo` e `mapa`: `coleta/` tem o coletor, o bruto datado, o corpus, os descartes e as regras de
+normalização. `enriquecimento/` tem o enriquecedor com modelo local, as especificações, o gabarito, as
+execuções medidas, o `dados.jsonl`, o `ESQUEMA.md`, o script de carga com os seeds e o relatório.
 
 ## Artefatos de entrada do `/paul:init`
 
