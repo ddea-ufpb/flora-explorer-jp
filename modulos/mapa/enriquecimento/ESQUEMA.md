@@ -45,7 +45,9 @@ Camada de referência do mapa (base botânica pública, não registros de usuár
 ## Tabela `especie_equivalencia` (seed/especie_equivalencia.sql)
 
 Quais binômios contam como a mesma espécie na incidência por célula (R01/R02, `GET /ocorrencias/celulas`).
-**Só entram** decisões por regra ou do modelo com `confianca = alta`. O resto vai para `seed/revisao_pendente.jsonl`.
+**Só entram** as decisões por regra (os dois nomes no catálogo REFLORA da PB). Toda decisão do modelo vai para
+`seed/revisao_pendente.jsonl`, com `mesma_especie`, `confianca` e `justificativa` para quem revisar
+(motivo medido: RELATORIO.md §11).
 
 | Coluna | Tipo | Restrição | Significado |
 |---|---|---|---|

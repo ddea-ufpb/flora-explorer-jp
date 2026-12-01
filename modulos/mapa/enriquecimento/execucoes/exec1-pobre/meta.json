@@ -1,0 +1,27 @@
+{
+  "rodada": "exec1-pobre",
+  "spec": "pobre",
+  "itens": "gabarito",
+  "n_itens": 40,
+  "modelo": "qwen3:1.7b",
+  "digest_modelo": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "temperature": 0,
+  "seed": 42,
+  "think": false,
+  "max_passos": 8,
+  "sha256_spec": {
+    "pobre.json": "c1dda0719cf40d82db5417e3cb67ab6e7ad912b95b6047fffef271a2acdd19fc"
+  },
+  "git_commit": "8d654532405f78a4fef9381198124b3a74e86103",
+  "maquina": {
+    "so": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+    "nucleos": 6,
+    "ram_gb": 15.6,
+    "gpu": "nenhuma (máquina virtual, adaptador VMware SVGA II; inferência só em CPU)"
+  },
+  "inicio": "2026-12-01T15:03:59",
+  "observacao": "temperature 0 e seed fixa; mesmo assim a saída pode variar entre rodadas (threads/CPU).",
+  "fim": "2026-12-01T15:20:20",
+  "tempo_total_s": 980.5
+}

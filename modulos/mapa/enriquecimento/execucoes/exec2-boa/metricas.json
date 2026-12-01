@@ -1,0 +1,177 @@
+{
+  "rodada": "exec2-boa",
+  "spec": "boa",
+  "modelo": "qwen3:1.7b",
+  "digest_modelo": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "n_itens": 40,
+  "formato_valido": 40,
+  "acuracia": 0.575,
+  "acertos": 23,
+  "tempo_total_s": 1090.7,
+  "passos_por_item": 2.08,
+  "nao_resolvidos": 0,
+  "chamadas_invalidas": 0,
+  "itens_que_usaram": {
+    "consultar_catalogo": 40,
+    "consultar_gbif": 3,
+    "registrar": 40
+  },
+  "confianca_declarada": {
+    "media": 12,
+    "alta": 26,
+    "baixa": 2
+  },
+  "matriz": {
+    "sim": {
+      "nao": 5,
+      "sim": 20,
+      "indeterminado": 4
+    },
+    "nao": {
+      "sim": 6,
+      "indeterminado": 1,
+      "nao": 3
+    },
+    "indeterminado": {
+      "nao": 1
+    }
+  },
+  "erros": [
+    {
+      "id": "par-0006",
+      "texto": "Aeschynomene viscidula × Ctenodon viscidulus",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0015",
+      "texto": "Bauhinia outimouta × Phanera outimouta",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0025",
+      "texto": "Buchenavia capitata × Terminalia tetraphylla",
+      "gabarito": "sim",
+      "modelo": "indeterminado",
+      "confianca": "media",
+      "justificativa": "As duas ocorrências foram analisadas com base nas regras de desempate do REFLORA e do GBIF. Embora ambos os nomes estejam fora do catálogo REFLORA da PB, o GBIF apresentou opiniões semelhantes. A falta de ligação entre os nomes por parte do REFLORA e a indeterminação nas regras de desempate resultaram na confiança média."
+    },
+    {
+      "id": "par-0026",
+      "texto": "Buchenavia tetraphylla × Terminalia tetraphylla",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0058",
+      "texto": "Clitoria cajanifolia × Clitoria laurifolia",
+      "gabarito": "sim",
+      "modelo": "indeterminado",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0081",
+      "texto": "Denscantia cymosa × Oldenlandia corymbosa var. corymbosa",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0088",
+      "texto": "Dorstenia pernambucana × Dorstenia tubicina",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0092",
+      "texto": "Eleutheranthera ruderalis × Porophyllum ruderale",
+      "gabarito": "nao",
+      "modelo": "indeterminado",
+      "confianca": "baixa",
+      "justificativa": "Nenhuma das regras de desempate se aplica, pois ambos os nomes estão fora do catálogo REFLORA da PB e não há decisão de fonte confiável (REFLORA ou GBIF) que os unifique."
+    },
+    {
+      "id": "par-0093",
+      "texto": "Emilia sagittata × Pluchea sagittata",
+      "gabarito": "indeterminado",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0094",
+      "texto": "Eriotheca macrophylla × Luehea ochrophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "REFLORA liga os dois nomes, pois o catálogo REFLORA da PB dá o mesmo nome aceito para ambas as ocorrências, mesmo que um seja sinônimo do outro. A ligação é feita por meio de nomes aceitos diferentes, conforme as regras de desempate do REFLORA."
+    },
+    {
+      "id": "par-0096",
+      "texto": "Euphorbia cyathophora × Euphorbia heterophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "REFLORA liga os dois nomes, indicando que são a mesma espécie. A ligação é confirmada pela presença do mesmo nome aceito para ambos na lista de sinônimos do catálogo REFLORA da PB."
+    },
+    {
+      "id": "par-0098",
+      "texto": "Gymnanthemum amygdalinum × Vernonia condensata",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0127",
+      "texto": "Panicum milleflorum × Rugoloa pilosa",
+      "gabarito": "sim",
+      "modelo": "indeterminado",
+      "confianca": "baixa",
+      "justificativa": "Nenhuma das regras de desempate se aplica, pois ambos os nomes estão fora do catálogo REFLORA da PB e não há decisão de uma fonte taxonômica (REFLORA ou GBIF) que ligue ou separe os nomes. A falta de decisão de fontes confere confiança baixa."
+    },
+    {
+      "id": "par-0139",
+      "texto": "Psychotria barbiflora × Psychotria hoffmannseggiana",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0158",
+      "texto": "Tilesia baccata × Wulffia baccata",
+      "gabarito": "sim",
+      "modelo": "indeterminado",
+      "confianca": "media",
+      "justificativa": "As duas ocorrências são nomeadas com nomes científicos diferentes, mas não há evidência de que sejam espécies diferentes. O REFLORA não liga os nomes, e o GBIF não os juntou. As regras de desempate não se aplicaram devido à falta de correspondência entre os nomes em relação a gênero, família ou sinônimos. Portanto, a decisão é indeterminada com confiança média."
+    },
+    {
+      "id": "par-0161",
+      "texto": "Trema micranthum × Trema mollis",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": ""
+    },
+    {
+      "id": "par-0162",
+      "texto": "Trigonia fasciculata × Trigonia nivea",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": ""
+    }
+  ]
+}

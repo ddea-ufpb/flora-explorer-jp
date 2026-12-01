@@ -1,0 +1,116 @@
+{
+  "rodada": "exec3-boa-gemma",
+  "spec": "boa",
+  "modelo": "gemma4:e2b",
+  "digest_modelo": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+  "n_itens": 40,
+  "formato_valido": 40,
+  "acuracia": 0.75,
+  "acertos": 30,
+  "tempo_total_s": 1214.8,
+  "passos_por_item": 4.95,
+  "nao_resolvidos": 0,
+  "chamadas_invalidas": 0,
+  "itens_que_usaram": {
+    "consultar_catalogo": 40,
+    "consultar_gbif": 40,
+    "registrar": 40
+  },
+  "confianca_declarada": {
+    "alta": 34,
+    "media": 6
+  },
+  "matriz": {
+    "sim": {
+      "sim": 29
+    },
+    "nao": {
+      "sim": 10
+    },
+    "indeterminado": {
+      "indeterminado": 1
+    }
+  },
+  "erros": [
+    {
+      "id": "par-0081",
+      "texto": "Denscantia cymosa × Oldenlandia corymbosa var. corymbosa",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O GBIF liga os dois nomes, pois ambos são aceitos e pertencem à mesma família (Rubiaceae), o que sugere que são a mesma espécie."
+    },
+    {
+      "id": "par-0088",
+      "texto": "Dorstenia pernambucana × Dorstenia tubicina",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "media",
+      "justificativa": "Só o GBIF liga, pois ambos os nomes têm o mesmo nome aceito no GBIF (Dorstenia brasiliensis Lam.), o que resulta em confiança média."
+    },
+    {
+      "id": "par-0092",
+      "texto": "Eleutheranthera ruderalis × Porophyllum ruderale",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "media",
+      "justificativa": "Só o GBIF liga, pois ambos os nomes estão fora do catálogo REFLORA da PB, mas o GBIF atribui a mesma espécie aceita para ambos."
+    },
+    {
+      "id": "par-0094",
+      "texto": "Eriotheca macrophylla × Luehea ochrophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O REFLORA liga os dois nomes, pois o primeiro nome é aceito e o segundo está listado como sinônimo ou relacionado, e o GBIF confirma a mesma espécie aceita."
+    },
+    {
+      "id": "par-0095",
+      "texto": "Eriotheca macrophylla × Pavonia malacophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O REFLORA liga os dois nomes, indicando que são a mesma espécie, conforme a regra 2 do desempate."
+    },
+    {
+      "id": "par-0096",
+      "texto": "Euphorbia cyathophora × Euphorbia heterophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "media",
+      "justificativa": "O GBIF liga os dois nomes, indicando que 'Euphorbia cyathophora' é um sinônimo de 'Euphorbia heterophylla'."
+    },
+    {
+      "id": "par-0122",
+      "texto": "Olyra latifolia × Oryza latifolia",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "REFLORA liga os dois nomes, pois um é aceito e o outro é um sinônimo ou está relacionado, e a regra 2 do desempate foi aplicada."
+    },
+    {
+      "id": "par-0129",
+      "texto": "Parkia pendula × Senna pendula",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O REFLORA liga os dois nomes, indicando que são a mesma espécie."
+    },
+    {
+      "id": "par-0161",
+      "texto": "Trema micranthum × Trema mollis",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O GBIF liga os dois nomes, pois o nome 'Trema mollis' é listado como sinônimo de 'Trema micranthum' no GBIF."
+    },
+    {
+      "id": "par-0162",
+      "texto": "Trigonia fasciculata × Trigonia nivea",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "O GBIF liga os dois nomes, indicando que 'Trigonia fasciculata' é um sinônimo de 'Trigonia nivea' no GBIF."
+    }
+  ]
+}

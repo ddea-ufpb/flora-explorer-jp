@@ -1,0 +1,225 @@
+{
+  "rodada": "exec1-pobre",
+  "spec": "pobre",
+  "modelo": "qwen3:1.7b",
+  "digest_modelo": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "n_itens": 40,
+  "formato_valido": 39,
+  "acuracia": 0.425,
+  "acertos": 17,
+  "tempo_total_s": 980.5,
+  "passos_por_item": 3.17,
+  "nao_resolvidos": 1,
+  "chamadas_invalidas": 0,
+  "itens_que_usaram": {
+    "buscar_semelhante": 40,
+    "consultar_gbif": 1,
+    "registrar": 39
+  },
+  "confianca_declarada": {
+    "alta": 23,
+    "baixa": 14,
+    "null": 1,
+    "media": 2
+  },
+  "matriz": {
+    "sim": {
+      "nao": 17,
+      "sim": 11,
+      "nao_resolvido": 1
+    },
+    "nao": {
+      "nao": 6,
+      "sim": 4
+    },
+    "indeterminado": {
+      "nao": 1
+    }
+  },
+  "erros": [
+    {
+      "id": "par-0006",
+      "texto": "Aeschynomene viscidula × Ctenodon viscidulus",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A ocorrência Aeschynomene viscidula é semelhante a Aeschynomene incana e Aeschynomene rudis, que são sinônimos ou espécies aceitas. No entanto, a ocorrência Ctenodon viscidulus não foi encontrada como uma espécie semelhante na base de dados consultada."
+    },
+    {
+      "id": "par-0013",
+      "texto": "Asemeia violacea × Polygala violacea",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A busca por 'violacea' no catálogo não retornou nenhuma ocorrência semelhante, indicando que as ocorrências A e B podem ser de espécies diferentes."
+    },
+    {
+      "id": "par-0015",
+      "texto": "Bauhinia outimouta × Phanera outimouta",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A análise das ocorrências mostra que ambas as espécies, Bauhinia outimouta Aubl. e Phanera outimouta (Aubl.) L.P.Queiroz, não são da mesma espécie. A confiança na classificação é baixa, pois não há evidências claras ou consistentes que as vinculem a uma mesma espécie."
+    },
+    {
+      "id": "par-0016",
+      "texto": "Bauhinia outimouta × Schnella outimouta",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A busca por 'outimouta' no catálogo não retornou nenhuma espécie semelhante, indicando que as ocorrências A e B não são da mesma espécie."
+    },
+    {
+      "id": "par-0026",
+      "texto": "Buchenavia tetraphylla × Terminalia tetraphylla",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "similaridade em nomes, mas espécies diferentes"
+    },
+    {
+      "id": "par-0045",
+      "texto": "Celosia argentea × Celosia argentea var. argentea",
+      "gabarito": "sim",
+      "modelo": "nao_resolvido",
+      "confianca": null,
+      "justificativa": null
+    },
+    {
+      "id": "par-0058",
+      "texto": "Clitoria cajanifolia × Clitoria laurifolia",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A busca por nomes semelhantes indicou que 'Clitoria laurifolia' pode ser um sinonimo de 'Pouteria laurifolia' ou 'Coffea laurifolia', o que sugere que a ocorrência não é uma espécie distintiva."
+    },
+    {
+      "id": "par-0066",
+      "texto": "Cordia monosperma × Cordia polycephala",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A ocorrência Cordia polycephala é semelhante a Parkia platycephala (status: aceito) e a Albizia polycephala (status: sinonimo), indicando que ela não é uma ocorrência da mesma espécie."
+    },
+    {
+      "id": "par-0067",
+      "texto": "Cordia monosperma × Varronia polycephala",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A busca semelhante no catálogo revelou que 'Varronia polycephala' pode ser confundida com 'Parkia platycephala' ou 'Albizia polycephala', mas não com 'Cordia monosperma'. Portanto, as duas ocorrências são de espécies diferentes."
+    },
+    {
+      "id": "par-0076",
+      "texto": "Cyperus obtusatus × Kyllinga rigida",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A ocorrência 'Kyllinga rigida Baldwin' é um sinonimo de 'Gymnanthes klotzschiana' ou 'Microdesmia rigida', portanto, não é da mesma espécie que 'Cyperus obtusatus'."
+    },
+    {
+      "id": "par-0077",
+      "texto": "Cyperus obtusatus × Kyllinga vaginata",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A busca por nomes semelhantes no catálogo não encontrou nenhuma ocorrência semelhante a Cyperus obtusatus. Portanto, as duas ocorrências são diferentes."
+    },
+    {
+      "id": "par-0089",
+      "texto": "Duranta erecta × Duranta repens",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "Não há evidências suficientes no catálogo para confirmar que as ocorrências 'Duranta erecta L.' e 'Duranta repens L.' sejam da mesma espécie."
+    },
+    {
+      "id": "par-0093",
+      "texto": "Emilia sagittata × Pluchea sagittata",
+      "gabarito": "indeterminado",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "Não há evidência suficiente para considerar que as duas ocorrências sejam da mesma espécie."
+    },
+    {
+      "id": "par-0095",
+      "texto": "Eriotheca macrophylla × Pavonia malacophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "As duas ocorrências são sinônimos de espécies diferentes, mas a ocorrência Pavonia malacophylla é um sinônimo de Durandia macrophylla e Xiphidium caeruleum, enquanto a ocorrência Eriotheca macrophylla é um sinônimo de Nicotiana macrophylla e Dalbergia macrophylla. Portanto, as duas ocorrências são da mesma espécie."
+    },
+    {
+      "id": "par-0096",
+      "texto": "Euphorbia cyathophora × Euphorbia heterophylla",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "Ambas são sinônimos, conforme registrado no catálogo."
+    },
+    {
+      "id": "par-0112",
+      "texto": "Lawsonia alba × Lawsonia inermis",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "Não há evidências claras no catálogo que as identifiquem como a mesma espécie."
+    },
+    {
+      "id": "par-0122",
+      "texto": "Olyra latifolia × Oryza latifolia",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "Ambas as ocorrências são registros aceitos no catálogo e pertencem à mesma espécie botânica."
+    },
+    {
+      "id": "par-0127",
+      "texto": "Panicum milleflorum × Rugoloa pilosa",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "alta",
+      "justificativa": "A ocorrência Rugoloa pilosa (Sw.) Zuloaga é considerada um sinonimo de Poa pilosa (Sw.) Zuloaga, que é uma espécie diferente."
+    },
+    {
+      "id": "par-0138",
+      "texto": "Polygala trichosperma × Senega trichosperma",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A busca por 'trichosperma' retornou um resultado vazio no catálogo, indicando que não há evidência suficiente para confirmar que as ocorrências são da mesma espécie."
+    },
+    {
+      "id": "par-0139",
+      "texto": "Psychotria barbiflora × Psychotria hoffmannseggiana",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "media",
+      "justificativa": "A ocorrência Psychotria barbiflora DC. é um sinonimo de Psychotria carthagenensis, enquanto a ocorrência Psychotria hoffmannseggiana (Willd. ex Schult.) Müll.Arg. não foi encontrada no catálogo com a mesma confiança."
+    },
+    {
+      "id": "par-0156",
+      "texto": "Talinum racemosum × Talinum triangulare",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A busca por nomes semelhantes não encontrou registros similares no catálogo, o que sugere que as ocorrências são diferentes."
+    },
+    {
+      "id": "par-0158",
+      "texto": "Tilesia baccata × Wulffia baccata",
+      "gabarito": "sim",
+      "modelo": "nao",
+      "confianca": "baixa",
+      "justificativa": "A busca por nomes semelhantes no catálogo não retornou nenhuma coincidência, o que sugere que as duas ocorrências são espécies distintas. A confiança na classificação é baixa devido à insuficiência de evidências disponíveis."
+    },
+    {
+      "id": "par-0162",
+      "texto": "Trigonia fasciculata × Trigonia nivea",
+      "gabarito": "nao",
+      "modelo": "sim",
+      "confianca": "alta",
+      "justificativa": "Ambas as ocorrências pertencem ao mesmo gênero, Trigonia, e seus nomes científicos são registrados de forma confiável em registros botânicos da região de João Pessoa."
+    }
+  ]
+}

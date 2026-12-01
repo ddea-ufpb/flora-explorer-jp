@@ -7,8 +7,10 @@ Lê coleta/corpus.jsonl e dados.jsonl e gera, em seed/:
   especie_equivalencia.sql       pares "mesma espécie?" que entram sem revisão. Idempotente.
   revisao_pendente.jsonl         o que NÃO entra sem revisão humana (ver ENTRA abaixo)
 
-Regra de entrada (decidida pela medição, ver RELATORIO.md §10): só entra decisão por regra
-(catálogo REFLORA) ou do modelo com confianca "alta". O resto vai para revisão.
+Regra de entrada (decidida pela medição, ver RELATORIO.md §11): só entra sem revisão o que a regra
+decidiu (os dois nomes no catálogo REFLORA da PB). Toda decisão do modelo vai para revisão: no gabarito,
+a confiança "alta" só aparece junto com "sim" e acerta 20/26 (77%), perto da taxa de "sim" do próprio
+gabarito (72,5%) — não serve de filtro, e uma fusão errada junta duas espécies no mapa.
 
 Uso:
   python3 carregar.py                     # gera os .sql
@@ -32,7 +34,7 @@ SRID = 31985  # SIRGAS 2000 / UTM zona 25S (ADR-0003)
 
 
 def ENTRA(d: dict) -> bool:
-    return d["mesma_especie"] in ("sim", "nao") and (d["metodo"] == "regra" or d["confianca"] == "alta")
+    return d["metodo"] == "regra" and d["mesma_especie"] in ("sim", "nao")
 
 
 def _jsonl(p: Path) -> list[dict]:
