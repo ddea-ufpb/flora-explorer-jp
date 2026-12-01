@@ -1,0 +1,11 @@
+{
+  "nome": "pobre",
+  "arquivo_regras": null,
+  "sistema": "Você compara dois nomes científicos de plantas registradas em João Pessoa. Use as ferramentas e registre a resposta.",
+  "descricoes": {
+    "consultar_catalogo": "Consulta um nome no catálogo de espécies.",
+    "consultar_gbif": "Consulta um nome no GBIF.",
+    "buscar_semelhante": "Busca nomes parecidos no catálogo.",
+    "registrar": "Registra a resposta."
+  }
+}
