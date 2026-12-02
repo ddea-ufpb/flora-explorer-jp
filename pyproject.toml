@@ -16,7 +16,7 @@ members = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "httpx"]
+dev = ["pytest", "ruff", "httpx", "psycopg[binary]"]
 
 [tool.ruff]
 target-version = "py312"

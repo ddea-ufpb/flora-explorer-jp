@@ -17,6 +17,31 @@ jobs:
       fail-fast: false
       matrix:
         modulo: [captura, identificacao, catalogo, mapa]
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-postgres
+          POSTGRES_DB: flora
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d flora"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    # Senhas só deste container efêmero de CI; não são segredo e não valem fora dele.
+    env:
+      PGHOST: localhost
+      PGPASSWORD: ci-postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: flora
+      DB_SENHA_CAPTURA: ci-captura
+      DB_SENHA_IDENTIFICACAO: ci-identificacao
+      DB_SENHA_CATALOGO: ci-catalogo
+      DB_SENHA_MAPA: ci-mapa
+      DATABASE_URL: postgresql://postgres:ci-postgres@localhost:5432/flora
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +57,16 @@ jobs:
 
       - name: Formatação
         run: uv run ruff format --check modulos/${{ matrix.modulo }}
+
+      - name: Banco - schemas e papéis
+        run: bash infra/db/init/20_schemas_e_papeis.sh
+
+      - name: Banco - migrações do módulo
+        run: uv run python infra/db/migrar.py --modulo ${{ matrix.modulo }}
+
+      - name: Banco - seeds do Trabalho 2
+        if: matrix.modulo == 'catalogo' || matrix.modulo == 'mapa'
+        run: uv run python infra/db/carregar_seeds.py --modulo ${{ matrix.modulo }}
 
       - name: Testes
         run: uv run --package flora-${{ matrix.modulo }} pytest modulos/${{ matrix.modulo }}/tests

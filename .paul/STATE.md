@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 5 (Fundação) — In progress (1 of 3 plans complete)
-Plan: 01-01 complete
-Status: Loop closed, ready for next PLAN (01-02)
-Last activity: 2026-12-02 16:49 — UNIFY 01-01 (SUMMARY criado, PR #2 verde)
+Phase: 1 of 5 (Fundação) — Planning (1 of 3 plans complete)
+Plan: 01-02 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-02 16:54 — Created .paul/phases/01-fundacao/01-02-PLAN.md
 
 Progress:
 - Milestone: [█░░░░░░░░░] 7%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -54,10 +54,10 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-02 16:49
-Stopped at: Plan 01-01 complete (loop closed)
-Next action: /paul:plan para 01-02 (Postgres/PostGIS, schemas com restrições, seeds)
-Resume file: .paul/phases/01-fundacao/01-01-SUMMARY.md
+Last session: 2026-12-02 16:54
+Stopped at: Plan 01-02 created
+Next action: Review and approve plan, then run /paul:apply .paul/phases/01-fundacao/01-02-PLAN.md
+Resume file: .paul/phases/01-fundacao/01-02-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

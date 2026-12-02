@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: flora
+      DB_SENHA_CAPTURA: ${DB_SENHA_CAPTURA:?defina no .env}
+      DB_SENHA_IDENTIFICACAO: ${DB_SENHA_IDENTIFICACAO:?defina no .env}
+      DB_SENHA_CATALOGO: ${DB_SENHA_CATALOGO:?defina no .env}
+      DB_SENHA_MAPA: ${DB_SENHA_MAPA:?defina no .env}
+    ports:
+      - "127.0.0.1:${DB_PORTA:-5432}:5432"
+    volumes:
+      - dados_db:/var/lib/postgresql/data
+      - ./infra/db/init/20_schemas_e_papeis.sh:/docker-entrypoint-initdb.d/20_schemas_e_papeis.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d flora"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dados_db:
