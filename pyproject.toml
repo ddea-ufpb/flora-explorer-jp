@@ -28,3 +28,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["flora_captura", "flora_identificacao", "flora_catalogo", "flora_mapa"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"

@@ -109,8 +109,9 @@ código de outro: a comunicação entre eles passa pelos contratos.
 Requer [uv](https://docs.astral.sh/uv/) e Python 3.12.
 
 ```bash
-uv sync                                                   # instala o workspace
+uv sync --all-packages                                    # instala o workspace e os quatro módulos
 uv run --package flora-mapa pytest modulos/mapa/tests     # testes de um módulo
+uv run pytest                                             # testes de todos os módulos
 uv run ruff check . && uv run ruff format --check .       # lint e formatação
 uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # sobe a API (GET /saude)
 ```
