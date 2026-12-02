@@ -19,7 +19,7 @@ Phases: 0 of 5 complete
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Fundação | 3 | Planning | - |
+| 1 | Fundação | 3 | In progress (1/3) | - |
 | 2 | Captura + Identificação | TBD | Not started | - |
 | 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
 | 4 | Gamificação + Painel do gestor | TBD | Not started | - |
@@ -41,7 +41,7 @@ Phases: 0 of 5 complete
 - Deploy condicionado ao CI verde
 
 **Plans:**
-- [ ] 01-01: Scaffold dos 4 módulos + CI que falha quando deve
+- [x] 01-01: Scaffold dos 4 módulos + CI que falha quando deve
 - [ ] 01-02: Postgres/PostGIS no Compose, schemas com restrições, carga dos seeds
 - [ ] 01-03: Deploy condicionado ao CI verde (alvo a decidir)
 
@@ -75,4 +75,4 @@ Phases: 0 of 5 complete
 
 ---
 *Roadmap created: 2026-12-02*
-*Last updated: 2026-12-02*
+*Last updated: 2026-12-02 (01-01 complete)*
