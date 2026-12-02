@@ -1,0 +1,30 @@
+[project]
+name = "flora-explorer-jp"
+version = "0.0.0"
+description = "Workspace dos módulos do Flora Explorer JP"
+requires-python = ">=3.12"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "modulos/captura",
+    "modulos/identificacao",
+    "modulos/catalogo",
+    "modulos/mapa",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "httpx"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["modulos/*/coleta", "modulos/*/enriquecimento"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["flora_captura", "flora_identificacao", "flora_catalogo", "flora_mapa"]

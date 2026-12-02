@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  modulo:
+    name: modulo (${{ matrix.modulo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        modulo: [captura, identificacao, catalogo, mapa]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar dependências (lock obrigatório)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check modulos/${{ matrix.modulo }}
+
+      - name: Formatação
+        run: uv run ruff format --check modulos/${{ matrix.modulo }}
+
+      - name: Testes
+        run: uv run --package flora-${{ matrix.modulo }} pytest modulos/${{ matrix.modulo }}/tests
+
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    needs: modulo
+    if: always()
+    steps:
+      - name: Exigir sucesso de todos os módulos
+        run: |
+          if [ "${{ needs.modulo.result }}" != "success" ]; then
+            echo "Matriz de módulos terminou como: ${{ needs.modulo.result }}"
+            exit 1
+          fi

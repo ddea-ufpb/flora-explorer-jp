@@ -1,0 +1,61 @@
+---
+description: "Flora Explorer JP — current position and accumulated context"
+type: ProjectState
+about: "Flora Explorer JP"
+---
+
+# Project State
+
+## Project Reference
+
+See: .paul/PROJECT.md (updated 2026-12-02)
+
+**Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
+**Current focus:** v0.1 — Phase 1 Fundação
+
+## Current Position
+
+Milestone: v0.1 Initial Release
+Phase: 1 of 5 (Fundação) — Planning
+Plan: 01-01 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-02 15:21 — Created .paul/phases/01-fundacao/01-01-PLAN.md
+
+Progress:
+- Milestone: [░░░░░░░░░░] 0%
+- Phase 1: [░░░░░░░░░░] 0%
+
+## Loop Position
+
+Current loop state:
+```
+PLAN ──▶ APPLY ──▶ UNIFY
+  ✓        ○        ○     [Plan created, awaiting approval]
+```
+
+## Accumulated Context
+
+### Decisions
+- PAUL único na raiz do repo (não por módulo, apesar do README prever init por módulo)
+- Stack: FastAPI + PWA React + PostgreSQL/PostGIS + Docker Compose
+- Identificador configurável (Pl@ntNet, iNaturalist, outros)
+- Fatia mínima ponta a ponta antes de gamificação
+
+### Deferred Issues
+- Política de borrão/recorte de pessoa ou residência nas fotos (bloqueia exposição pública de imagem)
+- Proposta C4 (`especie_nome_popular`) aguarda aceite do grupo
+
+### Blockers/Concerns
+- Artefatos de entrada listados no README ausentes do repo: `CONTRATOS.md`, FI-01 de cada integrante, teste de independência, telas e arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`)
+- Responsáveis de `captura` e `identificacao` a definir
+- Prazo curto: 2026-12-17
+
+## Session Continuity
+
+Last session: 2026-12-02 15:21
+Stopped at: Plan 01-01 created
+Next action: Review and approve plan, then run /paul:apply .paul/phases/01-fundacao/01-01-PLAN.md
+Resume file: .paul/phases/01-fundacao/01-01-PLAN.md
+
+---
+*STATE.md — Updated after every significant action*

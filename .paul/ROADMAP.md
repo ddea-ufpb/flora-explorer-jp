@@ -1,0 +1,78 @@
+---
+description: "Flora Explorer JP — milestone and phase structure"
+type: Roadmap
+about: "Flora Explorer JP"
+---
+
+# Roadmap: Flora Explorer JP
+
+## Overview
+
+Aplicação de exploração urbana em quatro módulos independentes (`captura`, `identificacao`, `catalogo`, `mapa`): o usuário fotografa uma planta, um modelo de visão identifica a espécie com limiar de confiança, e o registro alimenta um catálogo gamificado e um mapa de incidência agregado por célula de 250 m. Caminho: fundação comum → fatia mínima (captura → identificação → catálogo/mapa/PWA) → gamificação e painel → medição e entrega. Prazo final: 2026-12-17.
+
+## Current Milestone
+**v0.1 Initial Release** (v0.1.0)
+Status: In progress
+Phases: 0 of 5 complete
+
+## Phases
+
+| Phase | Name | Plans | Status | Completed |
+|-------|------|-------|--------|-----------|
+| 1 | Fundação | 3 | Planning | - |
+| 2 | Captura + Identificação | TBD | Not started | - |
+| 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
+| 4 | Gamificação + Painel do gestor | TBD | Not started | - |
+| 5 | Medição e fechamento | TBD | Not started | - |
+
+## Phase Details
+
+### Phase 1: Fundação
+
+**Goal:** Base comum à turma: scaffold dos quatro módulos com CI que falha quando deve, banco com restrições de dados no schema e seeds do Trabalho 2 carregados, deploy que só publica com CI verde.
+**Depends on:** Nothing (first phase)
+**Research:** Unlikely (padrões conhecidos: FastAPI, GitHub Actions, PostGIS)
+**Janela:** 02–05/12
+
+**Scope:**
+- Scaffold FastAPI por módulo, workspace uv, lint + testes
+- CI GitHub Actions com prova de falha
+- Postgres + PostGIS no Docker Compose, schema por módulo com CHECK/FK/UNIQUE, carga dos seeds
+- Deploy condicionado ao CI verde
+
+**Plans:**
+- [ ] 01-01: Scaffold dos 4 módulos + CI que falha quando deve
+- [ ] 01-02: Postgres/PostGIS no Compose, schemas com restrições, carga dos seeds
+- [ ] 01-03: Deploy condicionado ao CI verde (alvo a decidir)
+
+### Phase 2: Captura + Identificação
+
+**Goal:** Foto geolocalizada recebida, validada, comprimida, enfileirada e persistida em storage privado; identificação via adaptador configurável (Pl@ntNet, iNaturalist) com limiar de confiança e evidência guardada.
+**Depends on:** Phase 1 (schema, CI)
+**Research:** Likely (APIs Pl@ntNet/iNaturalist, cotas, formato de resposta)
+**Janela:** 06–09/12
+
+### Phase 3: Catálogo + Mapa + PWA (fatia mínima)
+
+**Goal:** Fluxo ponta a ponta: espécie identificada entra no catálogo pessoal/coletivo; mapa público agrega por célula de 250 m (nativa/exótica); PWA React cobre captura → resultado → catálogo → mapa.
+**Depends on:** Phase 2 (registro e identificação)
+**Research:** Unlikely
+**Janela:** 10–13/12
+
+### Phase 4: Gamificação + Painel do gestor
+
+**Goal:** Missões, pontuação, progressão; painel do gestor com coordenada precisa restrita por papel.
+**Depends on:** Phase 3
+**Research:** Unlikely
+**Janela:** 14–15/12
+
+### Phase 5: Medição e fechamento
+
+**Goal:** Componente concorrente e latência medidos por módulo, revisão de segurança/privacidade, entrega.
+**Depends on:** Phase 4
+**Research:** Unlikely
+**Janela:** 16–17/12
+
+---
+*Roadmap created: 2026-12-02*
+*Last updated: 2026-12-02*
