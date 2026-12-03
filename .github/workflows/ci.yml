@@ -89,15 +89,124 @@ jobs:
           uv run ruff check infra
           uv run ruff format --check infra
 
+  imagem:
+    name: imagem (${{ matrix.modulo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        modulo: [captura, identificacao, catalogo, mapa]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Construir imagem
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile
+          build-args: MODULO=${{ matrix.modulo }}
+          tags: flora-${{ matrix.modulo }}:ci
+          load: true
+          push: false
+          cache-from: type=gha,scope=${{ matrix.modulo }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.modulo }}
+
+      - name: Teste de fumaça (GET /saude)
+        env:
+          MODULO: ${{ matrix.modulo }}
+        run: |
+          docker run -d --name app -p 127.0.0.1:8000:8000 "flora-${MODULO}:ci"
+          esperado="{\"modulo\":\"${MODULO}\",\"status\":\"ok\"}"
+          for _ in $(seq 1 30); do
+            resposta=$(curl -fsS -m 2 http://127.0.0.1:8000/saude || true)
+            [ -n "$resposta" ] && break
+            sleep 1
+          done
+          echo "resposta: ${resposta}"
+          docker logs app
+          [ "$resposta" = "$esperado" ]
+          [ "$(docker exec app id -u)" != "0" ]
+
+      # Só em push na main: guarda a imagem testada para o publicar enviar exatamente ela.
+      - name: Exportar imagem testada
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          MODULO: ${{ matrix.modulo }}
+        run: docker save "flora-${MODULO}:ci" | gzip -1 > "imagem-${MODULO}.tar.gz"
+
+      - name: Guardar imagem testada
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagem-${{ matrix.modulo }}
+          path: imagem-${{ matrix.modulo }}.tar.gz
+          retention-days: 1
+          if-no-files-found: error
+
   ci-ok:
     name: ci-ok
     runs-on: ubuntu-latest
-    needs: [modulo, infra]
+    needs: [modulo, infra, imagem]
     if: always()
     steps:
-      - name: Exigir sucesso de todos os módulos e de infra
+      - name: Exigir sucesso de módulos, infra e imagens
         run: |
-          if [ "${{ needs.modulo.result }}" != "success" ] || [ "${{ needs.infra.result }}" != "success" ]; then
-            echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }}"
-            exit 1
+          echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }} / imagem: ${{ needs.imagem.result }}"
+          [ "${{ needs.modulo.result }}" = "success" ]
+          [ "${{ needs.infra.result }}" = "success" ]
+          [ "${{ needs.imagem.result }}" = "success" ]
+
+  # Deploy: só em push na main e só depois do ci-ok verde. PR nunca publica.
+  # Envia a mesma imagem que o job imagem testou (artefato), sem reconstruir nem fazer checkout.
+  publicar:
+    name: publicar (${{ matrix.modulo }})
+    runs-on: ubuntu-latest
+    needs: ci-ok
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: publicar-${{ matrix.modulo }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        modulo: [captura, identificacao, catalogo, mapa]
+    env:
+      MODULO: ${{ matrix.modulo }}
+      DESTINO: ghcr.io/ddea-ufpb/flora-${{ matrix.modulo }}
+    steps:
+      - name: Baixar imagem testada
+        uses: actions/download-artifact@v4
+        with:
+          name: imagem-${{ matrix.modulo }}
+
+      - name: Carregar imagem
+        run: gunzip -c "imagem-${MODULO}.tar.gz" | docker load
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar tag do commit
+        run: |
+          docker tag "flora-${MODULO}:ci" "${DESTINO}:${GITHUB_SHA}"
+          docker push "${DESTINO}:${GITHUB_SHA}"
+
+      # Re-run de um commit antigo não pode puxar latest para trás.
+      - name: Publicar latest (só se o commit ainda for o topo da main)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          topo=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+          if [ "$topo" != "$GITHUB_SHA" ]; then
+            echo "main já está em ${topo}; latest não muda."
+            exit 0
           fi
+          docker tag "flora-${MODULO}:ci" "${DESTINO}:latest"
+          docker push "${DESTINO}:latest"

@@ -20,5 +20,35 @@ services:
       timeout: 3s
       retries: 20
 
+  # APIs dos módulos: só sobem com `docker compose --profile apps up`. Sempre puxam a imagem
+  # publicada no GHCR (nunca constroem o código local com o nome dela). Ainda não usam o banco.
+  captura:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
+    pull_policy: always
+    ports:
+      - "127.0.0.1:${PORTA_CAPTURA:-8001}:8000"
+
+  identificacao:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-identificacao:${TAG:-latest}
+    pull_policy: always
+    ports:
+      - "127.0.0.1:${PORTA_IDENTIFICACAO:-8002}:8000"
+
+  catalogo:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-catalogo:${TAG:-latest}
+    pull_policy: always
+    ports:
+      - "127.0.0.1:${PORTA_CATALOGO:-8003}:8000"
+
+  mapa:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-mapa:${TAG:-latest}
+    pull_policy: always
+    ports:
+      - "127.0.0.1:${PORTA_MAPA:-8004}:8000"
+
 volumes:
   dados_db:

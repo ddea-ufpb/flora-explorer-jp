@@ -43,7 +43,7 @@ Phases: 0 of 5 complete
 **Plans:**
 - [x] 01-01: Scaffold dos 4 módulos + CI que falha quando deve
 - [x] 01-02: Postgres/PostGIS no Compose, schemas com restrições, carga dos seeds
-- [ ] 01-03: Deploy condicionado ao CI verde (alvo a decidir)
+- [ ] 01-03: Deploy condicionado ao CI verde (imagens no GHCR + proteção de main)
 
 ### Phase 2: Captura + Identificação
 
