@@ -58,10 +58,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-03 14:26
-Stopped at: Phase 1 complete (01-03 loop closed)
-Next action: ler as respostas do QUESTIONARIO.md e rodar /paul:plan para a Fase 2
-Resume file: QUESTIONARIO.md
+Last session: 2026-12-03 14:40
+Stopped at: Pausa após Fase 1 completa (01-03 fechado, QUESTIONARIO.md entregue)
+Next action: ler respostas do QUESTIONARIO.md (e conferir pacotes GHCR públicos), depois /paul:plan para a Fase 2
+Resume file: .paul/HANDOFF-2026-12-03.md
+Resume context:
+- main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
+- Fase 2 travada nas seções 1–4 do QUESTIONARIO.md (responsáveis, auth, storage, fila, provedor/chave, limiar)
+- Pacotes GHCR privados; pull anônimo pendente (QUESTIONARIO §0)
+Git strategy: branch + PR (main protegida)
 
 ---
 *STATE.md — Updated after every significant action*

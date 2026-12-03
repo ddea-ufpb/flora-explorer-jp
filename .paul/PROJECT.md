@@ -20,8 +20,8 @@ Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os
 |-----------|-------|
 | Type | Application |
 | Version | 0.0.0 |
-| Status | Initializing — aplicação não iniciada; dados de referência do Trabalho 2 prontos em `catalogo` e `mapa` |
-| Last Updated | 2026-12-02 |
+| Status | Fase 1 (Fundação) completa: módulos FastAPI, CI, banco com restrições, imagens no GHCR; Fase 2 aguarda QUESTIONARIO.md |
+| Last Updated | 2026-12-03 |
 
 ## Requirements
 
