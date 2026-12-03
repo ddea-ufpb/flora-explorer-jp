@@ -11,26 +11,26 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 1 Fundação
+**Current focus:** v0.1 — Phase 2 Captura + Identificação (aguardando QUESTIONARIO.md)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 5 (Fundação) — Applying (2 of 3 plans complete)
-Plan: 01-03 applying (Tasks 1–2 feitas; checkpoint de merge pendente)
-Status: APPLY em andamento
-Last activity: 2026-12-03 14:40 — PR #4 com imagens, CI e revisões aplicadas
+Phase: 1 of 5 (Fundação) — Complete (3 of 3 plans)
+Plan: 01-03 complete; next: Phase 2 planning
+Status: Phase 1 complete, ready for Phase 2 PLAN
+Last activity: 2026-12-03 14:26 — UNIFY 01-03; QUESTIONARIO.md entregue aos alunos
 
 Progress:
-- Milestone: [█░░░░░░░░░] 13%
-- Phase 1: [██████░░░░] 67%
+- Milestone: [██░░░░░░░░] 20%
+- Phase 1: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ◐        ○     [Applying - checkpoint de merge]
+  ✓        ✓        ✓     [Loop complete - Phase 1 done]
 ```
 
 ## Accumulated Context
@@ -53,14 +53,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Artefatos de entrada listados no README ausentes do repo: `CONTRATOS.md`, FI-01 de cada integrante, teste de independência, telas e arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`)
 - Responsáveis de `captura` e `identificacao` a definir
 - Prazo curto: 2026-12-17
-- `main` sem proteção de branch até o 01-03
+- Fase 2 depende das respostas do `QUESTIONARIO.md` (prazo: próxima sessão)
+- Pacotes GHCR privados; tornar públicos (QUESTIONARIO §0)
 
 ## Session Continuity
 
-Last session: 2026-12-03 14:10
-Stopped at: APPLY 01-03, checkpoint human-verify (merge do PR #4)
-Next action: aprovar merge do PR #4; depois Task 3 (publicação verificada + proteção de main)
-Resume file: .paul/phases/01-fundacao/01-03-PLAN.md
+Last session: 2026-12-03 14:26
+Stopped at: Phase 1 complete (01-03 loop closed)
+Next action: ler as respostas do QUESTIONARIO.md e rodar /paul:plan para a Fase 2
+Resume file: QUESTIONARIO.md
 
 ---
 *STATE.md — Updated after every significant action*

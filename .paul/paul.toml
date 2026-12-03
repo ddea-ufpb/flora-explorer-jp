@@ -17,11 +17,11 @@ phases = 5
 [phase]
 number = 1
 name = "Fundação"
-status = "in_progress"
-plans_completed = 2
+status = "complete"
+plans_completed = 3
 
 [loop]
-position = "APPLY"
+position = "IDLE"
 plan = "01-03"
 plan_path = "phases/01-fundacao/01-03-PLAN.md"
 
@@ -29,6 +29,6 @@ plan_path = "phases/01-fundacao/01-03-PLAN.md"
 groom = true
 
 [stats]
-total_plans = 2
+total_plans = 3
 total_phases = 5
-last_activity = "2026-12-03T14:10:00-03:00"
+last_activity = "2026-12-03T14:26:00-03:00"
