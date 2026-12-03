@@ -4,9 +4,9 @@ Exploração urbana com propósito: fotografar a flora de João Pessoa, identifi
 transformar o resultado em catálogo coletivo e mapa de incidência.
 
 > **Status:** Fase 1 (Fundação) em andamento. Já existem os quatro módulos FastAPI (só a rota
-> `GET /saude`), o CI por módulo e o banco Postgres/PostGIS com schema e papel por módulo, restrições
-> de dados no DDL e os seeds do Trabalho 2 carregados. Falta o deploy condicionado ao CI verde (plano
-> 01-03). O planejamento fica em [`.paul/`](.paul/ROADMAP.md).
+> `GET /saude`), o CI por módulo, o banco Postgres/PostGIS com schema e papel por módulo, restrições
+> de dados no DDL e os seeds do Trabalho 2 carregados, e o deploy: uma imagem por módulo no GHCR,
+> publicada só com o CI verde em `main`. O planejamento fica em [`.paul/`](.paul/ROADMAP.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
@@ -93,10 +93,12 @@ flora-explorer-jp/
 ├── pyproject.toml         # workspace uv (membros = os quatro módulos), ruff, deps de dev
 ├── uv.lock                # lock único do workspace (o CI exige que esteja atualizado)
 ├── .paul/                 # PROJECT, ROADMAP, STATE e planos por fase (PAUL)
-├── .github/workflows/     # ci.yml: lint, formatação e testes por módulo (com PostGIS)
-├── docker-compose.yml     # Postgres 17 + PostGIS 3.5 para desenvolvimento
+├── .github/workflows/     # ci.yml: lint, testes com PostGIS, imagens e publicação no GHCR
+├── docker-compose.yml     # Postgres 17 + PostGIS 3.5; APIs dos módulos no profile apps
+├── .dockerignore          # contexto da imagem: só pyproject, uv.lock e código dos módulos
 ├── .env.example           # variáveis de ambiente (copiar para .env)
 ├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py, _conexao.py
+├── infra/docker/          # Dockerfile único (ARG MODULO): uma imagem por módulo
 ├── modulos/
 │   ├── captura/        pyproject.toml  src/flora_captura/  db/migracoes/  tests/
 │   ├── identificacao/  pyproject.toml  src/flora_identificacao/  db/migracoes/  tests/
@@ -126,7 +128,8 @@ uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # s
 
 Troque `mapa` por `captura`, `identificacao` ou `catalogo`. Os testes de schema precisam do banco
 (seção abaixo). O CI (`.github/workflows/ci.yml`) roda lint, formatação, migrações, seeds e testes
-para cada módulo, mais o lint de `infra/`; o job `ci-ok` só fica verde se tudo passar.
+para cada módulo, mais o lint de `infra/` e a construção da imagem de cada módulo com teste de
+`/saude`; o job `ci-ok` só fica verde se tudo passar.
 
 ### Banco de dados local
 
@@ -157,6 +160,27 @@ banco recusa sozinho:
 | `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`) |
 
 Para recriar o banco do zero: `docker compose down -v` e repetir os passos acima.
+
+## Deploy
+
+Cada módulo vira uma imagem `ghcr.io/ddea-ufpb/flora-<módulo>`, com só o pacote dele, sem
+dependências de desenvolvimento e rodando sem root. O caminho até o registro é um só:
+
+1. PR para `main`: o CI constrói e testa as quatro imagens, mas não publica.
+2. `main` é protegida: só aceita merge de PR com o check `ci-ok` verde e o branch atualizado (vale
+   também para admins).
+3. No push em `main`, o job `publicar` roda depois do `ci-ok` e envia as tags `<sha do commit>` e
+   `latest`. Se o `ci-ok` ficar vermelho, `publicar` não roda.
+
+```bash
+docker run --rm -p 127.0.0.1:8004:8000 ghcr.io/ddea-ufpb/flora-mapa:latest   # GET /saude
+docker compose --profile apps up -d --wait          # as quatro APIs em 127.0.0.1:8001..8004
+docker compose --profile apps up -d --wait --build  # idem, construindo do código local
+TAG=<sha> docker compose --profile apps up -d       # uma versão publicada específica
+```
+
+Construir uma imagem à mão: `docker build -f infra/docker/Dockerfile --build-arg MODULO=mapa .`.
+As APIs ainda não usam o banco; o `db` sobe sem profile, como antes.
 
 ## Artefatos de entrada do `/paul:init`
 

@@ -1,0 +1,22 @@
+# Só pyproject.toml, uv.lock, .python-version e o código dos módulos entram no contexto.
+.git
+.github
+.paul
+.serena
+.claude
+.env
+.env.*
+.venv
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+modulos/*/tests
+modulos/*/db
+modulos/*/coleta
+modulos/*/enriquecimento
+infra/db
+docker-compose.yml
+*.md
+**/*.md
