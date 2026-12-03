@@ -89,13 +89,35 @@ Detalhes, medições e limites no relatório de cada módulo.
 flora-explorer-jp/
 ├── README.md              # este arquivo — brief do projeto
 ├── CONTRATOS.md           # FI-02: módulos, contratos e duplos (ainda não criado)
+├── pyproject.toml         # workspace uv (membros = os quatro módulos), ruff, deps de dev
+├── uv.lock                # lock único do workspace (o CI exige que esteja atualizado)
+├── .paul/                 # PROJECT, ROADMAP, STATE e planos por fase (PAUL)
+├── .github/workflows/     # ci.yml: lint, formatação e testes por módulo
 ├── modulos/
-│   ├── captura/        .paul/
-│   ├── identificacao/  .paul/
-│   ├── catalogo/       .paul/  FONTE.md  coleta/  enriquecimento/
-│   └── mapa/           .paul/  FONTE.md  coleta/  enriquecimento/
+│   ├── captura/        pyproject.toml  src/flora_captura/  tests/
+│   ├── identificacao/  pyproject.toml  src/flora_identificacao/  tests/
+│   ├── catalogo/       pyproject.toml  src/flora_catalogo/  tests/  FONTE.md  coleta/  enriquecimento/
+│   └── mapa/           pyproject.toml  src/flora_mapa/  tests/  FONTE.md  coleta/  enriquecimento/
 └── .gitignore             # .claude/ fora do versionamento
 ```
+
+Cada módulo é um pacote Python próprio (`flora-<módulo>`) com app FastAPI. Nenhum módulo importa
+código de outro: a comunicação entre eles passa pelos contratos.
+
+## Como rodar
+
+Requer [uv](https://docs.astral.sh/uv/) e Python 3.12.
+
+```bash
+uv sync --all-packages                                    # instala o workspace e os quatro módulos
+uv run --package flora-mapa pytest modulos/mapa/tests     # testes de um módulo
+uv run pytest                                             # testes de todos os módulos
+uv run ruff check . && uv run ruff format --check .       # lint e formatação
+uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # sobe a API (GET /saude)
+```
+
+Troque `mapa` por `captura`, `identificacao` ou `catalogo`. O CI (`.github/workflows/ci.yml`) roda
+os mesmos passos para os quatro módulos, e o job `ci-ok` só fica verde se todos passarem.
 
 Em `catalogo` e `mapa`: `coleta/` tem o coletor, o bruto datado, o corpus, os descartes e as regras de
 normalização. `enriquecimento/` tem o enriquecedor com modelo local, as especificações, o gabarito, as
