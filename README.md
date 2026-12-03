@@ -8,6 +8,8 @@ transformar o resultado em catálogo coletivo e mapa de incidência.
 > de dados no DDL e os seeds do Trabalho 2 carregados, e o deploy: uma imagem por módulo no GHCR,
 > publicada só com o CI verde em `main`. O planejamento fica em [`.paul/`](.paul/ROADMAP.md).
 >
+> **Antes da próxima sessão:** responder o [`QUESTIONARIO.md`](QUESTIONARIO.md) (decisões das fases 2 a 5).
+>
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
 ---
@@ -90,6 +92,7 @@ Detalhes, medições e limites no relatório de cada módulo.
 flora-explorer-jp/
 ├── README.md              # este arquivo — brief do projeto
 ├── CONTRATOS.md           # FI-02: módulos, contratos e duplos (ainda não criado)
+├── QUESTIONARIO.md        # decisões do grupo para as fases 2 a 5 (responder por PR)
 ├── pyproject.toml         # workspace uv (membros = os quatro módulos), ruff, deps de dev
 ├── uv.lock                # lock único do workspace (o CI exige que esteja atualizado)
 ├── .paul/                 # PROJECT, ROADMAP, STATE e planos por fase (PAUL)

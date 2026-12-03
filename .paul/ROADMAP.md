@@ -13,13 +13,13 @@ Aplicação de exploração urbana em quatro módulos independentes (`captura`, 
 ## Current Milestone
 **v0.1 Initial Release** (v0.1.0)
 Status: In progress
-Phases: 0 of 5 complete
+Phases: 1 of 5 complete
 
 ## Phases
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Fundação | 3 | In progress (2/3) | - |
+| 1 | Fundação | 3 | Complete | 2026-12-03 |
 | 2 | Captura + Identificação | TBD | Not started | - |
 | 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
 | 4 | Gamificação + Painel do gestor | TBD | Not started | - |
@@ -43,13 +43,14 @@ Phases: 0 of 5 complete
 **Plans:**
 - [x] 01-01: Scaffold dos 4 módulos + CI que falha quando deve
 - [x] 01-02: Postgres/PostGIS no Compose, schemas com restrições, carga dos seeds
-- [ ] 01-03: Deploy condicionado ao CI verde (imagens no GHCR + proteção de main)
+- [x] 01-03: Deploy condicionado ao CI verde (imagens no GHCR + proteção de main)
 
 ### Phase 2: Captura + Identificação
 
 **Goal:** Foto geolocalizada recebida, validada, comprimida, enfileirada e persistida em storage privado; identificação via adaptador configurável (Pl@ntNet, iNaturalist) com limiar de confiança e evidência guardada.
 **Depends on:** Phase 1 (schema, CI)
 **Research:** Likely (APIs Pl@ntNet/iNaturalist, cotas, formato de resposta)
+**Entrada:** respostas do `QUESTIONARIO.md` (seções 1–4)
 **Janela:** 06–09/12
 
 ### Phase 3: Catálogo + Mapa + PWA (fatia mínima)
@@ -75,4 +76,4 @@ Phases: 0 of 5 complete
 
 ---
 *Roadmap created: 2026-12-02*
-*Last updated: 2026-12-03 (01-02 complete)*
+*Last updated: 2026-12-03 (Phase 1 complete)*
