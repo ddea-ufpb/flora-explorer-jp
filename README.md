@@ -3,9 +3,10 @@
 Exploração urbana com propósito: fotografar a flora de João Pessoa, identificar a espécie e
 transformar o resultado em catálogo coletivo e mapa de incidência.
 
-> **Status:** a aplicação ainda não começou. Os módulos `catalogo` e `mapa` já têm os dados de referência do
-> Trabalho 2 (coleta, enriquecimento com modelo local e carga). Este README também recebe os artefatos que
-> alimentam o `/paul:init` de cada módulo.
+> **Status:** Fase 1 (Fundação) em andamento. Já existem os quatro módulos FastAPI (só a rota
+> `GET /saude`), o CI por módulo e o banco Postgres/PostGIS com schema e papel por módulo, restrições
+> de dados no DDL e os seeds do Trabalho 2 carregados. Falta o deploy condicionado ao CI verde (plano
+> 01-03). O planejamento fica em [`.paul/`](.paul/ROADMAP.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
@@ -95,7 +96,7 @@ flora-explorer-jp/
 ├── .github/workflows/     # ci.yml: lint, formatação e testes por módulo (com PostGIS)
 ├── docker-compose.yml     # Postgres 17 + PostGIS 3.5 para desenvolvimento
 ├── .env.example           # variáveis de ambiente (copiar para .env)
-├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py
+├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py, _conexao.py
 ├── modulos/
 │   ├── captura/        pyproject.toml  src/flora_captura/  db/migracoes/  tests/
 │   ├── identificacao/  pyproject.toml  src/flora_identificacao/  db/migracoes/  tests/
@@ -123,8 +124,9 @@ uv run ruff check . && uv run ruff format --check .       # lint e formatação
 uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # sobe a API (GET /saude)
 ```
 
-Troque `mapa` por `captura`, `identificacao` ou `catalogo`. O CI (`.github/workflows/ci.yml`) roda
-os mesmos passos para os quatro módulos, e o job `ci-ok` só fica verde se todos passarem.
+Troque `mapa` por `captura`, `identificacao` ou `catalogo`. Os testes de schema precisam do banco
+(seção abaixo). O CI (`.github/workflows/ci.yml`) roda lint, formatação, migrações, seeds e testes
+para cada módulo, mais o lint de `infra/`; o job `ci-ok` só fica verde se tudo passar.
 
 ### Banco de dados local
 
@@ -140,7 +142,21 @@ uv run python infra/db/carregar_seeds.py          # seeds do Trabalho 2 em catal
 uv run pytest                                     # inclui os testes de restrição do schema
 ```
 
-Os testes de schema falham (não pulam) sem `DATABASE_URL`. O CI sobe o mesmo PostGIS como serviço.
+Scripts e testes usam `DATABASE_URL` se ela existir no ambiente ou no `.env`; sem ela, montam
+`postgresql://postgres:$POSTGRES_PASSWORD@127.0.0.1:$DB_PORTA/flora`. Sem banco configurado os
+testes de schema falham (não pulam). O CI sobe o mesmo PostGIS como serviço.
+
+Migrações ficam em `modulos/<m>/db/migracoes/NNN_nome.sql` e rodam com o papel do módulo. O que o
+banco recusa sozinho:
+
+| Módulo | Regra no DDL |
+|---|---|
+| `captura` | `foto_chave` é chave de objeto (`[A-Za-z0-9/_.-]`, sem `//`, `..` nem barra inicial), nunca URL; coordenada válida; `celula_publica` no formato `31985:<E>:<N>`; captura não pode ser futura |
+| `identificacao` | `resultado = 'identificado'` só com espécie e `confianca >= limiar`; confiança e limiar entre 0 e 1 |
+| `catalogo` | `origem` e `status_ameaca` enumerados; nome científico único |
+| `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`) |
+
+Para recriar o banco do zero: `docker compose down -v` e repetir os passos acima.
 
 ## Artefatos de entrada do `/paul:init`
 

@@ -28,5 +28,5 @@ CREATE TABLE especie_equivalencia (
   metodo text NOT NULL CHECK (metodo IN ('regra', 'modelo')),
   confianca text NOT NULL CHECK (confianca IN ('alta', 'media', 'baixa')),
   PRIMARY KEY (binomio_a, binomio_b),
-  CHECK (binomio_a < binomio_b)
+  CHECK (binomio_a < binomio_b COLLATE "C")
 );

@@ -23,7 +23,19 @@ def test_registro_valido_aceito(conn) -> None:
     assert inserir(conn) is not None
 
 
-@pytest.mark.parametrize("foto", ["http://x.com/a.jpg", "https://bucket/a.jpg", "HTTPS://A/b"])
+@pytest.mark.parametrize(
+    "foto",
+    [
+        "http://x.com/a.jpg",
+        "https://bucket/a.jpg",
+        "HTTPS://A/b",
+        " https://x.com/a.jpg",
+        "//x.com/a.jpg",
+        "s3://bucket/a.jpg",
+        "/abs/a.jpg",
+        "fotos/../a.jpg",
+    ],
+)
 def test_foto_como_url_publica_rejeitada(conn, foto) -> None:
     with pytest.raises(errors.CheckViolation):
         inserir(conn, foto=foto)

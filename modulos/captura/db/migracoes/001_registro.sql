@@ -4,9 +4,11 @@
 CREATE TABLE registro (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   autor_id uuid NOT NULL,
-  -- Chave no armazenamento privado, nunca URL pública.
   foto_chave text NOT NULL
-    CHECK (foto_chave !~* '^https?://' AND length(foto_chave) BETWEEN 1 AND 512),
+    -- Chave de objeto no storage privado, nunca URL: só [A-Za-z0-9/_.-], sem barra inicial,
+    -- sem '//' e sem '..'.
+    CHECK (foto_chave ~ '^[A-Za-z0-9_.-][A-Za-z0-9/_.-]*$' AND length(foto_chave) <= 512
+           AND foto_chave !~ '//' AND foto_chave !~ '\.\.'),
   latitude double precision NOT NULL CHECK (latitude BETWEEN -90 AND 90),
   longitude double precision NOT NULL CHECK (longitude BETWEEN -180 AND 180),
   precisao_m real CHECK (precisao_m >= 0),
