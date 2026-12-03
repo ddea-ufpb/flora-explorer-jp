@@ -21,7 +21,7 @@ status = "in_progress"
 plans_completed = 2
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "01-03"
 plan_path = "phases/01-fundacao/01-03-PLAN.md"
 

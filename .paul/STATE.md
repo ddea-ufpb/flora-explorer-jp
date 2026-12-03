@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 5 (Fundação) — Planning (2 of 3 plans complete)
-Plan: 01-03 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-03 14:10 — Created .paul/phases/01-fundacao/01-03-PLAN.md
+Phase: 1 of 5 (Fundação) — Applying (2 of 3 plans complete)
+Plan: 01-03 applying (Tasks 1–2 feitas; checkpoint de merge pendente)
+Status: APPLY em andamento
+Last activity: 2026-12-03 14:40 — PR #4 com imagens, CI e revisões aplicadas
 
 Progress:
 - Milestone: [█░░░░░░░░░] 13%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ◐        ○     [Applying - checkpoint de merge]
 ```
 
 ## Accumulated Context
@@ -58,8 +58,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-03 14:10
-Stopped at: Plan 01-03 created
-Next action: Review and approve plan, then run /paul:apply .paul/phases/01-fundacao/01-03-PLAN.md
+Stopped at: APPLY 01-03, checkpoint human-verify (merge do PR #4)
+Next action: aprovar merge do PR #4; depois Task 3 (publicação verificada + proteção de main)
 Resume file: .paul/phases/01-fundacao/01-03-PLAN.md
 
 ---

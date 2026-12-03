@@ -169,17 +169,18 @@ dependências de desenvolvimento e rodando sem root. O caminho até o registro �
 1. PR para `main`: o CI constrói e testa as quatro imagens, mas não publica.
 2. `main` é protegida: só aceita merge de PR com o check `ci-ok` verde e o branch atualizado (vale
    também para admins).
-3. No push em `main`, o job `publicar` roda depois do `ci-ok` e envia as tags `<sha do commit>` e
-   `latest`. Se o `ci-ok` ficar vermelho, `publicar` não roda.
+3. No push em `main`, o job `imagem` guarda a imagem que testou; o job `publicar` roda depois do
+   `ci-ok` e envia exatamente essa imagem com a tag `<sha do commit>`, e `latest` se o commit ainda
+   for o topo de `main`. Se o `ci-ok` ficar vermelho, `publicar` não roda.
 
 ```bash
 docker run --rm -p 127.0.0.1:8004:8000 ghcr.io/ddea-ufpb/flora-mapa:latest   # GET /saude
 docker compose --profile apps up -d --wait          # as quatro APIs em 127.0.0.1:8001..8004
-docker compose --profile apps up -d --wait --build  # idem, construindo do código local
 TAG=<sha> docker compose --profile apps up -d       # uma versão publicada específica
 ```
 
-Construir uma imagem à mão: `docker build -f infra/docker/Dockerfile --build-arg MODULO=mapa .`.
+O Compose sempre puxa a imagem publicada. Para testar o código local, construa com outro nome:
+`docker build -f infra/docker/Dockerfile --build-arg MODULO=mapa -t flora-mapa:local .`.
 As APIs ainda não usam o banco; o `db` sobe sem profile, como antes.
 
 ## Artefatos de entrada do `/paul:init`
