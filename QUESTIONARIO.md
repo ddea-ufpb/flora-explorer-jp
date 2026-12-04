@@ -19,8 +19,8 @@ escrito com suposições que vocês depois vão ter que desfazer.
 Prazos de referência: Fase 2 (Captura + Identificação) 06–09/12, Fase 3 (Catálogo + Mapa + PWA)
 10–13/12, Fase 4 (Gamificação + Painel) 14–15/12, Fase 5 (Medição e fechamento) 16–17/12.
 
-> **Rascunho de Lucas Gabriel para revisão do grupo.** O que está marcado com **[confirmar]**
-> depende de informação que eu não tenho (nomes, contas, preferência de quem é responsável).
+> **Respostas do grupo:** rascunho de Lucas Gabriel, revisado e completado por Deivily Breno. Os itens
+> que estavam marcados como **[confirmar]** foram preenchidos.
 
 ---
 
@@ -36,8 +36,10 @@ com o repositório público e para o `docker pull` do README funcionar sem login
   `http://127.0.0.1:8004/saude`.
 
 **Feito por / data:** ainda não feito. Conferido em 04/12/2026: o GHCR continua pedindo
-autenticação para as quatro imagens. Quem tem admin na organização faz e preenche aqui
-**[confirmar quem]**.
+autenticação para as quatro imagens. Nós dois somos administradores do **repositório**, mas não da
+**organização** `ddea-ufpb`, que é a dona dos pacotes. Pedimos ao professor (dono da organização)
+que torne as imagens públicas, ou que nos dê permissão de administrador nos pacotes, e então um de
+nós faz.
 
 ---
 
@@ -48,10 +50,10 @@ quatro responsáveis.
 
 | Módulo | Responsável | Usuário GitHub |
 |---|---|---|
-| `captura` | Deivily Breno | **[confirmar]** (nos commits aparece `dbreno`) |
+| `captura` | Deivily Breno | `dbreno` |
 | `identificacao` | Lucas Gabriel | `LucasGabrielFontes` |
 | `catalogo` | Lucas Gabriel | `LucasGabrielFontes` |
-| `mapa` | Deivily Breno | **[confirmar]** (nos commits aparece `dbreno`) |
+| `mapa` | Deivily Breno | `dbreno` |
 
 Critério: cada um assume o módulo vizinho do que já tem. `identificacao` fica com quem cuida do
 `catalogo`, porque a parte difícil dela é transformar o nome científico do provedor em
@@ -66,7 +68,7 @@ integrante? E querem um `CODEOWNERS`, para o responsável de cada módulo revisa
 
 **Resposta:** De acordo. A partir da Fase 2: 1 aprovação obrigatória e `CODEOWNERS` com
 `modulos/<m>/` apontando para o responsável do módulo. `infra/`, `.github/`, `docker-compose.yml` e
-os arquivos da raiz ficam com os quatro, e qualquer um deles pode aprovar. Quando o autor do PR é o
+os arquivos da raiz ficam com os dois, e qualquer um pode aprovar. Quando o autor do PR é o
 próprio dono do módulo, basta a aprovação de outro integrante.
 
 **1.3** Quando estes artefatos, listados no README como entrada, entram no repositório? Para cada
@@ -77,8 +79,8 @@ um, informe data e responsável.
 | `CONTRATOS.md` (módulos, contratos entre pares, duplo de cada contrato) | 06/12 | Grupo: cada responsável escreve os contratos que o módulo dele publica; Lucas consolida |
 | FI-01 de cada integrante (seções 7 e 8) | 06/12 | Cada integrante, o seu |
 | Teste de independência | 06/12 | Cada integrante, o seu |
-| Telas do Trabalho 1 (no mínimo dez) | 07/12 | Grupo **[confirmar quem sobe os arquivos]** |
-| Arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`) | 07/12 | Quem escreveu no Trabalho 1 **[confirmar]** |
+| Telas do Trabalho 1 (no mínimo dez) | 07/12 | Cada integrante sobe a própria especificação em `especificacoes/<aluno>/`, como o Trabalho 1 pedia: Deivily em `especificacoes/deivily-carneiro/`, Lucas em `especificacoes/lucas-gabriel/` |
+| Arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`) | 07/12 | Junto com as telas, no mesmo PR de cada um. ADR-0003, ADR-0006, REQ-70..73 e `modelo-dados.md` estão na especificação de Deivily |
 
 **1.4** A proposta C4 (tabela `especie_nome_popular`: nome popular → espécie, 2.413 nomes, 292
 ambíguos) foi aceita pelo grupo? Se foi, como a PWA trata um nome ambíguo?
@@ -103,6 +105,13 @@ nunca passa por nome popular: ela usa apenas o nome científico devolvido pelo p
 servidor (`POST /sessao` devolve um UUID e um token assinado), e o aparelho só o guarda. Se o
 identificador fosse gerado no aparelho, qualquer pessoa poderia escolher o `autor_id` de outra. Na
 Fase 4, o login vincula o UUID anônimo à conta e os registros anteriores são mantidos.
+
+Consentimento do responsável (ADR-0007 do Trabalho 1): o público previsto inclui adolescentes de 13
+a 15 anos, e a ADR-0007 exige que um responsável autorize antes de qualquer envio de foto e
+localização (telas A10 e X02). Como a fatia mínima não tem login nem cadastro, esse fluxo entra na
+**Fase 4**, junto com o login. Até lá, a demonstração e os testes de campo são feitos só por adultos
+(os integrantes e o professor). Responsável: Deivily Breno. A validação jurídica que a ADR-0007 deixa
+em aberto (base legal e Decreto 12.880/2026) é pendência para antes da Fase 4.
 
 **2.2** Como alguém ganha o papel `gestor` ou `pesquisador`, que dá acesso à coordenada precisa? Quem
 concede o papel e com que critério?
@@ -140,7 +149,10 @@ de alguém. Querem um mínimo de registros (*k*) para exibir uma célula, ou um 
 publicar?
 *Sugestão:* exibir a célula só com k ≥ 3 registros de autores diferentes.
 
-**Resposta:** De acordo: k ≥ 3 registros de autores diferentes, sem atraso. A regra vale só para a
+**Resposta:** k ≥ 3 registros de autores diferentes **e** um atraso de publicação configurável,
+como na ADR-0003 e no REQ-72 do Trabalho 1. O atraso é a variável `ATRASO_PUBLICACAO_H`, com padrão
+de 24 h, para que um registro não revele onde alguém está agora. Na demo ao vivo ela vai a 0, e isso
+fica declarado na apresentação. A regra vale só para a
 camada de usuários. A camada GBIF já é pública na origem e não tem autor guardado. Na camada de
 usuários, o próprio autor vê os registros dele no catálogo pessoal mesmo abaixo de k. Dois limites
 a registrar:
@@ -422,8 +434,21 @@ captura → resultado → catálogo → mapa.
 6. Detalhe da espécie.
 7. Mapa público.
 
-**[confirmar]** Trocar pelos números e nomes das telas do Trabalho 1 quando elas entrarem no
-repositório (1.3).
+Correspondência com as telas do Trabalho 1 (especificação de Deivily, `telas/`):
+
+| # | Tela da fatia mínima | Tela do Trabalho 1 |
+|---|---|---|
+| 1 | Aviso e consentimento | A10 · Cadastro e autorização, acrescida do aviso de envio ao Pl@ntNet (2.4), que não existia no Trabalho 1 |
+| 2 | Câmera / captura | A02 · Câmera |
+| 3 | Confirmação do envio | A03 · Confirmar local |
+| — | Fila de envios offline (7.2) | A04 · Envios |
+| 4 | Aguardando / resultado | A05 · Resultado do registro |
+| 5 | Meu catálogo | A06 · Meu herbário |
+| 6 | Detalhe da espécie | A07 · Perfil da espécie |
+| 7 | Mapa público | A01 · Explorar (mapa base) com a camada de células públicas da R01 · Mapa de ocorrências |
+
+Ficam fora da fatia mínima: A08 (progresso) e A09 (turma), que vão para a Fase 4; P01 a P03 e R02
+(painéis); X01 e X02, que dependem do login da Fase 4 (2.1).
 
 **7.2** O app precisa funcionar offline, guardando a foto e enviando quando a rede voltar?
 *Sugestão:* sim para a captura (fila local), não para o mapa.
@@ -435,8 +460,10 @@ Android; no Safari iOS, que não tem esse recurso, o app reenvia ao ser aberto.
 **7.3** Quais aparelhos e navegadores são o alvo mínimo? Quem testa em celular real?
 *Sugestão:* Chrome Android e Safari iOS das duas últimas versões.
 
-**Resposta:** De acordo. Cada integrante testa no próprio celular e anota modelo e versão.
-**[confirmar quem tem iPhone]** Câmera e geolocalização no celular exigem HTTPS (ver 8.1).
+**Resposta:** De acordo com o Chrome Android, que cada integrante testa no próprio celular,
+anotando modelo e versão. **Nenhum de nós tem iPhone:** o Safari iOS não será testado em aparelho
+real. Fica como risco declarado, e testamos num iPhone emprestado se aparecer até a demo. Câmera e
+geolocalização no celular exigem HTTPS (ver 8.1).
 
 ---
 
@@ -449,9 +476,9 @@ Precisa de domínio e HTTPS? Quem tem acesso?
 **Resposta:** (c): o Docker Compose roda no notebook de um integrante, exposto por um túnel HTTPS
 (Cloudflare Tunnel ou ngrok). HTTPS é obrigatório, porque o celular só libera câmera e
 geolocalização em contexto seguro. O domínio é o subdomínio gratuito do túnel. Se alguém conseguir
-VM ou crédito de nuvem até 13/12, migramos para (b), com as mesmas imagens. Acesso: os quatro
-integrantes. A chave do Pl@ntNet fica só no `.env` da máquina da demo e nos secrets do GitHub.
-**[confirmar qual notebook]**
+VM ou crédito de nuvem até 13/12, migramos para (b), com as mesmas imagens. Acesso: os dois
+integrantes. A chave do Pl@ntNet fica só no `.env` da máquina da demo e nos secrets do GitHub. A
+máquina da demo é o notebook de Lucas Gabriel (Vaio).
 
 **8.2** Que latência alvo cada módulo vai medir e com quantos usuários simultâneos? Com qual
 ferramenta (k6, Locust ou outra)?
@@ -473,7 +500,7 @@ de medição, com o hardware registrado. Por módulo:
 Há um formato exigido pela disciplina?
 
 **Resposta:** Não sei ainda se há formato exigido. Quem decide é o professor; Lucas pergunta na
-próxima aula, até 06/12 **[confirmar]**. Proposta mínima, se não houver formato:
+próxima aula, até 06/12. Proposta mínima, se não houver formato:
 - demo ao vivo ponta a ponta;
 - um vídeo de 3 a 5 minutos, como reserva caso a demo falhe;
 - o relatório de medição de cada módulo no repositório;
