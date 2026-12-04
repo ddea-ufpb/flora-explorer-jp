@@ -36,10 +36,12 @@ com o repositório público e para o `docker pull` do README funcionar sem login
   `http://127.0.0.1:8004/saude`.
 
 **Feito por / data:** ainda não feito. Conferido em 04/12/2026: o GHCR continua pedindo
-autenticação para as quatro imagens. Nós dois somos administradores do **repositório**, mas não da
-**organização** `ddea-ufpb`, que é a dona dos pacotes. Pedimos ao professor (dono da organização)
-que torne as imagens públicas, ou que nos dê permissão de administrador nos pacotes, e então um de
-nós faz.
+autenticação para as quatro imagens. Tentamos fazer: os pacotes herdam o acesso do repositório, do
+qual somos administradores, e a tela de *Package settings* abre para nós. Mas a opção **Public**
+aparece desabilitada, com o aviso "Setting is disabled by organization administrators". A
+organização `ddea-ufpb` não permite pacotes públicos. Pedimos ao professor, dono da organização, que
+libere a visibilidade pública de pacotes nas configurações da organização (ou torne as quatro imagens
+públicas); depois disso, um de nós faz a troca e confere o `docker pull` sem login.
 
 ---
 
