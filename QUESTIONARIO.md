@@ -501,12 +501,21 @@ de medição, com o hardware registrado. Por módulo:
 **8.3** O que precisa estar pronto no dia 17/12? Exemplos: demo ao vivo, relatório, vídeo, slides.
 Há um formato exigido pela disciplina?
 
-**Resposta:** Não sei ainda se há formato exigido. Quem decide é o professor; Lucas pergunta na
-próxima aula, até 06/12. Proposta mínima, se não houver formato:
-- demo ao vivo ponta a ponta;
-- um vídeo de 3 a 5 minutos, como reserva caso a demo falhe;
-- o relatório de medição de cada módulo no repositório;
-- cerca de 10 slides.
+**Resposta:** Pelo plano de ensino (DINF00071, 2026.2), 17/12 é o **Checkpoint 3: Validação,
+Desempenho e Defesa do portfólio**, com a rodada de apresentação **P4 · Defesa do portfólio**: 5 min por
+equipe + arguição, com corte de tempo e rubrica divulgada antes. O que a rodada avalia: justificação
+de decisões, medição com baseline e uma decisão de qualificação contra a sugestão do agente. O
+checkpoint também cobre medições, UAT e empacotamento/implantação. O portfólio é o repositório com o
+sistema e o `.paul/` (PROJECT, ROADMAP, STATE, PLANs, SUMMARYs e ledger).
+
+O que vamos ter pronto:
+- a defesa de 5 min, com a demo ponta a ponta ao vivo e um vídeo curto de reserva caso a demo falhe;
+- o relatório de medição de cada módulo no repositório, com baseline (8.2);
+- um teste de aceitação (UAT) com pelo menos um usuário de fora do grupo;
+- a decisão de qualificação que vamos defender: um ponto em que recusamos a sugestão do agente,
+  registrado no ledger.
+
+Se o formato tiver mudado em relação ao plano de ensino, ajustamos.
 
 ---
 
