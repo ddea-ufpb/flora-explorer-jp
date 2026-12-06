@@ -3,8 +3,8 @@
 Entrada do `/paul:plan` da Fase 2. Consolidado por Lucas Gabriel em 06/12/2026, a partir das
 respostas do [`QUESTIONARIO.md`](QUESTIONARIO.md) e das especificações do Trabalho 1
 ([`especificacoes/`](especificacoes/)). Os contratos que `captura` e `mapa` publicam foram
-rascunhados por Lucas e estão marcados **[Deivily confere]**: quem publica o contrato tem a palavra
-final sobre ele.
+rascunhados por Lucas e conferidos por Deivily Breno em 06/12/2026 (C1, C2, C3, C6, C7, C9 e E3): quem
+publica o contrato tem a palavra final sobre ele.
 
 ## 1. Regras que valem para todos os contratos
 
@@ -42,7 +42,7 @@ Fluxo da fatia mínima: a PWA envia a foto (C2) → a `captura` comprime e cria 
 
 ## 3. Contratos HTTP
 
-### C1 · Sessão anônima (dono: `captura`) **[Deivily confere]**
+### C1 · Sessão anônima (dono: `captura`)
 
 `POST /sessao` → `201 {autor_id: uuid, token: string, expira_em: datetime}`
 
@@ -54,7 +54,7 @@ token, com `papel` de acordo com a lista da 2.2 (2.1, 2.2).
 **Duplo:** um gerador de token de teste (`emitir_token_teste(autor_id, papel)`), com segredo fixo de
 teste, em cada suíte.
 
-### C2 · Envio de registro (dono: `captura`; consumidor: PWA) **[Deivily confere]**
+### C2 · Envio de registro (dono: `captura`; consumidor: PWA)
 
 `POST /registros` (multipart), com token de sessão:
 
@@ -79,7 +79,7 @@ assinada por 5 min (3.4). A PWA consulta essa rota até o status ficar final.
 
 **Duplo para a PWA:** um servidor falso (MSW, no navegador) com as respostas acima.
 
-### C3 · Foto para identificação (dono: `captura`; consumidor: `identificacao`) **[Deivily confere]**
+### C3 · Foto para identificação (dono: `captura`; consumidor: `identificacao`)
 
 `GET /interno/registros/{id}/foto` → `200 {url: string, expira_em: datetime}`, uma URL assinada de
 5 min para a foto **comprimida e sem EXIF**.
@@ -126,16 +126,18 @@ carga dos sinônimos do REFLORA (4.3, passo 3).
 **Duplo na `identificacao`:** um resolvedor falso com um dicionário fixo, contendo as espécies do
 gabarito, um sinônimo e um nome ausente.
 
-### C6 · Equivalência de binômios (dono: `mapa`; consumidor: `identificacao`) **[Deivily confere]**
+### C6 · Equivalência de binômios (dono: `mapa`; consumidor: `identificacao`)
 
 `GET /interno/equivalencias?binomio=<binômio>` → `200 [{binomio, mesma_especie: true, confianca}]`,
 só com os pares `mesma_especie` e confiança `alta` (4.3, passo 2). A lista vazia também vem com
 `200`.
 
 **Duplo na `identificacao`:** uma lista fixa com dois pares reais do seed (por exemplo,
-`Abarema filamentosa` ↔ `Jupunba filamentosa`).
+`Caesalpinia echinata` ↔ `Paubrasilia echinata` e `Bryophyllum calycinum` ↔ `Kalanchoe pinnata`).
+Atenção: só os 31 pares decididos por regra estão em `especie_equivalencia`; os decididos pelo modelo
+(como `Abarema filamentosa` ↔ `Jupunba filamentosa`) estão em `revisao_pendente.jsonl` e não entram.
 
-### C7 · Pontos precisos para o painel (dono: `captura`; consumidor: `mapa`) **[Deivily confere]**
+### C7 · Pontos precisos para o painel (dono: `captura`; consumidor: `mapa`)
 
 `GET /interno/registros?bbox=<lon1,lat1,lon2,lat2>&desde=<data>`, com token de usuário de papel
 `gestor` ou `pesquisador` repassado pelo `mapa` → `200 [{registro_id, latitude, longitude,
@@ -152,7 +154,7 @@ nativa e exótica nos agregados (6.3).
 
 **Duplo no `mapa`:** um arquivo JSON fixo com 10 espécies (5 nativas e 5 exóticas).
 
-### C9 · Referência do GBIF por espécie (dono: `mapa`; consumidor: `catalogo`, Fase 4) **[Deivily confere]**
+### C9 · Referência do GBIF por espécie (dono: `mapa`; consumidor: `catalogo`, Fase 4)
 
 `GET /interno/referencia/especies` → `200 [{especie_catalogo_id, ocorrencias}]`. O `catalogo` usa
 essa lista para "ainda não encontradas" (5.2).
@@ -194,7 +196,7 @@ Vale o de `ocorrido_em` mais recente. O que cada consumidor faz com E1:
 **Duplo nos consumidores:** um arquivo de eventos fixo (`eventos_e1.jsonl`), com um caso de cada
 `resultado` e um evento repetido, enviado ao `POST /eventos` pelo próprio teste.
 
-### E3 · `registro.apagado` (dono: `captura`; consumidores: `identificacao`, `catalogo`, `mapa`) **[Deivily confere]**
+### E3 · `registro.apagado` (dono: `captura`; consumidores: `identificacao`, `catalogo`, `mapa`)
 
 `dados: {registro_id, autor_id}`. Cada consumidor apaga o que tem desse registro: as identificações
 e a evidência; a contribuição no catálogo e a pontuação, recalculadas; a contribuição na célula,
