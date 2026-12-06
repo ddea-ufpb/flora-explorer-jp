@@ -496,8 +496,10 @@ Precisa de domínio e HTTPS? Quem tem acesso?
 (Cloudflare Tunnel ou ngrok). HTTPS é obrigatório, porque o celular só libera câmera e
 geolocalização em contexto seguro. O domínio é o subdomínio gratuito do túnel. Se alguém conseguir
 VM ou crédito de nuvem até 13/12, migramos para (b), com as mesmas imagens. Acesso: os dois
-integrantes. A chave do Pl@ntNet fica só no `.env` da máquina da demo e nos secrets do GitHub. A
-máquina da demo é o notebook de Lucas Gabriel (Vaio).
+integrantes. A chave do Pl@ntNet fica só no `.env` da máquina da demo e nos secrets do GitHub.
+Qual máquina roda a demo: não sei ainda. O notebook de Lucas Gabriel está fora. Sobram o notebook de
+Deivily Breno, uma máquina do laboratório (a) ou uma VM (b). Os dois decidem até 10/12, antes do fim
+da Fase 3, para dar tempo de testar o túnel HTTPS na máquina escolhida.
 
 **8.2** Que latência alvo cada módulo vai medir e com quantos usuários simultâneos? Com qual
 ferramenta (k6, Locust ou outra)?
