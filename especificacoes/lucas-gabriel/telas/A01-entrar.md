@@ -1,0 +1,26 @@
+## A01 · Entrar e aceitar termos
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** entrar com a conta Google e aceitar os termos para poder registrar plantas.
+- **Chega de / vai para:** abertura do app (sem sessão) ou sessão expirada (401 em qualquer tela) → A02 Explorar. Se `aceite_termos_em` já existir, pula o passo de termos.
+- **Mostra:**
+  - Passo 1: marca do jogo, frase-convite ("Descubra as plantas da sua cidade"), botão "Entrar com Google".
+  - Passo 2 (só se `usuario.aceite_termos_em` nulo): resumo dos termos em 3 tópicos (o que coletamos: foto e local; quem vê: só você vê o ponto exato e as fotos; como excluir), link para termos completos, `usuario.apelido` gerado ("Você será *Ipê-Curioso-42*").
+- **Coleta:**
+  - `id_token` · string (vindo do Google) · obrigatório
+  - aceite · checkbox "Li e concordo" · obrigatório → envia `versao_termos`
+- **Ações:**
+  - "Entrar com Google" → `criarSessao` (`origem = app`) → passo 2 ou A02
+  - "Começar a explorar" (habilitado só com aceite marcado) → `aceitarTermos` → A02
+  - "Ler termos completos" → abre texto em modal → permanece
+- **Estados:**
+  - carregando: botão com indicador "Entrando…", demais controles desabilitados
+  - vazio: não se aplica (tela sem lista)
+  - erro: login cancelado → volta ao passo 1 sem mensagem; `id_token` inválido (401) → "Não conseguimos entrar com essa conta. Tente de novo." (REQ-01)
+  - sucesso: passo 2 (primeiro acesso, REQ-02) ou ida direta a A02
+  - offline: "Você precisa de internet para entrar pela primeira vez." Botão desabilitado; registros locais anteriores continuam salvos (REQ-06)
+  - sem permissão: chegada por sessão expirada mostra faixa "Sua sessão expirou. Entre de novo." (REQ-04)
+- **Regras:** apelido gerado pelo sistema, nunca o nome do Google (REQ-02); sem aceite, `POST /registros` é recusado com `TERMOS_PENDENTES` (REQ-05); a tela não pede idade nem nome.
+- **Requisitos · contrato:** REQ-01, REQ-02, REQ-04, REQ-05 · `POST /auth/sessao` (`criarSessao`), `POST /me/termos` (`aceitarTermos`)
+- **Acessibilidade:** botão Google com rótulo "Entrar com conta Google"; os 3 tópicos dos termos em linguagem simples (nível de leitura de 13 anos); checkbox com área de toque de 48 px incluindo o texto.
+- **Anexo:** —

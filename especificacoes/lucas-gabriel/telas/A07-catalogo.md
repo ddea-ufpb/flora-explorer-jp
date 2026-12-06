@@ -1,0 +1,25 @@
+## A07 · Catálogo
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** ver quais espécies já descobriu e quais faltam.
+- **Chega de / vai para:** barra inferior, A02 → A08 Perfil da espécie
+- **Mostra:**
+  - Contador "`total_descobertas` de `total_catalogo` espécies".
+  - Grade de cartões, um por `especie_catalogo`: descoberta → `foto_referencia_url`, `nome_popular`, selo de `origem`, `total_registros`; não descoberta → silhueta e "???" com a `familia` como pista.
+  - Filtros: Todas · Descobertas · Faltando · Nativas · Invasoras.
+- **Coleta:** filtro · escolha única · opcional (local, não enviado).
+- **Ações:**
+  - Toque em cartão → A08 com `especie.id`
+  - Filtro → refiltra a grade → permanece
+  - Puxar para atualizar → `obterMeuCatalogo` → permanece
+- **Estados:**
+  - carregando: esqueleto de grade (6 cartões)
+  - vazio: nenhuma descoberta → grade só de silhuetas com convite "Sua primeira descoberta está lá fora" + botão "Fotografar" → A03; filtro sem resultado → "Nenhuma espécie neste filtro"
+  - erro: falha → mostra última versão em cache com faixa "Não conseguimos atualizar"; sem cache → "Tentar de novo"
+  - sucesso: grade completa (REQ-41)
+  - offline: catálogo em cache com faixa "Sem internet — mostrando seu catálogo salvo"
+  - sem permissão: sessão expirada → A01 (REQ-04)
+- **Regras:** o catálogo é fechado e igual para todos (ADR-0006); uma espécie só aparece como descoberta após registro `identificado` (REQ-25); espécies não descobertas não revelam nome nem foto.
+- **Requisitos · contrato:** REQ-25, REQ-41 · `GET /me/catalogo` (`obterMeuCatalogo`)
+- **Acessibilidade:** cartões não descobertos anunciados como "Espécie não descoberta, família Bignoniaceae"; grade navegável em lista linear pelo leitor de tela; filtros como botões de alternância com estado anunciado.
+- **Anexo:** —

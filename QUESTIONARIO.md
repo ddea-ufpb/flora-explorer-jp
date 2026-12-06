@@ -213,7 +213,7 @@ satisfaz o CHECK de `foto_chave`, e URL assinada com validade de 5 minutos.
 
 **Resposta:** De acordo: (a). Para respeitar a regra de que cada papel só vê o próprio schema, a
 tabela da fila fica no schema `identificacao`. A captura não escreve direto no banco de outro
-módulo: ela chama `POST /tarefas` da identificação, que insere na fila. Esse é o contrato, e o duplo
+módulo: ela chama `POST /interno/tarefas` da identificação (C4 do `CONTRATOS.md`), que insere na fila. Esse é o contrato, e o duplo
 dele nos testes da captura é um servidor HTTP falso. A captura também tem uma fila própria, para a
 compressão (3.6).
 
@@ -243,9 +243,10 @@ Chaves vão no `.env` e nos *secrets* do GitHub. **Nunca no repositório, que é
 equipe, o acesso é restrito e negociado caso a caso. O adaptador configurável continua existindo,
 mas só com o Pl@ntNet implementado. Quem cria a conta em my.plantnet.org é Lucas Gabriel, responsável por
 `identificacao`. Cota gratuita: 500 identificações por dia, zerada às 00:00 UTC.
-Acima disso, a API responde HTTP 429. Os termos também limitam a 10 requisições simultâneas por
-cliente e proíbem várias contas gratuitas a partir do mesmo IP. Por isso, o grupo usa **uma** conta
-só.
+Acima disso, a API responde HTTP 429. Os termos também limitam a 20 requisições simultâneas por
+cliente e permitem uma conta gratuita por pessoa, proibindo várias contas a partir do mesmo IP.
+Por isso, o grupo usa **uma** conta só. (Corrigido em 06/12: a versão anterior dizia 10
+simultâneas; os termos atuais dizem 20.)
 
 **4.2** Qual é o limiar de confiança inicial e como ele vai ser calibrado? Existe um conjunto de
 fotos com a espécie conhecida (gabarito) para medir acertos e erros?
@@ -276,12 +277,28 @@ correspondência vão para uma lista de candidatos a entrar no catálogo.
 **4.4** Os termos de uso do provedor permitem guardar a resposta bruta como evidência? E exibi-la?
 Citem o trecho dos termos.
 
-**Resposta:** Não sei ainda. Decide Lucas Gabriel (`identificacao`), que cita o trecho até 06/12.
-O que já sabemos: os termos gerais da API (<https://my.plantnet.org/terms_of_use>) não tratam
-explicitamente da guarda das respostas, e a FAQ diz que as fotos enviadas não são guardadas pelo
-Pl@ntNet. Proposta enquanto isso: guardar a resposta bruta só como evidência interna, sem exibir.
-Ao usuário aparecem apenas espécie, confiança e "identificado com Pl@ntNet", com a atribuição que os
-termos pedirem.
+**Resposta:** Guardar, sim; exibir, só o resumo. Lido em 06/12 por Lucas Gabriel em
+<https://my.plantnet.org/terms_of_use> e na FAQ de <https://my.plantnet.org/pricing>.
+
+- **Guardar:** os termos **não tratam** de o cliente guardar as respostas. Não há proibição. O que
+  eles descrevem é o conteúdo da resposta: "The API returns the most likely species with a
+  confidence score and the URLs of the most similar pictures in Pl@ntNet database." Guardamos a
+  resposta bruta em `identificacao.evidencia`, como evidência interna.
+- **Exibir:** o resultado pode ser mostrado. O plano gratuito permite inclusive uso comercial
+  ("Commercial use is allowed as long as you stay within 500 identifications per day."). A
+  atribuição é pedida, mas não exigida no plano gratuito: "Any free use of Pl@ntNet API might
+  acknowledge Pl@ntNet with the following sentence: The image-based plant species identification
+  service used, is based on the Pl@ntNet recognition API, regularly updated and accessible through
+  the site https://my.plantnet.org/". A página de preços confirma, no plano gratuito:
+  “"Powered by Pl@ntNet" mention appreciated, not required”. Mesmo assim, a PWA mostra a frase de atribuição na tela de resultado.
+- **O que não exibimos:** as imagens de referência que vêm na resposta. Os termos proíbem
+  reproduzir o conteúdo do site sem permissão escrita ("All reproductions other than for the
+  personal use of visitors to the site [...] are strictly forbidden without the express written
+  permission of Pl@ntNet") e não esclarecem se isso vale para essas imagens. Na dúvida, ficam fora.
+  Ao usuário aparecem espécie, confiança e a atribuição.
+- **Fotos enviadas:** "The photos sent by the user are not stored in the database. They are only
+  kept in our server volatile memory during the identification process." Isso entra no aviso da
+  2.4.
 
 **4.5** Se o provedor falhar (timeout, cota estourada ou erro), quantas tentativas e com que
 espera? O registro fica em que estado?
@@ -313,7 +330,7 @@ com limite de taxa para respeitar a cota.
 
 **Resposta:** De acordo com o exemplo: N workers assíncronos consumindo a fila com
 `FOR UPDATE SKIP LOCKED`, com dois limites:
-- um semáforo de no máximo 10 chamadas simultâneas (limite do Pl@ntNet);
+- um semáforo de no máximo 10 chamadas simultâneas, metade do limite de 20 do Pl@ntNet;
 - um orçamento diário no banco, de 450 por dia, com margem. Cada worker reserva com um `UPDATE`
   atômico antes de chamar o provedor.
 

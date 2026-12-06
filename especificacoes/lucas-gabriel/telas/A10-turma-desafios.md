@@ -1,0 +1,25 @@
+## A10 · Minha turma e desafios
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** entrar na turma do professor e ver os desafios a cumprir.
+- **Chega de / vai para:** barra inferior, cartão de desafio em A02 → A08 (espécie-alvo) · A03 ("Procurar agora") · Voltar → A02
+- **Mostra:**
+  - Sem turma: campo de código e explicação "Peça o código ao seu professor".
+  - Com turma: `turma.nome`, `turma.escola`; lista de desafios com `especie_alvo` (oculta se não descoberta: só `familia` e dica), `descricao`, `pontos_premio`, prazo (`fim`), situação (ativo · cumprido em `cumprido_em` · encerrado).
+  - Botão secundário "Entrar em outra turma".
+- **Coleta:** `codigo_convite` · texto, 6 caracteres (A–Z sem I/O, 2–9) · obrigatório para entrar.
+- **Ações:**
+  - "Entrar na turma" (primário, sem turma) → `entrarNaTurma` → 201/200: mostra turma e desafios
+  - Toque em desafio → A08 com `especie_alvo.id`
+  - "Procurar agora" (no desafio ativo) → A03 com chip da espécie-alvo
+- **Estados:**
+  - carregando: esqueleto de 3 desafios; "Entrando…" no botão
+  - vazio: turma sem desafios → "Seu professor ainda não lançou desafios"
+  - erro: `TURMA_NAO_ENCONTRADA` (404) → "Código não encontrado. Confira com seu professor." (REQ-34); formato inválido → validação local antes de enviar; `TERMOS_PENDENTES` → A01 (REQ-05)
+  - sucesso: matrícula criada (REQ-33) ou já existente (REQ-34); desafio cumprido aparece com selo e `pontos_premio` (REQ-39)
+  - offline: desafios em cache; campo de código desabilitado com "Precisa de internet"
+  - sem permissão: sessão expirada → A01 (REQ-04)
+- **Regras:** o aluno não vê os colegas nem seus pontos (sem ranking; fora de escopo); desafio cumprido automaticamente quando um registro identificado for da espécie-alvo dentro do prazo (REQ-39).
+- **Requisitos · contrato:** REQ-05, REQ-33, REQ-34, REQ-39 · `GET /me/desafios` (`listarMeusDesafios`), `POST /matriculas` (`entrarNaTurma`)
+- **Acessibilidade:** campo de código com teclado em maiúsculas, `autocomplete="off"` e anúncio de erro associado ao campo; prazo em texto absoluto ("até sexta, 30/10").
+- **Anexo:** —
