@@ -1,0 +1,44 @@
+## A01 · Explorar
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** escolher para onde ir explorar agora.
+- **Chega de / vai para:**
+  - Chega de: X01 (sessão de usuário com perfil) · A10 (cadastro concluído) · barra de navegação · A09 ("ver área").
+  - Vai para: A02 (Fotografar) · A04 (selo de pendentes) · A09 (tocar num desafio) · demais abas pela barra.
+- **Mostra:**
+  - Topo: `usuario.apelido`, `usuario.nivel`.
+  - Mapa base (OpenStreetMap) com a posição do próprio aparelho e os polígonos das áreas próximas.
+  - Lista de áreas próximas, ordenada por distância: `area_publica.nome`, `area_publica.tipo`, `distancia_m` (em texto: "a 650 m").
+  - Por área: `desafios_ativos[].descricao`, `desafios_ativos[].especie_alvo.nome_popular`, `desafios_ativos[].fim` (em texto: "até sexta, 18h").
+  - Selo de capturas guardadas no aparelho (contagem da fila local).
+  - Faixa de aviso quando `usuario.status_consentimento` ≠ `concedido`.
+- **Coleta:**
+  - lon, lat do aparelho · number · obrigatório só para a consulta por proximidade (não é gravado no servidor).
+  - `q` (busca de área por nome) · texto ≥ 2 caracteres · opcional; usado quando a localização é negada.
+- **Ações:**
+  - **Fotografar planta** (botão principal, fixo) → abre a câmera → A02.
+  - Tocar numa área → expande os desafios da área; mapa centraliza nela.
+  - Tocar num desafio → A09 com o desafio aberto.
+  - Puxar para atualizar → `listarAreasPublicas` de novo.
+  - Selo "N guardadas" → A04.
+- **Estados:**
+  - *Carregando:* esqueleto da lista (3 linhas) e mapa sem polígonos; botão Fotografar já ativo.
+  - *Vazio:* "Nenhuma praça ou parque cadastrado a até 2 km. Você pode fotografar plantas em qualquer lugar de João Pessoa." Botão Fotografar em destaque.
+  - *Erro:* "Não conseguimos carregar as áreas." + Tentar de novo; mantém a última lista em cache, com a hora.
+  - *Sucesso:* lista e mapa sincronizados; desafios ativos marcados com ícone e rótulo "Desafio".
+  - *Offline:* faixa "Sem conexão. Você ainda pode fotografar — as fotos ficam guardadas no aparelho." Lista do cache com "atualizada às HH:MM". Mapa base pode faltar; a lista continua.
+  - *Sem permissão (localização negada):* explica em uma frase que a localização serve só para mostrar áreas próximas; botão "Permitir nos ajustes"; campo de busca por nome de praça (lista sem distância).
+  - *Consentimento pendente/negado:* faixa "Aguardando autorização do seu responsável para enviar fotos" → toque leva a A10. Fotografar continua disponível (fica guardado).
+- **Regras:**
+  - Só áreas públicas cadastradas são sugeridas como destino; nunca locais de registros de outras pessoas.
+  - Raio de 2 km; sem leitura de localização em segundo plano.
+  - Sem notificação ou texto de pressão para voltar ao app.
+- **Requisitos · contrato:**
+  - REQ-13, REQ-24, REQ-46, REQ-50, REQ-51
+  - `GET /areas-publicas?lon&lat` ou `?q` (`listarAreasPublicas`) · `GET /me` (`obterMe`)
+- **Acessibilidade:**
+  - O mapa é complementar: toda informação dele está na lista (o leitor de tela pula o mapa e lê a lista).
+  - Distâncias e prazos em texto por extenso, não só ícones.
+  - Faixas de offline e de consentimento anunciadas como mensagem de status (4.1.3), sem roubar o foco.
+  - Botão Fotografar: 56 dp, rótulo "Fotografar planta", alcançável com o polegar na parte inferior.
+- **Anexo:** —

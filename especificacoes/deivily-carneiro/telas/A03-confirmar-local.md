@@ -1,0 +1,46 @@
+## A03 · Confirmar local
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** confirmar onde a planta está, com o mínimo de esforço.
+- **Chega de / vai para:**
+  - Chega de: A02 (Usar esta foto).
+  - Vai para: A04 (Confirmar e guardar) · A02 (Voltar).
+- **Mostra:**
+  - Miniatura da foto.
+  - Mapa com pino na posição do GPS e círculo de precisão.
+  - "Precisão: ±`precisao_m` m".
+  - Nome da `area_publica` em que o ponto está, se estiver dentro de uma ("Parque Zoobotânico Arruda Câmara").
+- **Coleta:**
+  - lon · number · obrigatório (GPS).
+  - lat · number · obrigatório (GPS).
+  - `precisao_m` · number · obrigatório (GPS).
+  - ajuste do pino · opcional · por toque no mapa **ou** pelos botões de direção (passo de 5 m), limitado a 100 m do ponto do GPS.
+  - `capturado_em` · date-time · automático (instante do disparo em A02).
+  - `idempotency_key` · UUIDv4 · gerado ao confirmar.
+- **Ações:**
+  - **Confirmar e guardar** → grava a captura na fila local (foto + campos acima) → A04, que tenta enviar imediatamente.
+  - Voltar → A02 (mantém a foto).
+- **Estados:**
+  - *Carregando:* "Obtendo sua posição…" com esqueleto do mapa (até 20 s).
+  - *Vazio:* não se aplica.
+  - *Erro:* sem posição após 20 s → "Não achamos sinal de GPS. Tente perto de uma área aberta." + Tentar de novo. Sem posição não há registro.
+  - *Sucesso (precisão ≤ 50 m):* pino e botão Confirmar ativo.
+  - *Precisão entre 51 e 100 m:* aviso "Posição aproximada — confira se o pino está na planta" e confirmação explícita.
+  - *Precisão > 100 m:* botão desativado, "Aguardando um sinal melhor…" com contador.
+  - *Fora da área atendida:* (checagem local contra o contorno do município embarcado no app) "Este ponto fica fora de João Pessoa. O Flora Explorer registra só plantas da cidade." Botão desativado. A decisão final é do servidor.
+  - *Offline:* o mapa base pode não carregar; mostra coordenadas e precisão em texto. Confirmar funciona normalmente (a captura fica guardada).
+  - *Sem permissão (localização):* explica que o local é necessário para registrar onde a planta vive e que outras pessoas nunca veem o ponto exato; botão "Permitir nos ajustes". Sem permissão, a captura não pode ser confirmada.
+- **Regras:**
+  - O ponto deve estar dentro do limite municipal (servidor recusa com 422 `fora-da-area`; o banco também recusa).
+  - Precisão: aviso acima de 50 m; recusa acima de 100 m (por isso a célula pública de 250 m não erra de quadrado com frequência).
+  - A localização é lida só nesta tela e em A01, nunca em segundo plano.
+  - A captura é gravada na fila **antes** de qualquer tentativa de envio.
+- **Requisitos · contrato:**
+  - REQ-12, REQ-18, REQ-19, REQ-24
+  - Campos de `RegistroNovo` em `POST /registros` (`criarRegistro`) — enviado por A04.
+- **Acessibilidade:**
+  - Ajuste do pino sem arrastar: toque no mapa ou botões de direção (2.5.7).
+  - Precisão e nome da área anunciados em texto; pino com contraste ≥ 3:1 sobre o mapa (1.4.11).
+  - O motivo do pedido de localização aparece antes do diálogo do sistema.
+  - Alvos de 48 dp.
+- **Anexo:** —

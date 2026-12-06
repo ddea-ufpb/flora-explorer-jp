@@ -1,0 +1,38 @@
+## A10 · Cadastro e autorização
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** criar meu perfil de jogador e pedir a autorização do meu responsável.
+- **Chega de / vai para:**
+  - Chega de: X01 (primeiro login no app, usuário `visitante`) · A04 / A01 (consentimento pendente, negado ou revogado).
+  - Vai para: A01 (Começar a explorar).
+- **Mostra:**
+  - Em três linhas: o que o app guarda (a foto da planta, onde e quando foi tirada), quem vê (só você; seu professor vê pontos e contagens, nunca fotos ou locais) e que um responsável precisa autorizar o envio.
+  - Após o envio: `usuario.status_consentimento` em linguagem simples e o e-mail do responsável mascarado ("r•••@gmail.com", só na sessão — não vem do servidor).
+- **Coleta:**
+  - `apelido` · texto 3–24 (letras, números, espaço, _) · obrigatório · dica: "Não use seu nome completo".
+  - `ano_nascimento` · seleção de ano · obrigatório.
+  - `email_responsavel` · e-mail · obrigatório.
+  - aceite do termo (`versao_termo`) · caixa de seleção · obrigatório.
+- **Ações:**
+  - **Criar perfil e avisar meu responsável** → `POST /contas/adolescente` → estado "aguardando".
+  - **Corrigir e-mail / reenviar** → `POST /contas/adolescente/consentimento/reenvio`.
+  - **Começar a explorar** → A01 (catálogo e câmera liberados; envio só após autorização).
+- **Estados:**
+  - *Carregando:* botão em progresso, campos bloqueados.
+  - *Vazio:* formulário em branco.
+  - *Erro:* 422 `idade-fora-do-publico` → "O Flora Explorer é para quem tem 13 anos ou mais."; 422 `validacao` → mensagem no campo indicado em `campo`; 409 → "Este perfil já existe" → A01; 429 no reenvio → "Aguarde alguns minutos para reenviar".
+  - *Sucesso:* "Pedido enviado. Enquanto seu responsável não responde, você já pode explorar e fotografar — as fotos ficam guardadas."
+  - *Offline:* botão desativado, "Conecte-se para criar seu perfil".
+  - *Sem permissão (negado ou revogado):* "Seu responsável não autorizou o envio de fotos. Você ainda pode explorar o catálogo." + Reenviar pedido.
+- **Regras:**
+  - Idade mínima de 13 anos (pelo ano de nascimento).
+  - Nada além de apelido, ano de nascimento e e-mail do responsável; nome, e-mail e foto da conta Google não são usados.
+  - O link enviado ao responsável vale 7 dias para a primeira decisão.
+- **Requisitos · contrato:**
+  - REQ-02, REQ-03, REQ-04, REQ-06, REQ-07
+  - `POST /contas/adolescente` (`criarContaAdolescente`) · `POST /contas/adolescente/consentimento/reenvio` (`reenviarConsentimento`) · `GET /me` (`obterMe`)
+- **Acessibilidade:**
+  - Rótulos visíveis acima dos campos; erros ligados ao campo e resumidos no topo (3.3.1, 3.3.3).
+  - Sem CAPTCHA (3.3.8).
+  - Termo em linguagem simples, legível sem rolagem horizontal; link para a versão completa.
+- **Anexo:** —

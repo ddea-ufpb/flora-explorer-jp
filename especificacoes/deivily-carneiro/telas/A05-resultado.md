@@ -1,0 +1,47 @@
+## A05 · Resultado do registro
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** descobrir que planta é — e o que essa descoberta rendeu.
+- **Chega de / vai para:**
+  - Chega de: A04 (tocar item enviado; abre sozinha quando a captura acabou de ser enviada com a tela aberta) · A06 (registro de uma descoberta).
+  - Vai para: A07 (Ver espécie) · A02 (Fotografar outra) · A08 (Ver progresso) · A01.
+- **Mostra:**
+  - Foto do próprio registro (URL pré-assinada).
+  - **`status = pendente`:** "Identificando…" e tempo decorrido.
+  - **`status = identificado`:**
+    - `especie.nome_popular`, `especie.nome_cientifico`, `especie.origem` com rótulo ("Nativa da Mata Atlântica", "Exótica", "Exótica invasora").
+    - `confianca` em faixa textual: alta (≥ 0,90), boa (0,70–0,89).
+    - `xp_ganho`; selo "Nova no seu herbário!" se `primeira_descoberta`.
+    - `nivel_atual` e aviso de `subiu_de_nivel`.
+    - `conquistas_novas[].nome` e `.descricao`.
+    - `desafios_concluidos[].descricao`.
+    - `especie.cuidado`, quando existir (ex.: "Espinhos — não toque").
+    - Se `origem = exotica_invasora`: bloco "Esta planta ameaça as nativas. Não arranque nem manuseie — seu registro já ajuda quem cuida das áreas verdes."
+  - **`status = nao_identificado`:** "Não temos certeza. Pode ser:" + até 3 `candidatos[].especie.nome_popular`; dica de nova foto mais de perto. Sem XP.
+  - **`status = falhou`:** "Não conseguimos analisar esta foto." + Fotografar outra.
+- **Coleta:** nada.
+- **Ações:**
+  - Consulta periódica de `GET /registros/{id}` enquanto `pendente`: 1 s após abrir, depois conforme `Retry-After` (2 s, dobrando até 15 s); para em estado terminal ou quando o app vai para segundo plano.
+  - **Ver espécie** → A07 de `especie.id` (ou do candidato tocado).
+  - **Fotografar outra** → A02.
+  - **Ver progresso** → A08.
+- **Estados:**
+  - *Carregando:* `pendente` — indicador de progresso indeterminado + "Identificando…". Após 10 s: "Está demorando mais que o normal. Pode sair — o resultado fica em Envios."
+  - *Vazio:* não se aplica.
+  - *Erro:* 404 → "Registro não encontrado" → A04. Falha de rede durante a consulta → mantém o último estado e "Sem conexão — vamos conferir quando a rede voltar."
+  - *Sucesso:* `identificado`, com celebração curta (≤ 2 s, sem flashes).
+  - *Offline:* mostra o último estado conhecido, com a hora.
+  - *Sem permissão:* registro de outra pessoa → a API responde 404; a tela trata como "não encontrado" (nunca revela que existe).
+- **Regras:**
+  - XP, nível e conquistas exibidos vêm do servidor; o app não calcula nada.
+  - O limiar de "identificado" é decidido no servidor (`parametro_jogo.limiar_confianca`).
+  - Recompensas sem elemento aleatório.
+- **Requisitos · contrato:**
+  - REQ-23, REQ-32, REQ-34, REQ-35, REQ-36, REQ-40, REQ-41, REQ-42, REQ-43, REQ-44, REQ-53, REQ-55
+  - `GET /registros/{id}` (`obterRegistro`) · `GET /registros/{id}/foto` (`obterFotoRegistro`)
+- **Acessibilidade:**
+  - A saída de `pendente` é anunciada uma vez ("Identificada: ipê-amarelo, 60 pontos").
+  - Celebração respeita "reduzir movimento"; nenhuma informação só na animação.
+  - Nome científico em itálico, marcado como latim (3.1.2).
+  - Foto com texto alternativo "Sua foto de [nome popular]" ou "Sua foto, ainda sem identificação".
+- **Anexo:** —
