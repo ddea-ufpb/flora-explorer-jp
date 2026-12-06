@@ -20,6 +20,7 @@ versionada em fotos.jsonl; este script documenta como ela foi feita.
 Uso:  python3 selecionar.py <inat_jp.json> <especies_pb.jsonl> > fotos.jsonl
       (inat_jp.json = resultado de /v1/occurrence/search com PARAMS, todas as páginas)
 """
+
 from __future__ import annotations
 
 import json
@@ -29,15 +30,18 @@ from collections import defaultdict
 
 PARAMS = {
     "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",  # iNaturalist Research-grade Observations
-    "taxonKey": "6", "mediaType": "StillImage", "hasCoordinate": "true",
-    "decimalLatitude": "-7.25,-7.05", "decimalLongitude": "-34.98,-34.79",
+    "taxonKey": "6",
+    "mediaType": "StillImage",
+    "hasCoordinate": "true",
+    "decimalLatitude": "-7.25,-7.05",
+    "decimalLongitude": "-34.98,-34.79",
 }
 SEED = 20261206
 N = 40
 # gbifID -> motivo. Decididas olhando as miniaturas das 40 fotos (sem rosto nem fachada em nenhuma).
 EXCLUIDAS = {
     "5889672357": "o assunto principal é um morcego comendo a fruta",
-    "6550899406": "a foto mostra sobretudo uma mão segurando um aparelho medidor; a planta aparece pequena",
+    "6550899406": "a foto mostra sobretudo uma mão segurando um aparelho; a planta aparece pequena",
     "4129735000": "preterida na troca: planta inteira ao longe, sem detalhe de flor ou fruto",
     "6498537674": "preterida na troca: planta pequena junto a um tronco",
     "6518834889": "preterida na troca: planta pequena junto a um tronco",
@@ -63,24 +67,40 @@ def candidatos(ocorrencias: list[dict], catalogo: set[str]) -> dict[str, list[di
     for r in ocorrencias:
         if r.get("taxonRank") != "SPECIES" or r.get("phylum") != "Tracheophyta":
             continue
-        fotos = [m for m in r.get("media", []) if m.get("type") == "StillImage" and licenca(m) and m.get("identifier")]
+        fotos = [
+            m
+            for m in r.get("media", [])
+            if m.get("type") == "StillImage" and licenca(m) and m.get("identifier")
+        ]
         if not fotos:
             continue
         m = fotos[0]
-        por_especie[r["species"]].append({
-            "gbif_id": str(r["gbifID"]), "especie": r["species"], "familia": r.get("family"),
-            "foto_url": m["identifier"], "licenca": licenca(m),
-            "credito": m.get("rightsHolder") or m.get("creator"),
-            "observacao": r.get("occurrenceID") or r.get("references"),
-            "data": (r.get("eventDate") or "")[:10], "no_catalogo_pb": r["species"] in catalogo,
-        })
+        por_especie[r["species"]].append(
+            {
+                "gbif_id": str(r["gbifID"]),
+                "especie": r["species"],
+                "familia": r.get("family"),
+                "foto_url": m["identifier"],
+                "licenca": licenca(m),
+                "credito": m.get("rightsHolder") or m.get("creator"),
+                "observacao": r.get("occurrenceID") or r.get("references"),
+                "data": (r.get("eventDate") or "")[:10],
+                "no_catalogo_pb": r["species"] in catalogo,
+            }
+        )
     return por_especie
 
 
 def selecionar(por_especie: dict[str, list[dict]], excluidas: dict[str, str]) -> list[dict]:
     rnd = random.Random(SEED)
-    dentro = sorted((s for s in por_especie if por_especie[s][0]["no_catalogo_pb"]), key=lambda s: (-len(por_especie[s]), s))
-    fora = sorted((s for s in por_especie if not por_especie[s][0]["no_catalogo_pb"]), key=lambda s: (-len(por_especie[s]), s))
+    dentro = sorted(
+        (s for s in por_especie if por_especie[s][0]["no_catalogo_pb"]),
+        key=lambda s: (-len(por_especie[s]), s),
+    )
+    fora = sorted(
+        (s for s in por_especie if not por_especie[s][0]["no_catalogo_pb"]),
+        key=lambda s: (-len(por_especie[s]), s),
+    )
     sel: list[dict] = []
     for s in dentro:
         sel += rnd.sample(por_especie[s], min(2, len(por_especie[s])))
@@ -100,7 +120,9 @@ def selecionar(por_especie: dict[str, list[dict]], excluidas: dict[str, str]) ->
     saida = []
     for x in sel:
         if x["gbif_id"] in excluidas:
-            while reservas and (reservas[0]["gbif_id"] in excluidas or reservas[0]["especie"] in presentes):
+            while reservas and (
+                reservas[0]["gbif_id"] in excluidas or reservas[0]["especie"] in presentes
+            ):
                 reservas.pop(0)
             x = reservas.pop(0)
             presentes.add(x["especie"])
@@ -112,7 +134,11 @@ def selecionar(por_especie: dict[str, list[dict]], excluidas: dict[str, str]) ->
 
 def main() -> None:
     ocorrencias = json.load(open(sys.argv[1], encoding="utf-8"))
-    catalogo = {binomio(json.loads(l)["nome_cientifico"]) for l in open(sys.argv[2], encoding="utf-8") if l.strip()}
+    catalogo = {
+        binomio(json.loads(linha)["nome_cientifico"])
+        for linha in open(sys.argv[2], encoding="utf-8")
+        if linha.strip()
+    }
     for x in selecionar(candidatos(ocorrencias, catalogo), EXCLUIDAS):
         print(json.dumps(x, ensure_ascii=False))
 
