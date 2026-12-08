@@ -48,6 +48,7 @@ jobs:
       FOTOS_BUCKET: flora-fotos
       S3_ENDPOINT: http://localhost:8333
       SESSAO_SEGREDO: ci-sessao-segredo-fixo-com-mais-de-32-bytes
+      INTERNO_TOKEN: ci-token-interno-fixo-entre-modulos-com-mais-de-32-bytes
     steps:
       - uses: actions/checkout@v4
 

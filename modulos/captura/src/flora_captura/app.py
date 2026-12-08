@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from . import banco, problemas, registros, sessao
+from . import banco, eventos, interno, problemas, registros, sessao
 from .config import TAMANHO_MAX_FOTO
 from .limite import LimiteCorpo
 
@@ -26,6 +26,8 @@ app.add_middleware(LimiteCorpo, limite=LIMITE_CORPO, caminhos=("/registros",))
 problemas.instalar(app)
 app.include_router(sessao.router)
 app.include_router(registros.router)
+app.include_router(interno.router)
+app.include_router(eventos.router)
 
 
 @app.get("/saude")

@@ -10,7 +10,7 @@ INSERIR = (
     " RETURNING id"
 )
 VALIDO = {
-    "foto": "registros/2026/12/abc.jpg",
+    "foto": "brutas/abc",
     "precisao": 8.5,
     "celula": "31985:1175:36851",
     "atraso": "0 seconds",
@@ -149,3 +149,92 @@ def test_limite_municipal_de_jp_carregado(conn) -> None:
         " FROM limite_municipal WHERE codigo_ibge = '2507507'"
     ).fetchone()
     assert (dentro, fora) == (True, False)
+
+
+# --- Migração 004 (plano 02-02) ----------------------------------------------------------------
+
+FINAL = "registros/2026/12/abc.jpg"
+
+
+@pytest.mark.parametrize(
+    ("status", "foto", "motivo"),
+    [
+        ("recebido", "brutas/abc", None),
+        ("processando", FINAL, None),
+        ("processado", FINAL, None),
+        ("rejeitado", "brutas/abc", "ilegível"),
+        ("rejeitado", FINAL, "sem planta"),
+    ],
+)
+def test_chave_por_estagio_aceita(conn, status, foto, motivo) -> None:
+    assert inserir(conn, status=status, foto=foto, motivo=motivo) is not None
+
+
+@pytest.mark.parametrize(
+    ("status", "foto"),
+    [
+        ("recebido", FINAL),
+        ("processando", "brutas/abc"),
+        ("processado", "brutas/abc"),
+        ("processado", "registros/abc.jpg"),
+        ("recebido", "outra/abc"),
+    ],
+)
+def test_chave_por_estagio_recusa(conn, status, foto) -> None:
+    with pytest.raises(errors.CheckViolation):
+        inserir(conn, status=status, foto=foto)
+
+
+def _saida(conn, **mudancas):
+    valores = {"tipo": "evento", "destino": "catalogo", "estado": "pendente", "enviada": None}
+    valores.update(mudancas)
+    conn.execute(
+        "INSERT INTO saida (tipo, destino, corpo, estado, enviada_em)"
+        " VALUES (%(tipo)s, %(destino)s, '{}', %(estado)s, %(enviada)s)",
+        valores,
+    )
+
+
+def test_saida_valida(conn) -> None:
+    _saida(conn)
+    _saida(conn, tipo="apagar_objeto", destino="s3")
+
+
+@pytest.mark.parametrize(
+    "mudancas",
+    [
+        {"estado": "enviado"},  # enviado sem enviada_em
+        {"tipo": "apagar_objeto", "destino": "catalogo"},
+        {"tipo": "evento", "destino": "s3"},
+        {"destino": "outro"},
+    ],
+)
+def test_saida_invalida(conn, mudancas) -> None:
+    with pytest.raises(errors.CheckViolation):
+        _saida(conn, **mudancas)
+
+
+def test_resultado_identificado_exige_especie(conn) -> None:
+    rid = inserir(conn, status="processando", foto=FINAL)[0]
+    with pytest.raises(errors.CheckViolation):
+        conn.execute(
+            "INSERT INTO resultado_identificacao (registro_id, resultado, ocorrido_em)"
+            " VALUES (%s, 'identificado', now())",
+            (rid,),
+        )
+
+
+def test_resultado_some_com_o_registro(conn) -> None:
+    rid = inserir(conn, status="processando", foto=FINAL)[0]
+    conn.execute(
+        "INSERT INTO resultado_identificacao (registro_id, resultado, ocorrido_em)"
+        " VALUES (%s, 'nao_identificado', now())",
+        (rid,),
+    )
+    conn.execute("DELETE FROM registro WHERE id = %s", (rid,))
+    assert (
+        conn.execute(
+            "SELECT count(*) FROM resultado_identificacao WHERE registro_id = %s", (rid,)
+        ).fetchone()[0]
+        == 0
+    )

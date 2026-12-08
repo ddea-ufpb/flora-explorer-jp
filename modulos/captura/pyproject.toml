@@ -5,7 +5,10 @@ description = "Módulo captura do Flora Explorer JP"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]",
+    "httpx>=0.29.0",
     "minio>=7.2.20",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
     "psycopg[binary,pool]>=3.3.9",
     "pyjwt>=2.15.1",
 ]

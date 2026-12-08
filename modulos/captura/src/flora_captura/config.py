@@ -17,6 +17,20 @@ VALIDADE_SESSAO_DIAS = 30  # CONTRATOS C1
 SEGREDO_MIN_BYTES = 32
 CODIGO_IBGE_JP = "2507507"
 
+# Compressão (QUESTIONARIO 3.1, 3.6)
+LADO_MAX_PX = 1600
+QUALIDADE_JPEG = 80
+MAX_PIXELS = 40_000_000  # acima disso a foto é recusada (bomba de descompressão)
+PRAZO_TAREFA_S = 120  # tarefa em_andamento além disso volta a ser pega
+TENTATIVAS_MAX = 3
+ESPERAS_S = (2, 8, 30)  # espera antes da 2ª e da 3ª tentativa (QUESTIONARIO 4.5)
+
+# Saída (CONTRATOS §1, regra 4)
+ESPERA_SAIDA_MAX_S = 600
+TIMEOUT_HTTP_S = 5.0
+VALIDADE_URL_FOTO_S = 5 * 60  # QUESTIONARIO 3.4
+DESTINOS_EVENTO = ("identificacao", "catalogo", "mapa")
+
 
 class ConfiguracaoAusente(RuntimeError):
     """Variável obrigatória faltando ou inválida."""
@@ -47,6 +61,31 @@ def _database_url() -> str:
     host = os.environ.get("DB_HOST") or "127.0.0.1"
     porta = os.environ.get("DB_PORTA") or "5432"
     return f"postgresql://captura_app:{senha}@{host}:{porta}/flora"
+
+
+def _segredo(nome: str) -> str:
+    segredo = _obrigatoria(nome)
+    if len(segredo.encode()) < SEGREDO_MIN_BYTES:
+        raise ConfiguracaoAusente(f"{nome} precisa de pelo menos {SEGREDO_MIN_BYTES} bytes")
+    if segredo.startswith("troque-me"):
+        raise ConfiguracaoAusente(f"{nome} ainda é o valor de exemplo; gere um aleatório")
+    return segredo
+
+
+def interno_token() -> str:
+    """Segredo das rotas /interno/* e /eventos entre módulos (CONTRATOS §1, regra 5)."""
+    return _segredo("INTERNO_TOKEN")
+
+
+def url_destino(destino: str) -> str | None:
+    """URL base de outro módulo (IDENTIFICACAO_URL, CATALOGO_URL, MAPA_URL), ou None."""
+    valor = os.environ.get(f"{destino.upper()}_URL", "").rstrip("/")
+    return valor or None
+
+
+def s3_endpoint_publico() -> str:
+    """Host que a PWA alcança para baixar a foto; entra na assinatura da URL."""
+    return os.environ.get("S3_ENDPOINT_PUBLICO") or carregar().s3_endpoint
 
 
 def segredo_sessao() -> str:
