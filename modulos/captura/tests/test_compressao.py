@@ -55,7 +55,7 @@ def test_compressao_grava_final_sem_exif(
     assert final.size == lado_esperado
     assert max(final.size) <= config.LADO_MAX_PX
     assert len(final.getexif()) == 0  # nem GPS, nem câmera, nem orientação
-    assert "exif" not in final.info and "icc_profile" not in final.info
+    assert not {"exif", "icc_profile", "comment", "xmp"} & final.info.keys()
 
     assert _fila(linha, rid) == ("concluida", 0)
     corpo = linha(

@@ -35,7 +35,7 @@ def jpeg_com_gps(largura=3000, altura=2000) -> bytes:
         3: "W",
         4: (34.0, 51.0, 47.0),
     }
-    return _salvar(img, "JPEG", quality=90, exif=exif)
+    return _salvar(img, "JPEG", quality=90, exif=exif, comment=b"rua tal, 123")
 
 
 def png(largura=2400, altura=1200) -> bytes:

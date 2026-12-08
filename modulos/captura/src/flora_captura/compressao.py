@@ -76,7 +76,9 @@ def comprimir(bruta: bytes) -> bytes:
                     imagem = imagem.convert("RGB")
                 imagem.thumbnail((config.LADO_MAX_PX, config.LADO_MAX_PX), Image.Resampling.LANCZOS)
                 saida = io.BytesIO()
-                # Sem exif= nem icc_profile=: nada dos metadados originais vai para o arquivo.
+                # Sem exif= nem icc_profile=, e sem o info original (o JPEG copiaria o comentário
+                # COM): nada dos metadados da foto enviada vai para o arquivo.
+                imagem.info = {}
                 imagem.save(saida, "JPEG", quality=config.QUALIDADE_JPEG, optimize=True)
                 return saida.getvalue()
     except (Image.DecompressionBombError, Image.DecompressionBombWarning):
