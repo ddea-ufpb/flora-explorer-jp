@@ -252,9 +252,14 @@ simultâneas; os termos atuais dizem 20.)
 fotos com a espécie conhecida (gabarito) para medir acertos e erros?
 *Sugestão:* limiar inicial de 0,50, calibrado com no mínimo 30 fotos rotuladas pelo grupo em JP.
 
-**Resposta:** De acordo com o limiar inicial de 0,50. O gabarito ainda não existe: o grupo tira 40
-fotos de pelo menos 20 espécies comuns em JP, com a espécie confirmada, até 08/12, sem pessoas nem
-fachadas. Calibração: para cada limiar de 0,30 a 0,90, medir a precisão entre os identificados e a
+**Resposta:** De acordo com o limiar inicial de 0,50. Gabarito: **40 fotos públicas de 31 espécies
+de plantas de JP**, em [`modulos/identificacao/gabarito/`](modulos/identificacao/gabarito/), em vez
+de fotos tiradas à mão pelo grupo (decisão do grupo com o professor em 06/12). São observações do
+iNaturalist com a espécie conferida pela comunidade (grau de pesquisa), obtidas pelo GBIF, com
+licença CC0 ou CC-BY 4.0, crédito do autor e link da observação. Todas foram conferidas a olho, sem
+pessoas nem fachadas. 34 são de espécies do catálogo da PB e 6 de fora (caminho `nao_identificado`,
+4.3). Limite declarado: o Pl@ntNet pode ter visto fotos do iNaturalist no treino, o que deixaria o
+limiar otimista; ele é revisto com os primeiros registros reais. Calibração: para cada limiar de 0,30 a 0,90, medir a precisão entre os identificados e a
 cobertura (fração identificada). Escolhemos o menor limiar com precisão ≥ 90%, porque dizer a
 espécie errada com segurança é pior do que não dizer. As respostas do Pl@ntNet ao gabarito ficam
 gravadas e viram fixtures (4.6).
