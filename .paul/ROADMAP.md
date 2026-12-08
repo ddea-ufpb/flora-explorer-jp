@@ -55,7 +55,7 @@ Phases: 1 of 5 complete
 
 **Plans:**
 - [x] 02-01: Captura — sessão anônima (C1), envio validado e idempotente (C2), S3 privado (SeaweedFS), fila de compressão
-- [ ] 02-02: Captura — workers de compressão (sem EXIF), C3, chamada C4, consumo de E1, DELETE + E3
+- [x] 02-02: Captura — workers de compressão (sem EXIF), C3, chamada C4, consumo de E1, DELETE + E3
 - [ ] 02-03: Identificação — fila de tarefas (C4), adaptador Pl@ntNet + `plantnet-falso`, workers com semáforo e orçamento, resolução (C5/C6), E1 por outbox
 - [ ] 02-04: Integração no Compose (apps com banco e MinIO) e fluxo ponta a ponta captura → identificação
 
