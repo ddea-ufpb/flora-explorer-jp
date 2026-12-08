@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 5 (Fundação) — Complete (3 of 3 plans)
-Plan: 01-03 complete; next: Phase 2 planning
-Status: Phase 1 complete, ready for Phase 2 PLAN
-Last activity: 2026-12-03 14:26 — UNIFY 01-03; QUESTIONARIO.md entregue aos alunos
+Phase: 2 of 5 (Captura + Identificação) — Planning
+Plan: 02-01 created, awaiting approval (fase dividida em 4 planos: 02-01 captura/envio, 02-02 captura/workers+C3/C4/E1/E3, 02-03 identificação, 02-04 integração)
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-08 — Created .paul/phases/02-captura-identificacao/02-01-PLAN.md
 
 Progress:
 - Milestone: [██░░░░░░░░] 20%
-- Phase 1: [██████████] 100%
+- Phase 2: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - Phase 1 done]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -43,29 +43,28 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 01-01: módulos = pacotes `flora-<m>` sem import cruzado; CI com `ci-ok` como check único; `fastapi[standard]`
 - 01-03: deploy = imagens no GHCR publicadas só após ci-ok verde em main; main protegida (PR + ci-ok, admins incluídos)
 - 01-02: schema + papel LOGIN por módulo; regras de produto em CHECK; `DATABASE_URL` opcional (POSTGRES_PASSWORD + DB_PORTA); migrações 001 corrigidas no lugar
+- Fase 2 (QUESTIONARIO, PR #7): captura = Deivily (`dbreno`), identificação = Lucas (`LucasGabrielFontes`); sessão anônima emitida pelo servidor (JWT HS256, `SESSAO_SEGREDO`); foto nunca pública; MinIO privado com URL assinada 5 min; fila no Postgres (`SKIP LOCKED`), tarefa da identificação via `POST /interno/tarefas`; Pl@ntNet único provedor (500/dia, 20 simultâneas); limiar inicial 0,50; k ≥ 3 + `ATRASO_PUBLICACAO_H`
+- Fase 2 dividida em 4 planos por módulo; PRs #8, #9 e #10 (CONTRATOS.md, especificações, gabarito) entram antes do APPLY do 02-01
 
 ### Deferred Issues
-- Política de borrão/recorte de pessoa ou residência nas fotos (bloqueia exposição pública de imagem)
-- Proposta C4 (`especie_nome_popular`) aguarda aceite do grupo
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02)
 
 ### Blockers/Concerns
 - Artefatos de entrada listados no README ausentes do repo: `CONTRATOS.md`, FI-01 de cada integrante, teste de independência, telas e arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`)
-- Responsáveis de `captura` e `identificacao` a definir
 - Prazo curto: 2026-12-17
-- Fase 2 depende das respostas do `QUESTIONARIO.md` (prazo: próxima sessão)
-- Pacotes GHCR privados; tornar públicos (QUESTIONARIO §0)
+- PRs #8, #9, #10 abertos (CI verde): merge antes do APPLY do 02-01
+- GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
+- 1 aprovação obrigatória em main (checkpoint do 02-01): PRs do PAUL passam a depender de aprovação de Deivily ou Lucas
 
 ## Session Continuity
 
-Last session: 2026-12-03 14:40
-Stopped at: Pausa após Fase 1 completa (01-03 fechado, QUESTIONARIO.md entregue)
-Next action: ler respostas do QUESTIONARIO.md (e conferir pacotes GHCR públicos), depois /paul:plan para a Fase 2
-Resume file: .paul/HANDOFF-2026-12-03.md
+Last session: 2026-12-08
+Stopped at: Plan 02-01 created
+Next action: merge dos PRs #8, #9, #10; revisar e aprovar o plano, depois /paul:apply .paul/phases/02-captura-identificacao/02-01-PLAN.md
+Resume file: .paul/phases/02-captura-identificacao/02-01-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Fase 2 travada nas seções 1–4 do QUESTIONARIO.md (responsáveis, auth, storage, fila, provedor/chave, limiar)
-- Pacotes GHCR privados; pull anônimo pendente (QUESTIONARIO §0)
+- Branch do plano: paul/plan-02-01 (inclui o commit de pausa do PR #6, que pode ser fechado)
 Git strategy: branch + PR (main protegida)
 
 ---
