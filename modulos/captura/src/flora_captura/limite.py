@@ -4,14 +4,18 @@ Content-Length acima do limite responde 413 na hora; sem ele (chunked), conta os
 e interrompe ao passar. O tamanho exato da foto é conferido de novo na rota.
 """
 
+from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .problemas import resposta
 from .registros import MSG_TAMANHO
 
 
-class _CorpoGrande(Exception):
-    pass
+class _CorpoGrande(HTTPException):
+    """HTTPException para o FastAPI repassar (outro erro no parse do corpo viraria 400)."""
+
+    def __init__(self) -> None:
+        super().__init__(413, MSG_TAMANHO)
 
 
 class LimiteCorpo:

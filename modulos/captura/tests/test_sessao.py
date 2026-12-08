@@ -77,3 +77,16 @@ def test_token_ausente_ou_invalido_da_401(cliente, cabecalhos) -> None:
         assert r.status_code == 401, r.text
         assert r.headers["content-type"].startswith("application/problem+json")
         assert r.json()["status"] == 401
+
+
+@pytest.mark.parametrize(
+    "segredo",
+    ["curto", "troque-me-gere-um-segredo-aleatorio-com-48-bytes", ""],
+    ids=["curto", "exemplo", "vazio"],
+)
+def test_segredo_fraco_ou_de_exemplo_recusado(monkeypatch, segredo) -> None:
+    from flora_captura import config
+
+    monkeypatch.setenv("SESSAO_SEGREDO", segredo)
+    with pytest.raises(config.ConfiguracaoAusente):
+        config.segredo_sessao()

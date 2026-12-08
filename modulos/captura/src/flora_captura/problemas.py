@@ -1,9 +1,18 @@
 """Erros em application/problem+json (RFC 9457), como pede CONTRATOS.md §1, regra 6."""
 
+import logging
+
+import psycopg
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from minio.error import MinioException
+from psycopg_pool import PoolTimeout
 from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from .config import ConfiguracaoAusente
+
+log = logging.getLogger(__name__)
 
 TIPO_PROBLEMA = "application/problem+json"
 
@@ -58,3 +67,18 @@ def instalar(app: FastAPI) -> None:
             local = ".".join(str(p) for p in item.get("loc", ()) if p not in ("body", "query"))
             partes.append(f"{local}: {item.get('msg', 'inválido')}")
         return resposta(422, "; ".join(partes) or "dados inválidos")
+
+    # Banco, S3 ou configuração fora do ar: 503 em problem+json, que a fila offline do aparelho
+    # entende como "tente de novo". Detalhe técnico só no log.
+    @app.exception_handler(psycopg.Error)
+    @app.exception_handler(PoolTimeout)
+    @app.exception_handler(MinioException)
+    @app.exception_handler(ConfiguracaoAusente)
+    async def _indisponivel(_: Request, erro: Exception) -> JSONResponse:
+        log.error("dependência indisponível: %s", type(erro).__name__)
+        return resposta(503, "Serviço temporariamente indisponível; tente de novo.")
+
+    @app.exception_handler(Exception)
+    async def _interno(_: Request, erro: Exception) -> JSONResponse:
+        log.exception("erro interno", exc_info=erro)
+        return resposta(500, "Erro interno.")

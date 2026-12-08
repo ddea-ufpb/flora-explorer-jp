@@ -41,11 +41,26 @@ services:
       retries: 30
 
   # APIs dos módulos: só sobem com `docker compose --profile apps up`. Sempre puxam a imagem
-  # publicada no GHCR (nunca constroem o código local com o nome dela). Ainda não usam o banco.
+  # publicada no GHCR (nunca constroem o código local com o nome dela). Só a captura usa banco
+  # e S3 por enquanto (plano 02-01); as outras entram no 02-03 e no 02-04.
   captura:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
     pull_policy: always
+    environment:
+      DB_HOST: db
+      DB_PORTA: "5432"
+      DB_SENHA_CAPTURA: ${DB_SENHA_CAPTURA:?defina no .env}
+      SESSAO_SEGREDO: ${SESSAO_SEGREDO:?defina no .env}
+      S3_ENDPOINT: http://s3:8333
+      S3_ACESSO_CAPTURA: ${S3_ACESSO_CAPTURA:?defina no .env}
+      S3_SEGREDO_CAPTURA: ${S3_SEGREDO_CAPTURA:?defina no .env}
+      FOTOS_BUCKET: ${FOTOS_BUCKET:-flora-fotos}
+    depends_on:
+      db:
+        condition: service_healthy
+      s3:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${PORTA_CAPTURA:-8001}:8000"
 

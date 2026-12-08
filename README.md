@@ -217,7 +217,8 @@ TAG=<sha> docker compose --profile apps up -d       # uma versão publicada espe
 
 O Compose sempre puxa a imagem publicada. Para testar o código local, construa com outro nome:
 `docker build -f infra/docker/Dockerfile --build-arg MODULO=mapa -t flora-mapa:local .`.
-As APIs ainda não usam o banco; o `db` sobe sem profile, como antes.
+No profile `apps`, a captura recebe banco (`db`) e S3 (`s3`) pelo nome do serviço; as outras APIs
+ainda não usam o banco. `db` e `s3` sobem sem profile.
 
 ## Artefatos de entrada do `/paul:init`
 
