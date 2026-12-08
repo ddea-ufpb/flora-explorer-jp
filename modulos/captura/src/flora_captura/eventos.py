@@ -65,6 +65,10 @@ RETURNING registro_id
 """
 
 
+class _ForaDeOrdem(Exception):
+    pass
+
+
 def _aplicar_e1(envelope: Envelope, dados: DadosE1) -> str:
     with banco.pool().connection() as conn, conn.transaction():
         novo = conn.execute(
@@ -79,6 +83,10 @@ def _aplicar_e1(envelope: Envelope, dados: DadosE1) -> str:
         ).fetchone()
         if registro is None:
             return "registro_inexistente"  # apagado: 2xx para a saída do publicador não travar
+        if registro[0] == "recebido":
+            # Ainda sem foto final: não deveria acontecer (a tarefa só sai depois da compressão).
+            # Exceção desfaz a transação, inclusive o evento_recebido: o publicador reenvia depois.
+            raise _ForaDeOrdem
         aplicado = conn.execute(
             _SQL_RESULTADO,
             {
@@ -116,5 +124,8 @@ async def receber_evento(envelope: Envelope) -> dict:
             f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in erro.errors()
         )
         raise Problema(422, f"dados de {E1} inválidos: {detalhe}") from None
-    situacao = await run_in_threadpool(_aplicar_e1, envelope, dados)
+    try:
+        situacao = await run_in_threadpool(_aplicar_e1, envelope, dados)
+    except _ForaDeOrdem:
+        raise Problema(409, "Registro ainda sem foto processada; reenvie mais tarde.") from None
     return {"evento_id": str(envelope.evento_id), "situacao": situacao}

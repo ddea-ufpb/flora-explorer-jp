@@ -131,3 +131,15 @@ def test_eventos_sem_token_interno_401(cliente, linha, processando, autores):
     assert cliente.post("/eventos", json=evento).status_code == 401
     _, cab_sessao = autores()
     assert cliente.post("/eventos", headers=cab_sessao, json=evento).status_code == 401
+
+
+def test_e1_antes_da_compressao_409_e_nao_consome(cliente, autores, interno, linha, processar):
+    rid = _novo(cliente, autores, img.png(300, 200))
+    evento = _e1(linha, rid)
+    r = cliente.post("/eventos", headers=interno, json=evento)
+    assert r.status_code == 409
+    processar()
+    # O mesmo evento, reenviado depois da compressão, é aplicado (não ficou marcado como visto).
+    r = cliente.post("/eventos", headers=interno, json=evento)
+    assert r.json()["situacao"] == "aplicado"
+    assert _estado(linha, rid)[0] == "processado"
