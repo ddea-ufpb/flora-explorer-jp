@@ -1,0 +1,34 @@
+## A06 · Meu herbário
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** ver as espécies que eu já descobri.
+- **Chega de / vai para:**
+  - Chega de: barra de navegação · A05 (selo "nova no herbário").
+  - Vai para: A07 (tocar uma espécie) · A02 (estado vazio) · A05 (abrir o registro da descoberta).
+- **Mostra:**
+  - "`total_descobertas` de `total_catalogo` espécies".
+  - Grade de cartões, por `descoberta_em` decrescente: miniatura (foto do `primeiro_registro_id` via URL pré-assinada; se indisponível, `especie.imagem_referencia_url`), `especie.nome_popular`, `especie.nome_cientifico`, `especie.origem`, `descoberta_em`, `total_registros`.
+- **Coleta:**
+  - filtro `origem` · enum (`nativa`, `exotica`, `exotica_invasora`) · opcional.
+- **Ações:**
+  - Aplicar filtro → `GET /descobertas?origem=`.
+  - Rolar até o fim → próxima página (`cursor`).
+  - Tocar cartão → A07; "Ver minha foto" no cartão → A05 do `primeiro_registro_id`.
+- **Estados:**
+  - *Carregando:* esqueleto de 6 cartões.
+  - *Vazio:* "Seu herbário está vazio. Toda planta que você identificar entra aqui." + Fotografar → A02. Com filtro ativo: "Nenhuma espécie desse tipo ainda" + Limpar filtro.
+  - *Erro:* "Não conseguimos carregar seu herbário" + Tentar de novo.
+  - *Sucesso:* grade completa, contador no topo.
+  - *Offline:* último herbário em cache; fotos indisponíveis mostram a imagem de referência ou um marcador neutro.
+  - *Sem permissão:* sessão expirada (401) → X01.
+- **Regras:**
+  - Só descobertas do próprio usuário.
+  - Uma espécie aparece uma vez, mesmo com vários registros.
+- **Requisitos · contrato:**
+  - REQ-09, REQ-23, REQ-41
+  - `GET /descobertas` (`listarDescobertas`) · `GET /registros/{id}/foto` (`obterFotoRegistro`)
+- **Acessibilidade:**
+  - Grade exposta ao leitor de tela como lista, cada cartão com um único nome acessível ("Ipê-amarelo, Handroanthus albus, nativa, descoberto em 3 de outubro").
+  - Filtro com rótulo visível e estado anunciado.
+  - Contagem em texto ("12 de 40 espécies").
+- **Anexo:** —

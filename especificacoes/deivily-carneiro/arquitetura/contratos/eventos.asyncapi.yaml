@@ -1,0 +1,100 @@
+asyncapi: 3.0.0
+info:
+  title: Flora Explorer JP — Eventos de identificação
+  version: 1.0.0
+  description: |
+    Mensagens entre a API (Spring Boot) e o worker de identificação (Python) via RabbitMQ.
+    Entrega "pelo menos uma vez": produtor publica a partir da outbox (REQ-30); consumidores são idempotentes (REQ-31, REQ-33).
+    Mensagens persistentes (delivery_mode 2) em filas duráveis (qualidade.md, Q1).
+defaultContentType: application/json
+
+servers:
+  local:
+    host: rabbitmq:5672
+    protocol: amqp
+    protocolVersion: 0.9.1
+
+channels:
+  registroIdentificar:
+    address: registro.identificar
+    description: Fila de trabalho do worker. Exchange `flora.registros` (topic), routing key `registro.identificar`.
+    messages:
+      pedidoIdentificacao: { $ref: '#/components/messages/PedidoIdentificacao' }
+    bindings:
+      amqp:
+        is: routingKey
+        exchange: { name: flora.registros, type: topic, durable: true }
+        queue: { name: registro.identificar, durable: true, exclusive: false, autoDelete: false }
+  registroIdentificarDlq:
+    address: registro.identificar.dlq
+    description: Mensagens esgotadas após 3 tentativas (REQ-32). A API consome e marca `registro.status = falhou`.
+    messages:
+      pedidoIdentificacao: { $ref: '#/components/messages/PedidoIdentificacao' }
+  registroIdentificado:
+    address: registro.identificado
+    description: Resultados publicados pelo worker e consumidos pela API.
+    messages:
+      resultadoIdentificacao: { $ref: '#/components/messages/ResultadoIdentificacao' }
+
+operations:
+  publicarPedido:
+    action: send
+    channel: { $ref: '#/channels/registroIdentificar' }
+    summary: API (relay da outbox) publica um pedido por registro aceito.
+  consumirPedido:
+    action: receive
+    channel: { $ref: '#/channels/registroIdentificar' }
+    summary: Worker consome; prefetch = 1 por consumidor; ack só após publicar o resultado.
+  consumirDlq:
+    action: receive
+    channel: { $ref: '#/channels/registroIdentificarDlq' }
+    summary: API marca o registro como falhou.
+  publicarResultado:
+    action: send
+    channel: { $ref: '#/channels/registroIdentificado' }
+    summary: Worker publica o resultado.
+  consumirResultado:
+    action: receive
+    channel: { $ref: '#/channels/registroIdentificado' }
+    summary: API aplica o resultado numa transação (status, descoberta, lancamento_xp, conquistas, desafios).
+
+components:
+  messages:
+    PedidoIdentificacao:
+      name: PedidoIdentificacao
+      headers:
+        type: object
+        properties:
+          message_id: { type: string, description: "= outbox_evento.id; usado para deduplicação" }
+          x-death-count: { type: integer }
+      payload:
+        type: object
+        required: [registro_id, foto_chave, hash_foto, enviado_em]
+        properties:
+          registro_id: { type: string, format: uuid }
+          foto_chave: { type: string, description: Chave no bucket privado; o worker lê com credencial própria somente-leitura }
+          hash_foto: { type: string, pattern: '^[a-f0-9]{64}$' }
+          enviado_em: { type: string, format: date-time }
+    ResultadoIdentificacao:
+      name: ResultadoIdentificacao
+      payload:
+        type: object
+        description: |
+          O worker informa a melhor hipótese e a confiança; quem decide entre `identificado` e
+          `nao_identificado` é a API, comparando `confianca` com `parametro_jogo.limiar_confianca` (REQ-34).
+          Assim o limiar muda sem redeploy do worker.
+        required: [registro_id, especie_id, confianca, modelo_versao, processado_em]
+        properties:
+          registro_id: { type: string, format: uuid }
+          especie_id: { type: string, format: uuid, description: Melhor hipótese }
+          confianca: { type: number, minimum: 0, maximum: 1 }
+          candidatos:
+            type: array
+            maxItems: 3
+            items:
+              type: object
+              properties:
+                especie_id: { type: string, format: uuid }
+                confianca: { type: number }
+          modelo_versao: { type: string, examples: [mock] }
+          processado_em: { type: string, format: date-time }

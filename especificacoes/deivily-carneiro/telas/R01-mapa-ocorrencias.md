@@ -1,0 +1,39 @@
+## R01 · Mapa de ocorrências
+
+- **Superfície · ator:** painel web (desktop) · pesquisador / gestor ambiental
+- **Objetivo:** ver onde a cidade registra espécies — em especial as exóticas invasoras — sem expor quem registrou.
+- **Chega de / vai para:**
+  - Chega de: X01 (pesquisador) · R02 (Ver no mapa) · menu.
+  - Vai para: R02 (Ver relatório com estes filtros).
+- **Mostra:**
+  - Mapa de João Pessoa com as células de 250 m (`celula_publica`) preenchidas por faixa de `total_registros`; legenda com as faixas.
+  - Painel da célula selecionada: `celula_publica`, `total_registros`, `total_especies`, `total_exoticas_invasoras`.
+  - Nota metodológica fixa: "Células com menos de 3 participantes não aparecem. Dados com pelo menos 24 h de atraso. Apenas registros identificados."
+  - Alternância **Mapa / Tabela** (mesmos dados).
+- **Coleta:**
+  - `origem` · enum · opcional (atalho "Só exóticas invasoras").
+  - `especie_id` · busca no catálogo · opcional.
+  - `de`, `ate` · data · opcionais.
+  - `bbox` · derivado da área visível do mapa.
+- **Ações:**
+  - Mudar filtro ou mover o mapa → `GET /ocorrencias/celulas` (com espera de 400 ms após o último movimento).
+  - Selecionar célula → painel de detalhe.
+  - **Ver relatório** → R02 com os mesmos filtros.
+- **Estados:**
+  - *Carregando:* camada de células esmaecida + indicador; filtros continuam editáveis.
+  - *Vazio:* "Nenhuma célula atende aos critérios de anonimato neste recorte. Amplie o período ou a área."
+  - *Erro:* 422 (bbox ou datas inválidas) → mensagem no filtro; outros → faixa com Tentar de novo.
+  - *Sucesso:* células e legenda; contagem total no rodapé.
+  - *Offline:* faixa "Sem conexão"; última camada carregada, marcada como desatualizada.
+  - *Sem permissão:* papel ≠ pesquisador (403) → "Acesso a dados de pesquisa é concedido pelo administrador."
+- **Regras:**
+  - Só agregados por célula; nenhum ponto, nenhum apelido, nenhuma foto.
+  - k-anonimato (k = 3) e atraso de 24 h aplicados pelo servidor, não pela tela.
+- **Requisitos · contrato:**
+  - REQ-70, REQ-71, REQ-72
+  - `GET /ocorrencias/celulas` (`listarOcorrenciasCelulas`) · `GET /especies` (`buscarEspecies`)
+- **Acessibilidade:**
+  - A visão **Tabela** é equivalente ao mapa e é alcançável por teclado antes do mapa (1.1.1, 1.3.1).
+  - Paleta sequencial com contraste ≥ 3:1 entre faixas adjacentes e o fundo; faixa também indicada por padrão/rótulo no detalhe (1.4.1, 1.4.11).
+  - *Pan* e zoom por botões e teclado, além do arraste (2.5.7).
+- **Anexo:** —

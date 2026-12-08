@@ -1,0 +1,34 @@
+## A08 · Meu progresso
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** ver meu nível, meus pontos e o que falta para as próximas conquistas.
+- **Chega de / vai para:**
+  - Chega de: barra de navegação · A05 (Ver progresso).
+  - Vai para: A06 (tocar em "descobertas") · demais abas.
+- **Mostra:**
+  - `nivel`, `pontuacao_total`, barra até o próximo nível com `xp_proximo_nivel` ("faltam 140 pontos para o nível 3").
+  - `total_descobertas`.
+  - Lista de todas as `conquistas`: `nome`, `descricao`, `criterio_texto` (regra em linguagem simples), `obtida_em` ou "Ainda não".
+  - Seção "Como ganho pontos": regras fixas de pontuação, lidas do servidor.
+- **Coleta:** nada.
+- **Ações:**
+  - Abrir → `GET /progresso`.
+  - Tocar "descobertas" → A06.
+- **Estados:**
+  - *Carregando:* esqueleto do cabeçalho e da lista.
+  - *Vazio:* nível 1, 0 pontos: "Identifique sua primeira planta para começar." Conquistas listadas como "Ainda não".
+  - *Erro:* "Não conseguimos carregar seu progresso" + Tentar de novo.
+  - *Sucesso:* cabeçalho e conquistas obtidas primeiro.
+  - *Offline:* último progresso em cache, com "atualizado às HH:MM"; nunca soma pontos localmente.
+  - *Sem permissão:* 401 → X01.
+- **Regras:**
+  - Sem ranking, sem comparação com colegas.
+  - Sem sequências diárias nem contagem regressiva.
+  - Toda conquista mostra o critério antes de ser obtida.
+- **Requisitos · contrato:**
+  - REQ-42, REQ-43, REQ-44, REQ-45, REQ-46
+  - `GET /progresso` (`obterProgresso`)
+- **Acessibilidade:**
+  - Barra de progresso com valor acessível em texto ("260 de 400 pontos").
+  - Conquistas não obtidas distinguidas por texto ("Ainda não"), não só por tom de cinza.
+- **Anexo:** —

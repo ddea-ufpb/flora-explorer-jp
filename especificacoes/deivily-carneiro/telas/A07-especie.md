@@ -1,0 +1,40 @@
+## A07 · Perfil da espécie
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** aprender sobre uma planta da cidade.
+- **Chega de / vai para:**
+  - Chega de: A05 (Ver espécie / candidato) · A06 (cartão) · A09 (espécie-alvo de desafio).
+  - Vai para: A02 (Fotografar) · voltar à origem · link externo da fonte.
+- **Mostra:**
+  - `imagem_referencia_url` (ou ilustração neutra).
+  - `nome_popular`, `nome_cientifico`, `familia`, `bioma`.
+  - `origem` com rótulo e explicação de uma linha.
+  - `status_ameaca`, quando houver.
+  - `descricao`.
+  - `cuidado`, em destaque, quando houver.
+  - Bloco de exótica invasora (quando `origem = exotica_invasora`): por que ameaça as nativas e "não arranque nem manuseie".
+  - `descoberta_pelo_usuario` / `descoberta_em`: "Você encontrou em 3 de outubro" ou "Ainda não encontrada por você".
+  - Crédito: `fonte_ref` ("Fonte: Flora e Funga do Brasil").
+- **Coleta:** nada.
+- **Ações:**
+  - Abrir → `GET /especies/{id}`.
+  - **Fotografar** → A02.
+  - **Ver na fonte** → abre `fonte_ref` no navegador (aviso de saída do app).
+- **Estados:**
+  - *Carregando:* esqueleto de imagem e de três parágrafos.
+  - *Vazio:* não se aplica (toda espécie tem `descricao`).
+  - *Erro:* 404 → "Espécie não encontrada" + Voltar; outros → Tentar de novo.
+  - *Sucesso:* perfil completo.
+  - *Offline:* perfil do cache se já visto (o catálogo é pequeno e é guardado no aparelho após o primeiro acesso); senão, "Conecte-se para ver esta espécie".
+  - *Sem permissão:* 401 → X01.
+- **Regras:**
+  - Catálogo somente leitura: nenhuma ação de edição.
+  - Alerta de manuseio sempre visível quando `cuidado` existir.
+- **Requisitos · contrato:**
+  - REQ-52, REQ-53, REQ-85, REQ-86
+  - `GET /especies/{id}` (`obterEspecie`)
+- **Acessibilidade:**
+  - Imagem com texto alternativo descritivo (forma da folha, cor da flor), não só o nome.
+  - `nome_cientifico` marcado como latim (3.1.2).
+  - Texto ampliável a 200% sem corte; link externo anunciado como tal.
+- **Anexo:** —

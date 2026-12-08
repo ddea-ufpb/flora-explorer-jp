@@ -1,0 +1,40 @@
+## A02 · Câmera
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** fotografar a planta com nitidez suficiente para identificar.
+- **Chega de / vai para:**
+  - Chega de: A01 (Fotografar) · A05 (Fotografar outra) · A06 (herbário vazio) · A07 (Fotografar).
+  - Vai para: A03 (após "Usar esta foto") · tela de origem (Fechar).
+- **Mostra:**
+  - Visor da câmera traseira, com moldura de enquadramento.
+  - Dica fixa de uma linha: "Chegue perto de uma folha ou flor, com luz."
+  - Depois do disparo: pré-visualização da foto.
+  - Quando a fila local estiver a 80% do limite: aviso "Quase sem espaço para fotos guardadas".
+- **Coleta:**
+  - foto · JPEG · obrigatória. Processada no aparelho: lado maior ≤ 2048 px, ≤ 3 MB, **EXIF removido**, `hash_foto` (SHA-256) calculado sobre o arquivo final.
+- **Ações:**
+  - **Disparar** → captura → pré-visualização.
+  - **Usar esta foto** → A03 (a foto segue em memória até ser confirmada em A03).
+  - **Refazer** → volta ao visor, descarta a foto.
+  - Lanterna liga/desliga.
+  - Fechar → descarta e volta à origem.
+- **Estados:**
+  - *Carregando:* "Abrindo a câmera…" sobre fundo escuro.
+  - *Vazio:* não se aplica (o visor sempre tem imagem).
+  - *Erro:* câmera ocupada ou falhou → "Não foi possível abrir a câmera" + Tentar de novo / Voltar.
+  - *Sucesso:* pré-visualização com "Usar esta foto" e "Refazer".
+  - *Offline:* funciona igual — a tela não usa rede.
+  - *Sem permissão (câmera):* explica que a câmera é usada só para fotografar plantas; botão "Permitir nos ajustes". **Não** oferece escolher da galeria.
+  - *Fila cheia:* disparo desativado; "Você tem muitas fotos guardadas. Conecte-se para enviá-las" → A04.
+- **Regras:**
+  - Foto só pela câmera do app; sem importação da galeria.
+  - EXIF removido antes de qualquer gravação em disco.
+  - Limite da fila local parametrizado (valor a definir na Semana 5).
+- **Requisitos · contrato:**
+  - REQ-10, REQ-11, REQ-15
+  - Nenhuma chamada de rede. A foto vira a parte `foto` de `POST /registros` (`criarRegistro`) em A04.
+- **Acessibilidade:**
+  - Botão de disparo 72 dp, rótulo "Tirar foto"; após o disparo, anúncio "Foto tirada. Usar esta foto ou refazer."
+  - Dica de enquadramento em texto, não só na moldura.
+  - Lanterna com estado anunciado ("Lanterna ligada").
+- **Anexo:** —
