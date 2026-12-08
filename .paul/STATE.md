@@ -11,26 +11,26 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 Captura + Identificação (aguardando QUESTIONARIO.md)
+**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 fechado; próximo 02-02)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — Planning
-Plan: 02-01 created, awaiting approval (fase dividida em 4 planos: 02-01 captura/envio, 02-02 captura/workers+C3/C4/E1/E3, 02-03 identificação, 02-04 integração)
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-08 — Created .paul/phases/02-captura-identificacao/02-01-PLAN.md
+Phase: 2 of 5 (Captura + Identificação) — In Progress (1 of 4 plans)
+Plan: 02-01 complete; next: 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
+Status: Loop closed, ready for next PLAN
+Last activity: 2026-12-08 — UNIFY 02-01 (.paul/phases/02-captura-identificacao/02-01-SUMMARY.md)
 
 Progress:
-- Milestone: [██░░░░░░░░] 20%
-- Phase 2: [░░░░░░░░░░] 0%
+- Milestone: [███░░░░░░░] 25%
+- Phase 2: [██░░░░░░░░] 25%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
 ```
 
 ## Accumulated Context
@@ -43,28 +43,32 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 01-01: módulos = pacotes `flora-<m>` sem import cruzado; CI com `ci-ok` como check único; `fastapi[standard]`
 - 01-03: deploy = imagens no GHCR publicadas só após ci-ok verde em main; main protegida (PR + ci-ok, admins incluídos)
 - 01-02: schema + papel LOGIN por módulo; regras de produto em CHECK; `DATABASE_URL` opcional (POSTGRES_PASSWORD + DB_PORTA); migrações 001 corrigidas no lugar
-- Fase 2 (QUESTIONARIO, PR #7): captura = Deivily (`dbreno`), identificação = Lucas (`LucasGabrielFontes`); sessão anônima emitida pelo servidor (JWT HS256, `SESSAO_SEGREDO`); foto nunca pública; MinIO privado com URL assinada 5 min; fila no Postgres (`SKIP LOCKED`), tarefa da identificação via `POST /interno/tarefas`; Pl@ntNet único provedor (500/dia, 20 simultâneas); limiar inicial 0,50; k ≥ 3 + `ATRASO_PUBLICACAO_H`
-- Fase 2 dividida em 4 planos por módulo; PRs #8, #9 e #10 (CONTRATOS.md, especificações, gabarito) entram antes do APPLY do 02-01
+- Fase 2 (QUESTIONARIO, PR #7): captura = Deivily (`dbreno`), identificação = Lucas (`LucasGabrielFontes`); sessão anônima emitida pelo servidor (JWT HS256, `SESSAO_SEGREDO`); foto nunca pública; S3 privado com URL assinada 5 min; fila no Postgres (`SKIP LOCKED`), tarefa da identificação via `POST /interno/tarefas`; Pl@ntNet único provedor (500/dia, 20 simultâneas); limiar inicial 0,50; k ≥ 3 + `ATRASO_PUBLICACAO_H`
+- Fase 2 dividida em 4 planos por módulo; PRs #8, #9 e #10 (CONTRATOS.md, especificações, gabarito) mergeados em 08/12
+- 02-01: SeaweedFS 4.57 no lugar do MinIO (imagens oficiais do MinIO deixaram de ser públicas); bucket criado pelo próprio container; variáveis `S3_*`
+- 02-01: config da API lida na primeira rota que precisa (/saude sem dependências); erros em problem+json, dependência fora = 503; foto sobe antes da transação
+- 02-01: checkpoint de 1 aprovação em main adiado pelo usuário (não travar merges até 17/12)
 
 ### Deferred Issues
-- Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02)
+- Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
+- 1 aprovação obrigatória em main + `require_code_owner_reviews` (QUESTIONARIO 1.2; checkpoint do 02-01, adiado)
+- Portas internas do SeaweedFS (9333/8080/8888) sem auth na rede do Compose: isolar no 02-04 (/security-review 02-01)
+- Polígono IBGE corta a faixa de praia: buffer na consulta se recusar registros legítimos
 
 ### Blockers/Concerns
-- Artefatos de entrada listados no README ausentes do repo: `CONTRATOS.md`, FI-01 de cada integrante, teste de independência, telas e arquitetura do Trabalho 1 (ADR-0003, ADR-0006, REQ-70..73, `modelo-dados.md`)
 - Prazo curto: 2026-12-17
-- PRs #8, #9, #10 abertos (CI verde): merge antes do APPLY do 02-01
+- Janela da Fase 2 (06–09/12) termina em 09/12 com 3 planos pendentes
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
-- 1 aprovação obrigatória em main (checkpoint do 02-01): PRs do PAUL passam a depender de aprovação de Deivily ou Lucas
 
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: Plan 02-01 created
-Next action: merge dos PRs #8, #9, #10; revisar e aprovar o plano, depois /paul:apply .paul/phases/02-captura-identificacao/02-01-PLAN.md
-Resume file: .paul/phases/02-captura-identificacao/02-01-PLAN.md
+Stopped at: Plan 02-01 closed (SUMMARY criado)
+Next action: /paul:plan para o 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
+Resume file: .paul/phases/02-captura-identificacao/02-01-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch do plano: paul/plan-02-01 (inclui o commit de pausa do PR #6, que pode ser fechado)
+- Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
 Git strategy: branch + PR (main protegida)
 
 ---
