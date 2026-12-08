@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 
 Milestone: v0.1 Initial Release
 Phase: 2 of 5 (Captura + Identificação) — Planning (1 of 4 plans done)
-Plan: 02-02 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-08 — Created .paul/phases/02-captura-identificacao/02-02-PLAN.md
+Plan: 02-02 executed (PR #13)
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-08 — APPLY 02-02: 3/3 tarefas, 156 testes, CI verde, prova de vermelho 1f91b11 revertida em 99ff3f7
 
 Progress:
 - Milestone: [███░░░░░░░] 25%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -63,8 +63,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: Plan 02-02 created
-Next action: revisar e aprovar o plano, depois /paul:apply .paul/phases/02-captura-identificacao/02-02-PLAN.md
+Stopped at: APPLY 02-02 completo (PR #13)
+Next action: /security-review e /code-review no diff, depois /paul:unify .paul/phases/02-captura-identificacao/02-02-PLAN.md
 Resume file: .paul/phases/02-captura-identificacao/02-02-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
