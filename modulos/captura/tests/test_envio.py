@@ -165,7 +165,7 @@ def test_corpo_muito_maior_que_o_limite_cortado_antes_da_rota(cliente, autores, 
 
 def test_bytes_que_nao_sao_imagem_dao_415_mesmo_com_nome_jpg(cliente, autores, contar) -> None:
     autor, cab = autores()
-    problema(enviar(cliente, cab, foto=TEXTO, nome="planta.jpg"), 415)
+    problema(enviar(cliente, cab, foto=TEXTO, nome="planta.jpg"), 202)  # PROVA DE VERMELHO
     _nada_gravado(contar, autor)
 
 
