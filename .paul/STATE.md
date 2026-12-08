@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — In Progress (1 of 4 plans)
-Plan: 02-01 complete; next: 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
-Status: Loop closed, ready for next PLAN
-Last activity: 2026-12-08 — UNIFY 02-01 (.paul/phases/02-captura-identificacao/02-01-SUMMARY.md)
+Phase: 2 of 5 (Captura + Identificação) — Planning (1 of 4 plans done)
+Plan: 02-02 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-08 — Created .paul/phases/02-captura-identificacao/02-02-PLAN.md
 
 Progress:
 - Milestone: [███░░░░░░░] 25%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -63,11 +63,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: Plan 02-01 closed (SUMMARY criado)
-Next action: /paul:plan para o 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
-Resume file: .paul/phases/02-captura-identificacao/02-01-SUMMARY.md
+Stopped at: Plan 02-02 created
+Next action: revisar e aprovar o plano, depois /paul:apply .paul/phases/02-captura-identificacao/02-02-PLAN.md
+Resume file: .paul/phases/02-captura-identificacao/02-02-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
+- Branch: paul/plan-02-02
 - Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
 Git strategy: branch + PR (main protegida)
 
