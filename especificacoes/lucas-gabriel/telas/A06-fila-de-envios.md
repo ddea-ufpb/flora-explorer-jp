@@ -1,0 +1,29 @@
+## A06 · Fila de envios
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** ver o que ainda não foi enviado ou identificado e saber o que vai acontecer com cada registro.
+- **Chega de / vai para:** A04 (guardado sem rede), aviso de pendentes em A02 → A05 (toque em registro já enviado) · Voltar → A02
+- **Mostra:** lista agrupada por situação, cada item com miniatura da foto, `capturado_em` e situação:
+  - "Salvo no aparelho" (registro local, sem `id` do servidor)
+  - "Enviando…" (tentativa em curso)
+  - "Enviado — identificando" (`status` = `pendente`/`processando`)
+  - "Não foi aceito" (4xx guardado localmente, com o motivo por `codigo`)
+  - "Erro ao analisar" (`status` = `falha`)
+  - Topo: "N fotos aguardando internet" e horário da última tentativa.
+- **Coleta:** nenhuma.
+- **Ações:**
+  - "Enviar agora" (primário, com rede e itens locais) → `enviarRegistro` para cada item local, em ordem de `capturado_em`, 2 por vez (REQ-08) → permanece, atualizando cada item
+  - Toque em item enviado → A05 com `id`
+  - Item "Não foi aceito" → "Descartar" (confirmação) → remove do aparelho → permanece
+  - Envio automático ao reconectar (sem toque) → mesmo efeito de "Enviar agora"
+- **Estados:**
+  - carregando: esqueleto de 3 itens enquanto lê o armazenamento local e consulta `listarMeusRegistros`
+  - vazio: "Tudo enviado! Nenhuma foto esperando." + botão "Fotografar" → A03
+  - erro: falha de envio de um item → item volta a "Salvo no aparelho" com "Vamos tentar de novo"; `FORA_DA_AREA` (REQ-11) e `DATA_INVALIDA` (REQ-14) → "Não foi aceito" com motivo em linguagem simples; `falha` (REQ-19/20) → "Erro ao analisar"
+  - sucesso: item muda para "Enviado — identificando" (REQ-09) ou é reconhecido como já enviado (REQ-10, mesmo `id`)
+  - offline: faixa "Sem internet — enviaremos assim que reconectar"; "Enviar agora" desabilitado; lista local visível (REQ-07)
+  - sem permissão: sessão expirada → A01, itens locais preservados (REQ-04)
+- **Regras:** reenvio sempre com o mesmo `client_uuid` (ADR-0003); nunca mostra espécie para itens não identificados (REQ-07); itens locais com mais de 30 dias avisam que serão recusados (REQ-14); descartar só é permitido para itens recusados.
+- **Requisitos · contrato:** REQ-07, REQ-08, REQ-09, REQ-10, REQ-11, REQ-14, REQ-19, REQ-20 · `POST /registros` (`enviarRegistro`), `GET /me/registros?status=pendente,processando,falha` (`listarMeusRegistros`)
+- **Acessibilidade:** situação de cada item em texto + ícone (não só cor); cada item anunciado como "Foto de hoje, 14:32, salva no aparelho"; progresso do envio anunciado ao terminar, não a cada item.
+- **Anexo:** —

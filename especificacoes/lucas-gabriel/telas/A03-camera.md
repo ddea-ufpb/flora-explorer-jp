@@ -1,0 +1,31 @@
+## A03 · Câmera
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** fotografar a planta com boa qualidade para a identificação.
+- **Chega de / vai para:** A02 (botão câmera), A05 ("Nova foto"), A10 (desafio) → A04 Confirmar · Fechar → tela anterior
+- **Mostra:**
+  - Visor da câmera em tela cheia, com moldura-guia "Folha ou flor no centro".
+  - Indicador de GPS: "Localização pronta (±12 m)" ou "Buscando localização…", a partir de `precisao_m`.
+  - Dica rotativa curta ("Chegue perto da folha", "Evite fotografar pessoas").
+  - Se veio de desafio: chip com `especie_alvo.nome_popular`.
+- **Coleta:**
+  - foto · imagem JPEG/HEIC da câmera · obrigatório
+  - `latitude`, `longitude` · número, GPS · obrigatório
+  - `precisao_m` · número, GPS · obrigatório
+  - `capturado_em` · data-hora do aparelho · obrigatório (automático)
+  - `client_uuid` · UUID v4 gerado no disparo · obrigatório (automático)
+- **Ações:**
+  - Disparador (primário) → grava registro local com todos os campos (REQ-06) → A04
+  - Alternar flash → permanece
+  - Fechar (X) → tela anterior, sem gravar
+- **Estados:**
+  - carregando: abrindo câmera (fundo preto + "Abrindo câmera…")
+  - vazio: não se aplica
+  - erro: câmera indisponível → "Não conseguimos abrir a câmera" + "Tentar de novo"; armazenamento cheio → "Seu celular está sem espaço. Libere espaço para salvar a foto." e disparador desabilitado
+  - sucesso: foto capturada e gravada no aparelho → A04
+  - offline: funciona normalmente; nenhum aviso bloqueante (princípio 3)
+  - sem permissão: câmera negada → explica por que precisa e oferece "Abrir configurações"; localização negada → explica que sem local o registro não pode valer, oferece "Abrir configurações"; disparador desabilitado até ter GPS com `precisao_m` ≤ 100 m (REQ-13)
+- **Regras:** o disparador fica desabilitado enquanto `precisao_m` > 100 m, com o texto "Aguardando GPS mais preciso" (evita recusa REQ-13 depois); registro é salvo localmente antes de qualquer envio (REQ-06); a foto é comprimida no aparelho para ≤ 8 MB (REQ-12).
+- **Requisitos · contrato:** REQ-06, REQ-12, REQ-13 · nenhum endpoint (armazenamento local, SQLite + arquivo); os dados viram o payload de `POST /registros` em A04
+- **Acessibilidade:** pedir permissão de câmera e de localização no momento do uso, explicando o motivo; disparador de 72 px com rótulo "Tirar foto"; anúncio por leitor de tela quando o GPS fica pronto; vibração curta ao capturar (desligável).
+- **Anexo:** —

@@ -1,0 +1,99 @@
+asyncapi: 3.0.0
+info:
+  title: Flora Explorer JP — eventos de identificação
+  version: 0.1.0
+  description: |
+    Canais entre a API Core (Spring Boot) e o Worker de identificação (Python).
+    Entrega "pelo menos uma vez": todo consumidor é idempotente por registro_id (ADR-0007).
+    Requisitos: REQ-15, REQ-16, REQ-19, REQ-20, REQ-21.
+defaultContentType: application/json
+
+servers:
+  dev:
+    host: rabbitmq:5672
+    protocol: amqp
+    protocolVersion: 0.9.1
+
+channels:
+  registroRecebido:
+    address: registro.recebido
+    description: Fila quorum durável. Publicada pela outbox da API (ADR-0002); consumida pelo worker.
+    messages:
+      registroRecebido:
+        $ref: '#/components/messages/RegistroRecebido'
+    bindings:
+      amqp:
+        is: queue
+        queue:
+          name: registro.recebido
+          durable: true
+          exclusive: false
+          autoDelete: false
+  identificacaoResultado:
+    address: identificacao.resultado
+    description: Fila quorum durável. Publicada pelo worker; consumida pela API, que aplica os efeitos.
+    messages:
+      identificacaoResultado:
+        $ref: '#/components/messages/IdentificacaoResultado'
+    bindings:
+      amqp:
+        is: queue
+        queue:
+          name: identificacao.resultado
+          durable: true
+          exclusive: false
+          autoDelete: false
+  registroRecebidoDlq:
+    address: registro.recebido.dlq
+    description: Mensagens que esgotaram 3 entregas (REQ-19). A API marca o registro como `falha`.
+    messages:
+      registroRecebido:
+        $ref: '#/components/messages/RegistroRecebido'
+
+operations:
+  publicarRegistroRecebido:
+    action: send
+    channel: { $ref: '#/channels/registroRecebido' }
+    summary: API publica, com publisher confirms, um evento por registro aceito (REQ-15).
+  consumirRegistroRecebido:
+    action: receive
+    channel: { $ref: '#/channels/registroRecebido' }
+    summary: Worker consome (prefetch 4, ack manual após publicar o resultado) (REQ-16).
+  publicarResultado:
+    action: send
+    channel: { $ref: '#/channels/identificacaoResultado' }
+    summary: Worker publica o resultado da identificação.
+  consumirResultado:
+    action: receive
+    channel: { $ref: '#/channels/identificacaoResultado' }
+    summary: API aplica status, descoberta, pontos e conquistas uma única vez (REQ-17, 18, 21, 22–24, 39).
+
+components:
+  messages:
+    RegistroRecebido:
+      name: RegistroRecebido
+      headers:
+        type: object
+        properties:
+          x-delivery-count: { type: integer, description: Contador de entregas do RabbitMQ quorum }
+      payload:
+        type: object
+        required: [evento_id, registro_id, foto_chave, recebido_em]
+        properties:
+          evento_id: { type: integer, description: outbox_evento.id }
+          registro_id: { type: string, format: uuid }
+          foto_chave: { type: string, example: 'registros/7c1e…/0b9d….jpg' }
+          celula_id: { type: string, example: '-7.120_-34.845' }
+          recebido_em: { type: string, format: date-time }
+      description: Não carrega latitude/longitude exatas nem usuario_id (minimização, ADR-0004).
+    IdentificacaoResultado:
+      name: IdentificacaoResultado
+      payload:
+        type: object
+        required: [registro_id, confianca, modelo_versao, processado_em]
+        properties:
+          registro_id: { type: string, format: uuid }
+          especie_id: { type: [integer, 'null'], description: 'null = nenhuma espécie do catálogo' }
+          confianca: { type: number, minimum: 0, maximum: 1 }
+          modelo_versao: { type: string, example: mock-0 }
+          processado_em: { type: string, format: date-time }
