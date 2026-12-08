@@ -53,6 +53,9 @@ def segredo_sessao() -> str:
     segredo = _obrigatoria("SESSAO_SEGREDO")
     if len(segredo.encode()) < SEGREDO_MIN_BYTES:
         raise ConfiguracaoAusente(f"SESSAO_SEGREDO precisa de pelo menos {SEGREDO_MIN_BYTES} bytes")
+    if segredo.startswith("troque-me"):
+        # Valor de exemplo do .env.example: com ele, qualquer um forjaria tokens de sessão.
+        raise ConfiguracaoAusente("SESSAO_SEGREDO ainda é o valor de exemplo; gere um aleatório")
     return segredo
 
 
