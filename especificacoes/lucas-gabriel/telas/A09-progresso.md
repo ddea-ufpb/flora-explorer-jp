@@ -1,0 +1,26 @@
+## A09 · Progresso e conquistas
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** ver o nível, os pontos e as conquistas.
+- **Chega de / vai para:** barra inferior, A02, A05 ("Ver meu progresso") → Voltar → A02 · "Sair" → A01 · "Excluir minha conta" → A01 após confirmação
+- **Mostra:**
+  - `apelido`, `nivel`, `pontuacao_total`, barra até `pontos_proximo_nivel`.
+  - `total_descobertas`.
+  - Grade de conquistas: desbloqueadas (`icone`, `nome`, `desbloqueada_em`) e bloqueadas (`icone` em cinza, `descricao` do critério, `pontos`).
+  - Área "Conta": "Sair", "Excluir minha conta".
+- **Coleta:** confirmação de exclusão · texto "EXCLUIR" digitado · obrigatório para excluir.
+- **Ações:**
+  - Toque em conquista → detalhe (critério e data) → permanece
+  - "Sair" → apaga sessão local (registros locais não enviados ficam e o app avisa antes) → A01
+  - "Excluir minha conta" → modal com explicação do que será apagado e campo de confirmação → `excluirConta` → 202 → A01 com "Sua conta será excluída em até 24 horas"
+- **Estados:**
+  - carregando: esqueleto da barra e de 6 conquistas
+  - vazio: nenhuma conquista → todas bloqueadas com "Registre sua primeira planta para ganhar a primeira medalha"
+  - erro: falha → última versão em cache + "Não conseguimos atualizar"; falha na exclusão → "Não conseguimos excluir agora. Tente de novo." (nada é apagado)
+  - sucesso: progresso atualizado (REQ-22–24); exclusão aceita (REQ-31)
+  - offline: progresso em cache; "Excluir minha conta" desabilitado com "Precisa de internet"
+  - sem permissão: sessão expirada → A01 (REQ-04)
+- **Regras:** pontos e nível só mudam pelo servidor (ADR-0007); sem ranking entre jogadores (fora de escopo: rede social); exclusão apaga dados pessoais em até 24 h (REQ-31).
+- **Requisitos · contrato:** REQ-22, REQ-23, REQ-24, REQ-31 · `GET /me/progresso` (`obterProgresso`), `GET /me` (`obterMe`), `DELETE /me` (`excluirConta`)
+- **Acessibilidade:** barra de progresso com valor textual ("320 de 500 pontos para o nível 4"); conquistas bloqueadas anunciadas como "bloqueada" + critério; modal de exclusão com foco preso e botão de cancelar como padrão.
+- **Anexo:** —

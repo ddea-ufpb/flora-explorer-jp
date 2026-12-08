@@ -1,0 +1,37 @@
+## R02 · Relatório por espécie
+
+- **Superfície · ator:** painel web (desktop) · pesquisador / gestor ambiental
+- **Objetivo:** obter números por espécie num período, prontos para análise externa.
+- **Chega de / vai para:**
+  - Chega de: R01 (Ver relatório) · menu.
+  - Vai para: R01 (Ver no mapa, com a espécie filtrada) · download do CSV.
+- **Mostra:**
+  - Tabela (`LinhaRelatorio`): `especie.nome_popular`, `especie.nome_cientifico`, `especie.origem`, `total_registros`, `total_celulas`, `primeira_ocorrencia`, `ultima_ocorrencia`.
+  - Totais do período e a mesma nota metodológica de R01.
+- **Coleta:**
+  - `de` · data · obrigatório.
+  - `ate` · data · obrigatório · ≥ `de`.
+  - `origem` · enum · opcional.
+  - `especie_id` · busca no catálogo · opcional.
+- **Ações:**
+  - **Gerar** → `GET /ocorrencias/relatorio` (`Accept: application/json`).
+  - **Exportar CSV** → mesma operação com `Accept: text/csv` → download `flora-jp_ocorrencias_<de>_<ate>.csv`.
+  - Linha → **Ver no mapa** → R01 filtrado pela espécie.
+- **Estados:**
+  - *Carregando:* tabela esmaecida + indicador; botão Exportar desativado.
+  - *Vazio:* "Nenhuma ocorrência publicável neste período."
+  - *Erro:* 422 → mensagem no campo de data; outros → Tentar de novo.
+  - *Sucesso:* tabela ordenada por `total_registros` decrescente.
+  - *Offline:* Gerar/Exportar desativados; última tabela visível, marcada como desatualizada.
+  - *Sem permissão:* 403 → mesma mensagem de R01.
+- **Regras:**
+  - CSV e tabela aplicam as mesmas restrições de agregação, k-anonimato e atraso (o CSV não é "mais detalhado").
+  - Contagens contam só registros identificados.
+- **Requisitos · contrato:**
+  - REQ-70, REQ-71, REQ-72, REQ-73
+  - `GET /ocorrencias/relatorio` (`obterRelatorioEspecies`) · `GET /especies` (`buscarEspecies`)
+- **Acessibilidade:**
+  - Tabela com cabeçalhos e ordenação anunciada.
+  - Nome científico marcado como latim.
+  - Botão de exportação informa formato e que gera um arquivo ("Exportar CSV (arquivo)").
+- **Anexo:** —

@@ -1,0 +1,37 @@
+## P01 · Minhas turmas
+
+- **Superfície · ator:** painel web (desktop/tablet) · professor
+- **Objetivo:** criar e organizar as turmas que vão usar o app.
+- **Chega de / vai para:**
+  - Chega de: X01 (professor) · menu lateral.
+  - Vai para: P02 (Abrir turma) · P03 (Novo desafio).
+- **Mostra:**
+  - Tabela de turmas: `turma.nome`, `turma.escola`, `turma.codigo_convite`, `total_alunos`, `ativa`, nº de desafios ativos (de `listarDesafios`).
+  - Instrução curta de como os alunos entram (código no app, tela A09).
+- **Coleta:**
+  - Nova turma: `nome` · texto 2–60 · obrigatório; `escola` · texto 2–120 · obrigatório.
+- **Ações:**
+  - **Criar turma** → `POST /turmas` → nova linha com o código gerado.
+  - **Copiar código** → área de transferência; confirmação "Código copiado".
+  - **Abrir** → P02.
+  - **Novo desafio** → P03 com a turma pré-selecionada.
+  - **Desativar turma** → confirmação ("Os desafios ativos serão encerrados e ninguém mais poderá entrar. O histórico é mantido.") → `PATCH /turmas/{id}` `{ativa: false}`.
+- **Estados:**
+  - *Carregando:* esqueleto da tabela.
+  - *Vazio:* "Você ainda não tem turmas" + formulário de criação em destaque.
+  - *Erro:* 422 → mensagem no campo; outros → faixa com Tentar de novo.
+  - *Sucesso:* turma criada destacada no topo, código visível.
+  - *Offline:* faixa "Sem conexão"; ações desativadas; tabela da última carga.
+  - *Sem permissão:* papel ≠ professor (403) → "Esta área é para professores." com link para X01.
+- **Regras:**
+  - O professor só vê e altera as próprias turmas.
+  - `codigo_convite` é gerado pelo servidor; não é editável.
+  - Turma desativada não pode ser reativada no MVP (evita reabrir códigos antigos já divulgados).
+- **Requisitos · contrato:**
+  - REQ-09, REQ-60, REQ-63
+  - `GET /turmas` (`listarTurmas`) · `POST /turmas` (`criarTurma`) · `PATCH /turmas/{id}` (`atualizarTurma`) · `GET /desafios?turma_id=` (`listarDesafios`)
+- **Acessibilidade:**
+  - Tabela com cabeçalhos de coluna e de linha (1.3.1); navegação completa por teclado.
+  - Código de convite em fonte monoespaçada, com espaçamento; o leitor de tela soletra (rótulo acessível com caracteres separados).
+  - Confirmação de desativação como diálogo modal com foco gerenciado; Esc cancela.
+- **Anexo:** —

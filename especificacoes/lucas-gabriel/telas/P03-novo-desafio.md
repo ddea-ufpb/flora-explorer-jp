@@ -1,0 +1,28 @@
+## P03 · Novo desafio
+
+- **Superfície · ator:** painel web · professor
+- **Objetivo:** lançar um desafio semanal de encontrar uma espécie.
+- **Chega de / vai para:** P01 ("Lançar desafio"), P02 ("Novo desafio") → P02 (após criar) · Cancelar → origem
+- **Mostra:** nome da turma; busca de espécie com resultados (`nome_popular`, `nome_cientifico`, `origem`, `foto_referencia_url`); pré-visualização do cartão como o aluno verá em A10.
+- **Coleta:**
+  - `especie_alvo_id` · seleção na busca de `especie_catalogo` · obrigatório
+  - `descricao` · texto 5–280 · obrigatório (ex.: "Encontre um ipê-amarelo na praça perto da escola")
+  - `pontos_premio` · número 10–200 · obrigatório (padrão 50)
+  - `inicio` · data-hora · obrigatório (padrão: agora)
+  - `fim` · data-hora > `inicio` · obrigatório (padrão: +7 dias)
+- **Ações:**
+  - Digitar na busca → `buscarEspecies` (com atraso de 300 ms) → lista de resultados → permanece
+  - Filtro "Só invasoras" → `buscarEspecies?origem=exotica_invasora` → permanece
+  - "Lançar desafio" (primário) → `criarDesafio` → 201 → P02 com aviso "Desafio lançado"
+  - "Cancelar" → descarta → origem
+- **Estados:**
+  - carregando: "Buscando…" na lista; "Lançando…" no botão
+  - vazio: busca sem resultados → "Nenhuma espécie com esse nome no catálogo"
+  - erro: 422 → mensagens por campo (`fim` ≤ `inicio`: "O fim deve ser depois do início"; espécie inexistente) (REQ-35); 403 → "Esta turma não é sua" → P01
+  - sucesso: desafio criado → P02
+  - offline: botão desabilitado; formulário preservado até reconectar
+  - sem permissão: não é professor → 403 (REQ-04); 401 → W01
+- **Regras:** só espécies do catálogo podem ser alvo (ADR-0006); validação de datas no cliente e no servidor (REQ-35).
+- **Requisitos · contrato:** REQ-04, REQ-35 · `GET /especies` (`buscarEspecies`), `POST /turmas/{id}/desafios` (`criarDesafio`)
+- **Acessibilidade:** busca como *combobox* acessível (setas e Enter); seletores de data com entrada por teclado; erros vinculados aos campos (`aria-describedby`) e resumo de erros no topo.
+- **Anexo:** —

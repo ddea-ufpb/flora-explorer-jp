@@ -1,0 +1,41 @@
+## X01 · Entrar
+
+- **Superfície · ator:** app mobile e painel web · todos os atores autenticados (adolescente, professor, pesquisador)
+- **Objetivo:** entrar com uma conta existente e ser levado à área certa para o meu papel.
+- **Chega de / vai para:**
+  - Chega de: abertura do app ou do painel sem sessão · qualquer tela que receba 401.
+  - Vai para (por `usuario.papel`):
+    - app · `visitante` → A10; `adolescente` → A01;
+    - painel · `professor` → P01; `pesquisador` → R01; `visitante` → escolha de perfil (nesta tela).
+- **Mostra:**
+  - Nome do produto e uma frase de propósito.
+  - Botão "Entrar com Google".
+  - No app: "Usamos sua conta só para entrar. Não guardamos seu nome, e-mail nem foto."
+  - No painel: "Painel para professores e pesquisadores. Alunos usam o aplicativo."
+  - Painel, primeiro acesso (`visitante`): duas opções — "Sou professor(a)" (pede `apelido`) e "Sou pesquisador(a)" (mostra o identificador da conta para enviar ao administrador).
+- **Coleta:**
+  - nada no app (o fluxo OIDC acontece no provedor);
+  - painel, primeiro acesso como professor: `apelido` · texto 3–24 · obrigatório.
+- **Ações:**
+  - **Entrar com Google** → fluxo OIDC → `POST /auth/sessao` → `GET /me` → roteamento acima.
+  - **Sou professor(a)** → `POST /contas/professor` → P01.
+  - **Copiar identificador** (pesquisador) → área de transferência.
+- **Estados:**
+  - *Carregando:* "Conectando à sua conta…" enquanto o provedor responde.
+  - *Vazio:* tela inicial com o botão.
+  - *Erro:* 401 / cancelamento no provedor → "Não foi possível entrar. Tente de novo."
+  - *Sucesso:* redireciona sem tela intermediária.
+  - *Offline:* "Sem conexão. Para entrar é preciso internet." (o app, já com sessão válida, abre direto em A01 mesmo offline.)
+  - *Sem permissão:* papel incompatível com a superfície — adolescente no painel: "Alunos usam o aplicativo Flora Explorer"; professor/pesquisador no app: "Use o painel web em [endereço]". Pesquisador ainda não liberado: "Aguardando liberação do administrador."
+- **Regras:**
+  - Autenticação só por OIDC; nenhuma senha própria.
+  - Do provedor guarda-se só `oidc_provedor` + `oidc_sub`.
+  - O papel `pesquisador` nunca é autoatribuído.
+- **Requisitos · contrato:**
+  - REQ-01, REQ-04, REQ-07a
+  - `POST /auth/sessao` (`criarSessao`) · `GET /me` (`obterMe`) · `POST /contas/professor` (`criarContaProfessor`)
+- **Acessibilidade:**
+  - Sem CAPTCHA ou teste cognitivo (3.3.8); funciona com gerenciador de senhas do provedor.
+  - Botão com rótulo completo "Entrar com Google".
+  - Mensagens de erro anunciadas como alerta.
+- **Anexo:** —

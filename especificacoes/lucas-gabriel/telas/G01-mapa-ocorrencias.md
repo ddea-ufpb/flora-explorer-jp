@@ -1,0 +1,30 @@
+## G01 · Mapa de ocorrências
+
+- **Superfície · ator:** painel web · pesquisador / gestor ambiental
+- **Objetivo:** ver onde espécies (sobretudo invasoras) foram registradas e exportar os dados.
+- **Chega de / vai para:** W01 → permanece (tela única do pesquisador) · "Sair" → W01
+- **Mostra:**
+  - Mapa de João Pessoa com a grade de células; cada célula colorida pela `contagem` (escala sequencial) e com padrão hachurado se contém `exotica_invasora`.
+  - Painel lateral: `total_registros` no filtro; tabela por célula (`celula_id`, `especie.nome_cientifico`, `especie.origem`, `mes`, `contagem`).
+  - Aviso fixo: "Localização agregada em células de ≈ 550 m para proteger os participantes".
+- **Coleta (filtros):**
+  - `origem` · escolha única (todas · nativa · exótica · exótica invasora) · opcional
+  - `especie_id` · busca no catálogo · opcional
+  - `de`, `ate` · data · opcional (padrão: últimos 3 meses)
+  - `bbox` · área visível do mapa · automático
+- **Ações:**
+  - Alterar filtro ou mover o mapa → `consultarOcorrencias` → atualiza mapa e tabela → permanece
+  - Clique na célula → destaca as linhas da célula na tabela → permanece
+  - "Exportar CSV" (primário) → `exportarOcorrencias` com os mesmos filtros → download do arquivo → permanece
+  - "Ver como tabela" ↔ alterna mapa/tabela em tela cheia
+- **Estados:**
+  - carregando: mapa com indicador sobre a área e tabela em esqueleto
+  - vazio: "Nenhum registro identificado para esses filtros" + "Limpar filtros"
+  - erro: falha → "Não conseguimos carregar as ocorrências" + "Tentar de novo"; falha no CSV → "A exportação falhou; tente de novo"
+  - sucesso: células e tabela (REQ-36); arquivo baixado (REQ-37)
+  - offline: faixa "Sem conexão"; filtros e exportação desabilitados
+  - sem permissão: não é pesquisador → 403 "Esta área é só para pesquisadores" (REQ-04); 401 → W01
+- **Regras:** só registros `identificado` entram; nunca pontos exatos, fotos, datas exatas ou usuários (REQ-28, REQ-36); o CSV não tem colunas de usuário (REQ-37); tempo agregado por mês.
+- **Requisitos · contrato:** REQ-04, REQ-28, REQ-36, REQ-37 · `GET /relatorios/ocorrencias` (`consultarOcorrencias`), `GET /relatorios/ocorrencias.csv` (`exportarOcorrencias`), `GET /especies` (`buscarEspecies`)
+- **Acessibilidade:** a tabela é alternativa completa ao mapa; escala de cores com legenda numérica e padrão (hachura) para invasoras, nunca só cor; mapa operável por teclado (setas para mover, +/− para zoom).
+- **Anexo:** —

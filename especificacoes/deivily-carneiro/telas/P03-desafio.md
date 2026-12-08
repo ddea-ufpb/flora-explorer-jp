@@ -1,0 +1,43 @@
+## P03 · Desafio
+
+- **Superfície · ator:** painel web (desktop/tablet) · professor
+- **Objetivo:** lançar (ou ajustar) um desafio de campo para a turma.
+- **Chega de / vai para:**
+  - Chega de: P01 (Novo desafio) · P02 (abrir/criar desafio).
+  - Vai para: P02 (Salvar ou Cancelar).
+- **Mostra:**
+  - Em edição: `registros_turma` / `meta_coletiva`, `participantes`, situação (ativo, agendado, encerrado).
+  - Prévia do cartão como o aluno verá em A09.
+- **Coleta:**
+  - `turma_id` · seleção · obrigatório (pré-preenchido).
+  - `especie_alvo_id` · busca no catálogo (nome popular ou científico) · obrigatório.
+  - `area_publica_id` · busca por nome de praça/parque · opcional.
+  - `descricao` · texto 10–280 · obrigatório.
+  - `pontos_premio` · inteiro 1–500 · obrigatório.
+  - `meta_coletiva` · inteiro ≥ 1 · obrigatório · sugestão inicial = `total_alunos` da turma.
+  - `inicio`, `fim` · data e hora · obrigatórios · `fim` > `inicio`.
+- **Ações:**
+  - Buscar espécie → `GET /especies?q=`.
+  - Buscar área → `GET /areas-publicas?q=`.
+  - **Salvar** → `POST /turmas/{id}/desafios` (novo) ou `PATCH /desafios/{id}` (edição) → P02.
+  - **Encerrar agora** (edição) → confirmação → `PATCH /desafios/{id}` `{encerrar: true}`.
+  - Cancelar → P02 sem salvar (aviso se houver alterações).
+- **Estados:**
+  - *Carregando:* formulário bloqueado enquanto carrega o desafio (edição).
+  - *Vazio:* formulário em branco com sugestões.
+  - *Erro:* 422 → mensagem no campo de `Problema.campo` ("O fim precisa ser depois do início"); busca sem resultado → "Nenhuma espécie com esse nome no catálogo".
+  - *Sucesso:* "Desafio publicado para 8º A" → P02.
+  - *Offline:* Salvar desativado; formulário preservado.
+  - *Sem permissão:* turma de outro professor (403) → P01.
+- **Regras:**
+  - Espécie-alvo só do catálogo; área só entre áreas públicas cadastradas.
+  - Desafio encerrado não pode ser editado.
+  - Alterar `meta_coletiva` ou `fim` não retira pontos já concedidos.
+- **Requisitos · contrato:**
+  - REQ-51, REQ-55, REQ-62
+  - `POST /turmas/{id}/desafios` (`criarDesafio`) · `PATCH /desafios/{id}` (`atualizarDesafio`) · `GET /desafios/{id}` (`obterDesafio`) · `GET /especies` (`buscarEspecies`) · `GET /areas-publicas?q=` (`listarAreasPublicas`)
+- **Acessibilidade:**
+  - Buscas como *combobox* acessível (padrão ARIA), operáveis por teclado.
+  - Data e hora digitáveis (dd/mm/aaaa hh:mm), não só por seletor.
+  - Erros em texto junto ao campo e resumo com links no topo do formulário.
+- **Anexo:** —

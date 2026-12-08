@@ -1,0 +1,41 @@
+## A09 · Turma e desafios
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** participar dos desafios da minha turma.
+- **Chega de / vai para:**
+  - Chega de: barra de navegação · A01 (tocar desafio).
+  - Vai para: A07 (espécie-alvo) · A01 (ver a área no mapa) · A02 (Fotografar).
+- **Mostra:**
+  - Minhas turmas: `turma.nome`, `turma.escola`.
+  - Desafios ativos: `descricao`, `especie_alvo.nome_popular`, `area_publica.nome` (se houver), `inicio`, `fim`, `pontos_premio`.
+  - Progresso **coletivo**: `registros_turma` de `meta_coletiva` ("18 de 30 registros da turma").
+  - `concluido_pelo_usuario`: "Você já contribuiu".
+  - Desafios encerrados (recolhidos).
+- **Coleta:**
+  - `codigo_convite` · texto, 8 caracteres (letras maiúsculas e números, sem 0/O, 1/I/L) · obrigatório para entrar numa turma.
+- **Ações:**
+  - **Entrar na turma** → `POST /matriculas` → lista atualizada.
+  - Abrir → `GET /turmas` e `GET /desafios?ativos=true`.
+  - Tocar desafio → `GET /desafios/{id}` (detalhe expandido).
+  - **Ver espécie** → A07 · **Ver área** → A01 centrado na área · **Fotografar** → A02.
+- **Estados:**
+  - *Carregando:* esqueleto.
+  - *Vazio (sem turma):* campo de código + "Peça o código ao seu professor."
+  - *Vazio (turma sem desafios):* "Sua turma ainda não tem desafios ativos."
+  - *Erro:* 404 no código → "Código não encontrado ou turma encerrada", junto ao campo; outros → Tentar de novo.
+  - *Sucesso:* "Você entrou na turma 8º A" + desafios.
+  - *Offline:* desafios do cache; "Entrar na turma" desativado com explicação.
+  - *Sem permissão:* 401 → X01.
+- **Regras:**
+  - Validação local do formato do código antes de enviar; entrar duas vezes é inofensivo (200).
+  - Nunca mostra pontuação, nível ou registros de colegas.
+  - Desafio só aponta área pública cadastrada.
+  - Contribui para o desafio o registro **identificado** da espécie-alvo, capturado no período e, se houver, dentro da área.
+- **Requisitos · contrato:**
+  - REQ-45, REQ-51, REQ-54, REQ-55
+  - `POST /matriculas` (`entrarTurma`) · `GET /turmas` (`listarTurmas`) · `GET /desafios` (`listarDesafios`) · `GET /desafios/{id}` (`obterDesafio`)
+- **Acessibilidade:**
+  - Campo de código com rótulo visível, teclado em maiúsculas, colar permitido; erro em texto ligado ao campo (3.3.1).
+  - Progresso coletivo em texto, além da barra.
+  - Prazos por extenso ("até sexta-feira, 31 de outubro").
+- **Anexo:** —

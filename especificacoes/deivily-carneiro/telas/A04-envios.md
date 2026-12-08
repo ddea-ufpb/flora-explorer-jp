@@ -1,0 +1,43 @@
+## A04 · Envios
+
+- **Superfície · ator:** app mobile (retrato) · adolescente
+- **Objetivo:** saber o que já foi enviado e o que ainda está guardado no aparelho.
+- **Chega de / vai para:**
+  - Chega de: A03 (Confirmar e guardar) · A01 (selo de pendentes) · barra de navegação · A02 (fila cheia).
+  - Vai para: A05 (tocar um item enviado) · A10 (consentimento pendente) · demais abas.
+- **Mostra:**
+  - Resumo: "N guardadas no aparelho · M enviadas hoje".
+  - Lista, mais recente primeiro: miniatura (arquivo local ou URL pré-assinada), `capturado_em`, estado de envio (*guardada*, *enviando*, *enviada*, *recusada*) e, para as enviadas, `registro.status` (*identificando*, *identificada*, *não identificada*, *falhou*) e, quando identificada, `especie.nome_popular`.
+  - Para recusadas: motivo legível derivado de `Problema.type`.
+- **Coleta:** nada.
+- **Ações:**
+  - Automática (ao abrir, ao voltar a rede e periodicamente): para cada captura guardada, `POST /registros` com cabeçalho `Idempotency-Key` → 202/200 marca *enviada* e apaga a cópia local da foto.
+  - **Enviar agora** → força nova tentativa das guardadas.
+  - Tocar item enviado → A05 daquele `registro.id`.
+  - **Descartar** (só em recusadas) → confirmação → remove da fila local.
+  - **Avisar meu responsável de novo** (quando 403 `consentimento-pendente`) → A10.
+- **Estados:**
+  - *Carregando:* esqueleto da lista.
+  - *Vazio:* "Nada guardado. Tudo que você fotografou já foi enviado." + Fotografar → A02.
+  - *Erro (por item):*
+    - 422 `fora-da-area` / `precisao-insuficiente` / `data-captura-invalida` → *recusada*, motivo em uma frase, botão Descartar.
+    - 409 `chave-reutilizada` → *recusada* "Conflito no envio"; Descartar.
+    - 413 / `foto-invalida` → *recusada* "Foto não pôde ser processada".
+    - 429 → continua *guardada*: "Muitos envios seguidos. Tentaremos de novo às HH:MM" (de `Retry-After`).
+    - 5xx / tempo esgotado → continua *guardada*; nova tentativa automática com recuo.
+  - *Sucesso:* item passa a *enviada* só após 202/200; mudança anunciada.
+  - *Offline:* "Sem conexão. N fotos guardadas no aparelho — enviaremos quando a rede voltar."
+  - *Sem permissão:* 403 `consentimento-pendente` → faixa "Aguardando autorização do seu responsável. Suas fotos continuam guardadas." + Avisar de novo.
+- **Regras:**
+  - Envio em ordem de `capturado_em`, no máximo 2 em paralelo; recuo de 2 s a 5 min em falhas transitórias.
+  - A cópia local só é apagada depois da confirmação do servidor ou de descarte explícito.
+  - Reenviar a mesma captura nunca cria um segundo registro (`Idempotency-Key`).
+  - Limites do servidor: 60 registros/h por usuário; janela de `capturado_em` de 7 dias.
+- **Requisitos · contrato:**
+  - REQ-03, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20, REQ-21, REQ-22
+  - `POST /registros` (`criarRegistro`) · `GET /registros?status=pendente` (`listarRegistros`) · `GET /registros/{id}/foto` (`obterFotoRegistro`)
+- **Acessibilidade:**
+  - Estado de cada item em texto + ícone com nome acessível (1.4.1).
+  - Mudanças de estado anunciadas como mensagem de status, agrupadas ("3 fotos enviadas") para não inundar o leitor (4.1.3).
+  - Descartar pede confirmação e informa que não há como desfazer (3.3.4).
+- **Anexo:** —

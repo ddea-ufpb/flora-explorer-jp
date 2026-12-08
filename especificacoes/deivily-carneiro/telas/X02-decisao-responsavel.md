@@ -1,0 +1,38 @@
+## X02 · Decisão do responsável
+
+- **Superfície · ator:** página web *mobile-first*, sem login · responsável legal
+- **Objetivo:** decidir, com informação clara, se o adolescente pode enviar registros.
+- **Chega de / vai para:**
+  - Chega de: link no e-mail enviado após A10 (o token no endereço é a credencial).
+  - Vai para: confirmação na própria página; nenhuma outra tela.
+- **Mostra:**
+  - `apelido` do adolescente ("O perfil **joao_ipê** pediu sua autorização").
+  - `finalidades` em lista: o que é coletado (foto da planta, local e horário da foto), para quê (identificar a planta, montar o herbário, contar pontos, mapa agregado de espécies da cidade).
+  - Quem vê o quê: o adolescente vê tudo dele; o professor vê só pontos e contagens; pesquisadores veem só totais por quadrado de 250 m, com atraso de 24 h; ninguém vê as fotos além do adolescente.
+  - Como revogar: "Guarde este link. Por ele você pode retirar a autorização a qualquer momento."
+  - `decisao` atual, `expira_em` (quando pendente), `versao_termo`.
+- **Coleta:**
+  - decisão · `concedido` ou `negado` (quando `pendente`); `revogado` (quando `concedido`) · obrigatória.
+- **Ações:**
+  - Abrir → `GET /consentimentos/{token}`.
+  - **Autorizar** / **Não autorizar** → `POST /consentimentos/{token}/decisao`.
+  - **Retirar autorização** (se já concedida) → confirmação → mesma operação com `revogado`.
+- **Estados:**
+  - *Carregando:* esqueleto do texto.
+  - *Vazio:* não se aplica.
+  - *Erro:* 410 → "Este link expirou. Peça ao adolescente para reenviar o pedido pelo aplicativo."; 409 → "Esta decisão já foi registrada" + decisão atual; outros → Tentar de novo.
+  - *Sucesso:* "Decisão registrada em 27/10/2026 às 14h05." Quando revogado: "Os envios foram bloqueados. Fotos e locais serão apagados em até 15 dias."
+  - *Offline:* "Sem conexão. Sua decisão ainda não foi registrada." (botões desativados).
+  - *Sem permissão:* token inválido → tratado como 410 (não revela se existe).
+- **Regras:**
+  - Transições permitidas: `pendente → concedido | negado`; `concedido → revogado`.
+  - Link de primeira decisão vale 7 dias.
+  - Após a decisão, o e-mail do responsável é apagado do sistema.
+- **Requisitos · contrato:**
+  - REQ-05, REQ-07, REQ-08
+  - `GET /consentimentos/{token}` (`obterConsentimento`) · `POST /consentimentos/{token}/decisao` (`decidirConsentimento`)
+- **Acessibilidade:**
+  - Texto em linguagem simples, frases curtas, legível em 320 px sem rolagem horizontal (1.4.10).
+  - Botões Autorizar / Não autorizar com o mesmo peso visual (sem induzir a escolha).
+  - Revogação pede confirmação e explica a consequência (3.3.4).
+- **Anexo:** —

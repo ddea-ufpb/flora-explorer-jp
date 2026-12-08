@@ -1,0 +1,26 @@
+## P02 · Progresso da turma
+
+- **Superfície · ator:** painel web · professor
+- **Objetivo:** ver quem está participando e como a turma vai nos desafios.
+- **Chega de / vai para:** P01 (linha da turma), P03 (após criar desafio) → P03 ("Novo desafio") · Voltar → P01
+- **Mostra:**
+  - Cabeçalho: `turma.nome`, `escola`, `codigo_convite`, `total_alunos`.
+  - Cartões-resumo: alunos com ≥ 1 descoberta, média de `total_descobertas`, desafios ativos.
+  - Tabela de alunos: `apelido`, `nivel`, `pontuacao_total`, `total_descobertas`, `desafios_cumpridos` — ordenável.
+  - Lista de desafios: `especie_alvo.nome_popular`, `descricao`, `inicio`–`fim`, `pontos_premio`, `alunos_que_cumpriram` / `total_alunos`.
+- **Coleta:** ordenação · coluna · opcional (local).
+- **Ações:**
+  - "Novo desafio" (primário) → P03 com `turma.id`
+  - Clique em cabeçalho → ordena → permanece
+  - "Atualizar" → `obterProgressoTurma` → permanece
+- **Estados:**
+  - carregando: esqueleto dos cartões e da tabela
+  - vazio: sem alunos → "Nenhum aluno entrou ainda. Passe o código **`codigo_convite`** para a turma."; sem desafios → "Nenhum desafio lançado" + "Lançar desafio"
+  - erro: falha → "Não conseguimos carregar o progresso" + "Tentar de novo"; 404 → "Turma não encontrada" → P01
+  - sucesso: dados da turma (REQ-30, REQ-39)
+  - offline: faixa "Sem conexão — dados podem estar desatualizados"; último carregamento exibido
+  - sem permissão: turma de outro professor → 403 "Você não tem acesso a esta turma" → P01 (REQ-04)
+- **Regras:** o professor nunca vê fotos, locais nem e-mails dos alunos — só os campos de REQ-30; não há lançamento de notas (fora de escopo).
+- **Requisitos · contrato:** REQ-04, REQ-30, REQ-39 · `GET /turmas/{id}/progresso` (`obterProgressoTurma`)
+- **Acessibilidade:** ordenação anunciada (`aria-sort`); cartões-resumo com rótulo textual completo; proporção "12 de 30" escrita, não só em gráfico.
+- **Anexo:** —

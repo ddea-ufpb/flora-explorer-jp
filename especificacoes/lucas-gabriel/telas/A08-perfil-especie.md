@@ -1,0 +1,29 @@
+## A08 · Perfil da espécie
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** aprender sobre uma planta descoberta.
+- **Chega de / vai para:** A05 ("Ver ficha"), A07 (cartão), A10 (espécie-alvo) → Voltar → origem · "Fotografar de novo" → A03
+- **Mostra:**
+  - `foto_referencia_url`, `nome_popular`, `nome_cientifico` (itálico), `familia`, `bioma`.
+  - Selo de `origem` (Nativa · Exótica · Exótica invasora) e `status_ameaca`.
+  - `descricao` e `curiosidade` ("Você sabia?").
+  - Alerta, se `origem = exotica_invasora`: por que é um problema e "Não arranque por conta própria; avise seu professor".
+  - "Suas fotos": miniaturas de `meus_registros` (`foto_url`, `capturado_em`).
+  - Rodapé: "Fonte: Flora do Brasil / Reflora" (`fonte_reflora_id`).
+  - Se a espécie não foi descoberta (vindo de desafio): só `familia`, `origem` e dica; nome e foto ocultos.
+- **Coleta:** nenhuma.
+- **Ações:**
+  - "Fotografar de novo" (primário) → A03
+  - Toque numa foto própria → abre em tela cheia → permanece
+  - Voltar → tela de origem
+- **Estados:**
+  - carregando: esqueleto de foto + 3 linhas de texto
+  - vazio: sem fotos próprias → seção "Suas fotos" oculta
+  - erro: falha → "Não conseguimos carregar esta planta" + "Tentar de novo"; 404 → "Planta não encontrada" e volta
+  - sucesso: perfil completo (REQ-26)
+  - offline: perfil em cache para espécies descobertas; fotos próprias podem não carregar (URL assinada expirada) → placeholder "Disponível com internet" (REQ-29)
+  - sem permissão: sessão expirada → A01 (REQ-04)
+- **Regras:** fotos próprias via URL assinada de 15 min, renovada ao abrir (REQ-29); textos do catálogo não são editáveis (ADR-0006).
+- **Requisitos · contrato:** REQ-26, REQ-27, REQ-29 · `GET /especies/{id}` (`obterEspecie`)
+- **Acessibilidade:** fotos com texto alternativo "Ipê-amarelo, *Handroanthus albus*"; nome científico marcado com idioma latino (`lang="la"`) para leitura correta; alerta de invasora como região de destaque com ícone e título.
+- **Anexo:** —

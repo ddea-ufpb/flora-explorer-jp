@@ -1,0 +1,26 @@
+## P01 · Minhas turmas
+
+- **Superfície · ator:** painel web · professor
+- **Objetivo:** ver as turmas e criar uma nova.
+- **Chega de / vai para:** W01, menu lateral → P02 (abrir turma) · P03 (novo desafio da turma)
+- **Mostra:** tabela de turmas com `nome`, `escola`, `ano_letivo`, `codigo_convite` (com botão copiar), `total_alunos`, `desafios_ativos`.
+- **Coleta (formulário "Nova turma", em painel lateral):**
+  - `nome` · texto 2–60 · obrigatório
+  - `escola` · texto 2–120 · obrigatório
+  - `ano_letivo` · número ≥ 2026 · obrigatório (padrão: ano corrente)
+- **Ações:**
+  - "Nova turma" (primário) → abre formulário → "Criar" → `criarTurma` → 201: linha nova destacada com o `codigo_convite` e instrução "Passe este código aos alunos"
+  - "Copiar código" → área de transferência → aviso "Código copiado"
+  - Linha da turma → P02 com `turma.id`
+  - "Lançar desafio" na linha → P03 com `turma.id`
+- **Estados:**
+  - carregando: esqueleto de tabela (3 linhas)
+  - vazio: "Você ainda não tem turmas" + "Criar primeira turma"
+  - erro: falha ao listar → "Não conseguimos carregar suas turmas" + "Tentar de novo"; 422 na criação → erro junto do campo inválido
+  - sucesso: turma criada com código único (REQ-32)
+  - offline: faixa "Sem conexão"; botões de criação desabilitados; última lista exibida
+  - sem permissão: 403 (não é professor) → "Esta área é só para professores" (REQ-04); 401 → W01
+- **Regras:** professor vê só as próprias turmas; o código não é editável (REQ-32).
+- **Requisitos · contrato:** REQ-04, REQ-32 · `GET /turmas` (`listarMinhasTurmas`), `POST /turmas` (`criarTurma`)
+- **Acessibilidade:** tabela com cabeçalhos de coluna marcados; código de convite em fonte monoespaçada e lido caractere a caractere; confirmação de cópia em região *live*.
+- **Anexo:** —

@@ -1,0 +1,36 @@
+## P02 · Progresso da turma
+
+- **Superfície · ator:** painel web (desktop/tablet) · professor
+- **Objetivo:** acompanhar a participação da turma para orientar a próxima aula.
+- **Chega de / vai para:**
+  - Chega de: P01 (Abrir) · P03 (Salvar).
+  - Vai para: P03 (abrir ou criar desafio) · P01.
+- **Mostra:**
+  - Cabeçalho: `turma.nome`, `turma.escola`, `total_alunos`, `codigo_convite`.
+  - Desafios da turma: `descricao`, `especie_alvo.nome_popular`, período (`inicio`–`fim`), `registros_turma` / `meta_coletiva`, `participantes`.
+  - Tabela por aluno (`ProgressoAluno`): `apelido`, `nivel`, `pontuacao_total`, `total_registros`, `total_descobertas`, `desafios_concluidos`, `ultimo_registro_em` (só a data).
+- **Coleta:**
+  - ordenação e filtro da tabela · local, sem chamada ao servidor.
+- **Ações:**
+  - Abrir → `GET /turmas/{id}/alunos` e `GET /desafios?turma_id={id}&ativos=false`.
+  - Tocar desafio → P03 (edição).
+  - **Novo desafio** → P03.
+- **Estados:**
+  - *Carregando:* esqueleto das duas seções.
+  - *Vazio:* "Nenhum aluno entrou ainda. Compartilhe o código `XXXXXXXX`." (código repetido para facilitar).
+  - *Erro:* faixa com Tentar de novo.
+  - *Sucesso:* seções preenchidas.
+  - *Offline:* última carga com "dados de HH:MM"; sem ações de escrita.
+  - *Sem permissão:* turma de outro professor → 403 → "Você não tem acesso a esta turma." → P01.
+- **Regras:**
+  - Nenhuma foto, ponto, célula ou horário exato de registro de aluno é exibido.
+  - Ordem padrão da tabela: alfabética por `apelido` (não por pontos), para não virar placar; o professor pode reordenar para uso próprio.
+  - O texto da tela orienta que pontos individuais não sejam usados como nota (alunos sem aparelho).
+- **Requisitos · contrato:**
+  - REQ-09, REQ-45, REQ-61
+  - `GET /turmas/{id}/alunos` (`obterProgressoTurma`) · `GET /desafios` (`listarDesafios`)
+- **Acessibilidade:**
+  - Tabela ordenável com estado de ordenação anunciado (`aria-sort`).
+  - Progresso coletivo em texto e barra.
+  - Números alinhados à direita; datas em formato pt-BR por extenso no rótulo acessível.
+- **Anexo:** —

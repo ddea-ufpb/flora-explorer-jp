@@ -1,0 +1,940 @@
+openapi: 3.1.0
+info:
+  title: Flora Explorer JP — API
+  version: 1.0.0
+  summary: API transacional (Spring Boot) consumida pelo app mobile e pelo painel web.
+  description: |
+    Contrato das operações usadas pelas telas (ids de tela entre colchetes em cada operação).
+    Erros seguem RFC 9457 (`application/problem+json`) — REQ-81.
+    Autenticação: token de sessão (JWT) emitido por `POST /auth/sessao` após login OIDC — REQ-01.
+    Nenhuma resposta devolve `registro.geom` a quem não é o autor — REQ-70.
+servers:
+  - url: https://api.floraexplorer.example/api/v1
+    description: produção (domínio a definir)
+  - url: http://localhost:8080/api/v1
+    description: desenvolvimento (Docker Compose)
+security:
+  - sessao: []
+tags:
+  - name: conta
+  - name: registro
+  - name: catalogo
+  - name: exploracao
+  - name: turma
+  - name: pesquisa
+
+paths:
+  /auth/sessao:
+    post:
+      tags: [conta]
+      operationId: criarSessao
+      summary: "[X01] Troca o id_token OIDC por token de sessão"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provedor, id_token]
+              properties:
+                provedor: { type: string, enum: [google] }
+                id_token: { type: string }
+      responses:
+        '200':
+          description: Sessão criada (usuário existente)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sessao' }
+        '201':
+          description: Sessão criada para usuário novo (papel visitante) — app segue para A10; painel mostra a escolha de perfil em X01
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sessao' }
+        '401': { $ref: '#/components/responses/Problema' }
+
+  /me:
+    get:
+      tags: [conta]
+      operationId: obterMe
+      summary: "[X01, A01, A10] Usuário autenticado"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '401': { $ref: '#/components/responses/Problema' }
+
+  /contas/adolescente:
+    post:
+      tags: [conta]
+      operationId: criarContaAdolescente
+      summary: "[A10] Completa o perfil de adolescente e dispara o pedido de consentimento — REQ-02, REQ-06"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [apelido, ano_nascimento, email_responsavel, versao_termo]
+              properties:
+                apelido: { type: string, pattern: '^[A-Za-zÀ-ÿ0-9_ ]{3,24}$' }
+                ano_nascimento: { type: integer, minimum: 1990 }
+                email_responsavel: { type: string, format: email }
+                versao_termo: { type: string }
+      responses:
+        '202':
+          description: Perfil criado; consentimento pendente
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '409': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /contas/professor:
+    post:
+      tags: [conta]
+      operationId: criarContaProfessor
+      summary: "[X01] Visitante no painel declara-se professor (visitante → professor) — REQ-07a"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [apelido]
+              properties:
+                apelido: { type: string, pattern: '^[A-Za-zÀ-ÿ0-9_ ]{3,24}$' }
+      responses:
+        '201':
+          description: Perfil de professor criado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Usuario' }
+        '409': { $ref: '#/components/responses/Problema' }
+
+  /contas/adolescente/consentimento/reenvio:
+    post:
+      tags: [conta]
+      operationId: reenviarConsentimento
+      summary: "[A10] Reenvia o link ao responsável (gera novo token) — REQ-07"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email_responsavel: { type: string, format: email, description: "Opcional: corrige o e-mail" }
+      responses:
+        '202': { description: Link reenviado }
+        '409': { $ref: '#/components/responses/Problema' }
+        '429': { $ref: '#/components/responses/Problema' }
+
+  /consentimentos/{token}:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [conta]
+      operationId: obterConsentimento
+      summary: "[X02] Dados para o responsável decidir (sem login)"
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [apelido, decisao, versao_termo, expira_em, finalidades]
+                properties:
+                  apelido: { type: string }
+                  decisao: { $ref: '#/components/schemas/DecisaoConsentimento' }
+                  versao_termo: { type: string }
+                  expira_em: { type: string, format: date-time }
+                  finalidades:
+                    type: array
+                    items: { type: string }
+        '410': { $ref: '#/components/responses/Problema' }
+
+  /consentimentos/{token}/decisao:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [conta]
+      operationId: decidirConsentimento
+      summary: "[X02] Concede, nega ou revoga — REQ-05, REQ-08"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decisao]
+              properties:
+                decisao: { type: string, enum: [concedido, negado, revogado] }
+      responses:
+        '200':
+          description: Decisão registrada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  decisao: { $ref: '#/components/schemas/DecisaoConsentimento' }
+                  decidido_em: { type: string, format: date-time }
+        '409': { $ref: '#/components/responses/Problema' }
+        '410': { $ref: '#/components/responses/Problema' }
+
+  /registros:
+    post:
+      tags: [registro]
+      operationId: criarRegistro
+      summary: "[A04] Envia uma captura — REQ-16 a REQ-22"
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [foto, metadados]
+              properties:
+                foto:
+                  type: string
+                  contentMediaType: image/jpeg
+                  description: JPEG sem EXIF, lado maior ≤ 2048 px, ≤ 3 MB
+                metadados: { $ref: '#/components/schemas/RegistroNovo' }
+            encoding:
+              metadados: { contentType: application/json }
+      responses:
+        '202':
+          description: Aceito; identificação em andamento
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RegistroAceito' }
+        '200':
+          description: Reenvio idempotente; devolve o registro existente
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RegistroAceito' }
+        '403': { $ref: '#/components/responses/Problema' }
+        '409': { $ref: '#/components/responses/Problema' }
+        '413': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+        '429': { $ref: '#/components/responses/Problema' }
+    get:
+      tags: [registro]
+      operationId: listarRegistros
+      summary: "[A04, A06] Registros do próprio usuário"
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/StatusRegistro' }
+        - name: especie_id
+          in: query
+          schema: { type: string, format: uuid }
+        - { $ref: '#/components/parameters/Cursor' }
+        - { $ref: '#/components/parameters/Limite' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/Registro' }
+                  proximo_cursor: { type: [string, 'null'] }
+
+  /registros/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      tags: [registro]
+      operationId: obterRegistro
+      summary: "[A05] Estado e resultado do registro (consulta periódica — ADR-0004)"
+      responses:
+        '200':
+          description: OK
+          headers:
+            Retry-After:
+              description: Presente enquanto status = pendente; segundos sugeridos até a próxima consulta
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RegistroDetalhe' }
+        '404': { $ref: '#/components/responses/Problema' }
+
+  /registros/{id}/foto:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      tags: [registro]
+      operationId: obterFotoRegistro
+      summary: "[A05, A06] URL pré-assinada da foto (só o autor) — REQ-23"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, expira_em]
+                properties:
+                  url: { type: string, format: uri }
+                  expira_em: { type: string, format: date-time }
+        '404': { $ref: '#/components/responses/Problema' }
+
+  /descobertas:
+    get:
+      tags: [catalogo]
+      operationId: listarDescobertas
+      summary: "[A06] Catálogo pessoal (herbário)"
+      parameters:
+        - name: origem
+          in: query
+          schema: { $ref: '#/components/schemas/OrigemEspecie' }
+        - { $ref: '#/components/parameters/Cursor' }
+        - { $ref: '#/components/parameters/Limite' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_descobertas: { type: integer }
+                  total_catalogo: { type: integer }
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/Descoberta' }
+                  proximo_cursor: { type: [string, 'null'] }
+
+  /especies:
+    get:
+      tags: [catalogo]
+      operationId: buscarEspecies
+      summary: "[P03, R01, R02] Busca no catálogo"
+      parameters:
+        - { name: q, in: query, schema: { type: string, minLength: 2 } }
+        - name: origem
+          in: query
+          schema: { $ref: '#/components/schemas/OrigemEspecie' }
+        - { $ref: '#/components/parameters/Cursor' }
+        - { $ref: '#/components/parameters/Limite' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/EspecieResumo' }
+                  proximo_cursor: { type: [string, 'null'] }
+
+  /especies/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      tags: [catalogo]
+      operationId: obterEspecie
+      summary: "[A07] Perfil da espécie — REQ-52"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Especie' }
+        '404': { $ref: '#/components/responses/Problema' }
+
+  /progresso:
+    get:
+      tags: [catalogo]
+      operationId: obterProgresso
+      summary: "[A08] Nível, XP e conquistas do próprio usuário"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Progresso' }
+
+  /areas-publicas:
+    get:
+      tags: [exploracao]
+      operationId: listarAreasPublicas
+      summary: "[A01, P03] Áreas públicas — por proximidade (lon/lat) ou por nome (q) — REQ-50, REQ-51"
+      parameters:
+        - { name: lon, in: query, schema: { type: number, minimum: -180, maximum: 180 } }
+        - { name: lat, in: query, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: q, in: query, schema: { type: string, minLength: 2 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/AreaPublica' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /matriculas:
+    post:
+      tags: [turma]
+      operationId: entrarTurma
+      summary: "[A09] Adolescente entra numa turma pelo código — REQ-54"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [codigo_convite]
+              properties:
+                codigo_convite: { type: string, pattern: '^[A-HJKMNP-Z2-9]{8}$' }
+      responses:
+        '201':
+          description: Matrícula criada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TurmaResumo' }
+        '200':
+          description: Já matriculado (idempotente)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TurmaResumo' }
+        '404': { $ref: '#/components/responses/Problema' }
+
+  /desafios:
+    get:
+      tags: [turma]
+      operationId: listarDesafios
+      summary: "[A01, A09, P01] Desafios das turmas do usuário (adolescente) ou das turmas que conduz (professor)"
+      parameters:
+        - { name: ativos, in: query, description: 'true = só ativos; false = todos, inclusive encerrados', schema: { type: boolean, default: true } }
+        - { name: turma_id, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/Desafio' }
+
+  /desafios/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      tags: [turma]
+      operationId: obterDesafio
+      summary: "[A09, P03] Desafio com progresso coletivo"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Desafio' }
+        '404': { $ref: '#/components/responses/Problema' }
+    patch:
+      tags: [turma]
+      operationId: atualizarDesafio
+      summary: "[P03] Edita ou encerra desafio (professor dono) — REQ-62"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DesafioEdicao' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Desafio' }
+        '403': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /turmas:
+    get:
+      tags: [turma]
+      operationId: listarTurmas
+      summary: "[P01, A09] Turmas do professor ou do adolescente"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/TurmaResumo' }
+    post:
+      tags: [turma]
+      operationId: criarTurma
+      summary: "[P01] Cria turma e código de convite — REQ-60"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nome, escola]
+              properties:
+                nome: { type: string, minLength: 2, maxLength: 60 }
+                escola: { type: string, minLength: 2, maxLength: 120 }
+      responses:
+        '201':
+          description: Criada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TurmaResumo' }
+        '403': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /turmas/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    patch:
+      tags: [turma]
+      operationId: atualizarTurma
+      summary: "[P01] Renomeia ou desativa turma — REQ-63"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome: { type: string, minLength: 2, maxLength: 60 }
+                ativa: { type: boolean }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TurmaResumo' }
+        '403': { $ref: '#/components/responses/Problema' }
+
+  /turmas/{id}/alunos:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      tags: [turma]
+      operationId: obterProgressoTurma
+      summary: "[P02] Progresso por aluno, sem localização nem fotos — REQ-61"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  turma: { $ref: '#/components/schemas/TurmaResumo' }
+                  alunos:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProgressoAluno' }
+        '403': { $ref: '#/components/responses/Problema' }
+
+  /turmas/{id}/desafios:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    post:
+      tags: [turma]
+      operationId: criarDesafio
+      summary: "[P03] Cria desafio na turma — REQ-62"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DesafioNovo' }
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Desafio' }
+        '403': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /ocorrencias/celulas:
+    get:
+      tags: [pesquisa]
+      operationId: listarOcorrenciasCelulas
+      summary: "[R01] Ocorrências agregadas por célula de 250 m (k-anonimato, atraso 24 h) — REQ-70 a REQ-72"
+      parameters:
+        - name: bbox
+          in: query
+          required: true
+          description: "lon_min,lat_min,lon_max,lat_max (WGS 84)"
+          schema: { type: string, pattern: '^-?\d+(\.\d+)?(,-?\d+(\.\d+)?){3}$' }
+        - name: origem
+          in: query
+          schema: { $ref: '#/components/schemas/OrigemEspecie' }
+        - { name: especie_id, in: query, schema: { type: string, format: uuid } }
+        - { name: de, in: query, schema: { type: string, format: date } }
+        - { name: ate, in: query, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: GeoJSON FeatureCollection; cada Feature é o polígono da célula
+          content:
+            application/geo+json:
+              schema: { $ref: '#/components/schemas/ColecaoCelulas' }
+        '403': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+
+  /ocorrencias/relatorio:
+    get:
+      tags: [pesquisa]
+      operationId: obterRelatorioEspecies
+      summary: "[R02] Relatório por espécie; JSON ou CSV pelo cabeçalho Accept — REQ-73"
+      parameters:
+        - name: origem
+          in: query
+          schema: { $ref: '#/components/schemas/OrigemEspecie' }
+        - { name: especie_id, in: query, schema: { type: string, format: uuid } }
+        - { name: de, in: query, required: true, schema: { type: string, format: date } }
+        - { name: ate, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  linhas:
+                    type: array
+                    items: { $ref: '#/components/schemas/LinhaRelatorio' }
+            text/csv:
+              schema: { type: string }
+        '403': { $ref: '#/components/responses/Problema' }
+
+components:
+  securitySchemes:
+    sessao:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limite:
+      name: limite
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 30 }
+
+  responses:
+    Problema:
+      description: Erro (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problema' }
+
+  schemas:
+    Problema:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          description: |
+            Slug estável. Valores usados: consentimento-pendente, idade-fora-do-publico, link-expirado,
+            chave-reutilizada, fora-da-area, precisao-insuficiente, data-captura-invalida, limite-excedido,
+            foto-invalida, nao-encontrado, proibido, validacao.
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        campo: { type: string, description: Campo inválido, quando aplicável }
+
+    Papel:
+      type: string
+      enum: [visitante, adolescente, professor, pesquisador, admin]
+    DecisaoConsentimento:
+      type: string
+      enum: [pendente, concedido, negado, revogado]
+    StatusConsentimento:
+      type: string
+      enum: [nao_aplicavel, pendente, concedido, negado, revogado]
+    StatusRegistro:
+      type: string
+      enum: [pendente, identificado, nao_identificado, falhou]
+    OrigemEspecie:
+      type: string
+      enum: [nativa, exotica, exotica_invasora]
+
+    Sessao:
+      type: object
+      required: [token, expira_em, usuario]
+      properties:
+        token: { type: string }
+        expira_em: { type: string, format: date-time }
+        usuario: { $ref: '#/components/schemas/Usuario' }
+        perfil_completo: { type: boolean }
+
+    Usuario:
+      type: object
+      required: [id, papel, apelido, nivel, pontuacao_total, status_consentimento]
+      properties:
+        id: { type: string, format: uuid }
+        papel: { $ref: '#/components/schemas/Papel' }
+        apelido: { type: string }
+        nivel: { type: integer }
+        pontuacao_total: { type: integer }
+        status_consentimento: { $ref: '#/components/schemas/StatusConsentimento' }
+
+    RegistroNovo:
+      type: object
+      required: [hash_foto, lon, lat, precisao_m, capturado_em]
+      properties:
+        hash_foto: { type: string, pattern: '^[a-f0-9]{64}$' }
+        lon: { type: number, minimum: -180, maximum: 180 }
+        lat: { type: number, minimum: -90, maximum: 90 }
+        precisao_m: { type: number, minimum: 0, maximum: 100 }
+        capturado_em: { type: string, format: date-time }
+
+    RegistroAceito:
+      type: object
+      required: [id, status, recebido_em]
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/StatusRegistro' }
+        recebido_em: { type: string, format: date-time }
+
+    Registro:
+      description: Visão do autor. Inclui lon/lat porque o autor é o único destinatário (REQ-70).
+      type: object
+      required: [id, status, capturado_em, recebido_em]
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/StatusRegistro' }
+        especie: { oneOf: [ { $ref: '#/components/schemas/EspecieResumo' }, { type: 'null' } ] }
+        confianca: { type: [number, 'null'] }
+        lon: { type: number }
+        lat: { type: number }
+        capturado_em: { type: string, format: date-time }
+        recebido_em: { type: string, format: date-time }
+        finalizado_em: { type: [string, 'null'], format: date-time }
+
+    RegistroDetalhe:
+      allOf:
+        - { $ref: '#/components/schemas/Registro' }
+        - type: object
+          properties:
+            candidatos:
+              type: array
+              maxItems: 3
+              items:
+                type: object
+                properties:
+                  especie: { $ref: '#/components/schemas/EspecieResumo' }
+                  confianca: { type: number }
+            xp_ganho: { type: integer, description: Soma dos lancamento_xp originados por este registro }
+            primeira_descoberta: { type: boolean }
+            nivel_atual: { type: integer }
+            subiu_de_nivel: { type: boolean }
+            conquistas_novas:
+              type: array
+              items: { $ref: '#/components/schemas/Conquista' }
+            desafios_concluidos:
+              type: array
+              items: { $ref: '#/components/schemas/DesafioResumo' }
+
+    EspecieResumo:
+      type: object
+      required: [id, nome_cientifico, nome_popular, origem]
+      properties:
+        id: { type: string, format: uuid }
+        nome_cientifico: { type: string }
+        nome_popular: { type: string }
+        origem: { $ref: '#/components/schemas/OrigemEspecie' }
+        imagem_referencia_url: { type: [string, 'null'], format: uri }
+
+    Especie:
+      allOf:
+        - { $ref: '#/components/schemas/EspecieResumo' }
+        - type: object
+          required: [familia, bioma, descricao, fonte_ref]
+          properties:
+            familia: { type: string }
+            bioma: { type: string }
+            status_ameaca: { type: [string, 'null'] }
+            descricao: { type: string }
+            cuidado: { type: [string, 'null'] }
+            fonte_ref: { type: string }
+            descoberta_pelo_usuario: { type: boolean }
+            descoberta_em: { type: [string, 'null'], format: date-time }
+
+    Descoberta:
+      type: object
+      required: [especie, descoberta_em, primeiro_registro_id, total_registros]
+      properties:
+        especie: { $ref: '#/components/schemas/EspecieResumo' }
+        descoberta_em: { type: string, format: date-time }
+        primeiro_registro_id: { type: string, format: uuid }
+        total_registros: { type: integer }
+
+    Conquista:
+      type: object
+      required: [codigo, nome, descricao]
+      properties:
+        codigo: { type: string }
+        nome: { type: string }
+        descricao: { type: string }
+        criterio_texto: { type: string, description: Regra publicada em linguagem simples (REQ-44) }
+        obtida_em: { type: [string, 'null'], format: date-time }
+
+    Progresso:
+      type: object
+      required: [nivel, pontuacao_total, xp_proximo_nivel, conquistas]
+      properties:
+        nivel: { type: integer }
+        pontuacao_total: { type: integer }
+        xp_proximo_nivel: { type: integer }
+        total_descobertas: { type: integer }
+        conquistas:
+          type: array
+          description: Todas as conquistas, obtidas ou não (obtida_em nulo)
+          items: { $ref: '#/components/schemas/Conquista' }
+
+    AreaPublica:
+      type: object
+      required: [id, nome, tipo]
+      properties:
+        id: { type: string, format: uuid }
+        nome: { type: string }
+        tipo: { type: string, enum: [parque, praca, jardim, orla, outro] }
+        distancia_m: { type: [integer, 'null'] }
+        centroide: { type: object, properties: { lon: { type: number }, lat: { type: number } } }
+        desafios_ativos:
+          type: array
+          items: { $ref: '#/components/schemas/DesafioResumo' }
+
+    TurmaResumo:
+      type: object
+      required: [id, nome, escola, ativa]
+      properties:
+        id: { type: string, format: uuid }
+        nome: { type: string }
+        escola: { type: string }
+        codigo_convite: { type: [string, 'null'], description: Só para o professor dono }
+        ativa: { type: boolean }
+        total_alunos: { type: integer }
+
+    DesafioResumo:
+      type: object
+      required: [id, descricao, especie_alvo, fim]
+      properties:
+        id: { type: string, format: uuid }
+        descricao: { type: string }
+        especie_alvo: { $ref: '#/components/schemas/EspecieResumo' }
+        pontos_premio: { type: integer }
+        fim: { type: string, format: date-time }
+
+    Desafio:
+      allOf:
+        - { $ref: '#/components/schemas/DesafioResumo' }
+        - type: object
+          properties:
+            turma_id: { type: string, format: uuid }
+            area_publica: { oneOf: [ { $ref: '#/components/schemas/AreaPublica' }, { type: 'null' } ] }
+            inicio: { type: string, format: date-time }
+            meta_coletiva: { type: integer }
+            registros_turma: { type: integer, description: Progresso coletivo (ADR-0012) }
+            participantes: { type: integer }
+            concluido_pelo_usuario: { type: boolean }
+
+    DesafioNovo:
+      type: object
+      required: [especie_alvo_id, descricao, pontos_premio, meta_coletiva, inicio, fim]
+      properties:
+        especie_alvo_id: { type: string, format: uuid }
+        area_publica_id: { type: [string, 'null'], format: uuid }
+        descricao: { type: string, minLength: 10, maxLength: 280 }
+        pontos_premio: { type: integer, minimum: 1, maximum: 500 }
+        meta_coletiva: { type: integer, minimum: 1 }
+        inicio: { type: string, format: date-time }
+        fim: { type: string, format: date-time }
+
+    DesafioEdicao:
+      type: object
+      properties:
+        descricao: { type: string, minLength: 10, maxLength: 280 }
+        pontos_premio: { type: integer, minimum: 1, maximum: 500 }
+        meta_coletiva: { type: integer, minimum: 1 }
+        fim: { type: string, format: date-time }
+        encerrar: { type: boolean }
+
+    ProgressoAluno:
+      description: Sem geom, celula_publica ou fotos (REQ-61)
+      type: object
+      required: [usuario_id, apelido, nivel, pontuacao_total, total_registros, total_descobertas]
+      properties:
+        usuario_id: { type: string, format: uuid }
+        apelido: { type: string }
+        nivel: { type: integer }
+        pontuacao_total: { type: integer }
+        total_registros: { type: integer }
+        total_descobertas: { type: integer }
+        desafios_concluidos: { type: integer }
+        ultimo_registro_em: { type: [string, 'null'], format: date }
+
+    ColecaoCelulas:
+      type: object
+      required: [type, features]
+      properties:
+        type: { const: FeatureCollection }
+        features:
+          type: array
+          items:
+            type: object
+            required: [type, geometry, properties]
+            properties:
+              type: { const: Feature }
+              geometry: { type: object, description: Polygon da célula (WGS 84) }
+              properties:
+                type: object
+                required: [celula_publica, total_registros, total_especies]
+                properties:
+                  celula_publica: { type: string }
+                  total_registros: { type: integer }
+                  total_especies: { type: integer }
+                  total_exoticas_invasoras: { type: integer }
+
+    LinhaRelatorio:
+      type: object
+      required: [especie, total_registros, total_celulas]
+      properties:
+        especie: { $ref: '#/components/schemas/EspecieResumo' }
+        total_registros: { type: integer }
+        total_celulas: { type: integer }
+        primeira_ocorrencia: { type: string, format: date }
+        ultima_ocorrencia: { type: string, format: date }
