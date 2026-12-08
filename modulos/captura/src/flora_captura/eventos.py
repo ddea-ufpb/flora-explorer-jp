@@ -79,7 +79,8 @@ def _aplicar_e1(envelope: Envelope, dados: DadosE1) -> str:
         if novo is None:
             return "repetido"
         registro = conn.execute(
-            "SELECT status FROM registro WHERE id = %s FOR UPDATE", (dados.registro_id,)
+            "SELECT status, foto_chave FROM registro WHERE id = %s FOR UPDATE",
+            (dados.registro_id,),
         ).fetchone()
         if registro is None:
             return "registro_inexistente"  # apagado: 2xx para a saída do publicador não travar
@@ -87,6 +88,8 @@ def _aplicar_e1(envelope: Envelope, dados: DadosE1) -> str:
             # Ainda sem foto final: não deveria acontecer (a tarefa só sai depois da compressão).
             # Exceção desfaz a transação, inclusive o evento_recebido: o publicador reenvia depois.
             raise _ForaDeOrdem
+        if not registro[1].startswith("registros/"):
+            return "sem_foto_final"  # rejeitado na compressão: nada a identificar
         aplicado = conn.execute(
             _SQL_RESULTADO,
             {

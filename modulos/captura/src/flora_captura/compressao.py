@@ -15,7 +15,6 @@ import json
 import logging
 import random
 import uuid
-import warnings
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -37,6 +36,9 @@ MOTIVO_FALHA = "Falha ao processar a foto; envie de novo."
 _SQL_PEGAR = """
 UPDATE fila_compressao f
 SET estado = 'em_andamento',
+    -- Retomar tarefa de prazo vencido conta uma tentativa: o worker anterior pode ter morrido
+    -- por causa da foto (falha no decodificador); sem isso ela seria retomada para sempre.
+    tentativas = tentativas + CASE WHEN f.estado = 'em_andamento' THEN 1 ELSE 0 END,
     disponivel_em = now() + make_interval(secs => %(prazo)s),
     atualizada_em = now()
 WHERE f.registro_id = (
@@ -67,21 +69,26 @@ class FotoIlegivel(Exception):
 def comprimir(bruta: bytes) -> bytes:
     """JPEG RGB, lado maior ≤ 1600 px, orientação aplicada, sem EXIF nem perfil ICC."""
     try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(io.BytesIO(bruta)) as imagem:
-                imagem.load()
-                imagem = ImageOps.exif_transpose(imagem)
-                if imagem.mode != "RGB":
-                    imagem = imagem.convert("RGB")
-                imagem.thumbnail((config.LADO_MAX_PX, config.LADO_MAX_PX), Image.Resampling.LANCZOS)
-                saida = io.BytesIO()
-                # Sem exif= nem icc_profile=, e sem o info original (o JPEG copiaria o comentário
-                # COM): nada dos metadados da foto enviada vai para o arquivo.
-                imagem.info = {}
-                imagem.save(saida, "JPEG", quality=config.QUALIDADE_JPEG, optimize=True)
-                return saida.getvalue()
-    except (Image.DecompressionBombError, Image.DecompressionBombWarning):
+        # Image.open só lê o cabeçalho; o limite é conferido aqui antes de decodificar (filtro de
+        # warnings não serve: é global ao processo e os workers são threads).
+        with Image.open(io.BytesIO(bruta)) as imagem:
+            largura, altura = imagem.size
+            if largura * altura > config.MAX_PIXELS:
+                raise FotoIlegivel(MOTIVO_GRANDE)
+            imagem.load()
+            imagem = ImageOps.exif_transpose(imagem)
+            if imagem.mode != "RGB":
+                imagem = imagem.convert("RGB")
+            imagem.thumbnail((config.LADO_MAX_PX, config.LADO_MAX_PX), Image.Resampling.LANCZOS)
+            saida = io.BytesIO()
+            # Sem exif= nem icc_profile=, e sem o info original (o JPEG copiaria o comentário
+            # COM): nada dos metadados da foto enviada vai para o arquivo.
+            imagem.info = {}
+            imagem.save(saida, "JPEG", quality=config.QUALIDADE_JPEG, optimize=True)
+            return saida.getvalue()
+    except FotoIlegivel:
+        raise
+    except Image.DecompressionBombError:
         raise FotoIlegivel(MOTIVO_GRANDE) from None
     except (OSError, SyntaxError, ValueError, Image.UnidentifiedImageError):
         raise FotoIlegivel(MOTIVO_ILEGIVEL) from None
@@ -189,6 +196,10 @@ def processar_um(pool, fotos: Armazenamento) -> bool:
     if dados is None:  # registro apagado entre a tomada e a leitura: a cascata leva a tarefa
         return True
     chave_bruta, autor_id, celula, capturado_em, recebido_em = dados
+    if tarefa.tentativas >= config.TENTATIVAS_MAX:
+        log.warning("registro %s esgotou as tentativas (worker interrompido)", tarefa.registro_id)
+        _rejeitar(pool, tarefa, MOTIVO_FALHA, chave_bruta)
+        return True
     try:
         bruta = fotos.ler(chave_bruta)
         final = comprimir(bruta)

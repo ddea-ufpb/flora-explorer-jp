@@ -59,5 +59,6 @@ async def foto_para_identificacao(registro_id: uuid.UUID) -> FotoAssinada:
         # Inexistente, apagado ou ainda sem a versão comprimida: a identificação tenta depois.
         raise Problema(404, "Registro sem foto final.")
     validade = config.VALIDADE_URL_FOTO_S
-    url = armazenamento.padrao().url_assinada(chave, validade)
+    # A identificação está na rede interna: URL com o endpoint interno, não o público da PWA.
+    url = armazenamento.padrao().url_assinada(chave, validade, publica=False)
     return FotoAssinada(url=url, expira_em=datetime.now(UTC) + timedelta(seconds=validade))

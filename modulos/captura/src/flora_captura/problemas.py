@@ -23,6 +23,7 @@ _TITULOS = {
     404: "Não encontrado",
     405: "Método não permitido",
     413: "Arquivo grande demais",
+    409: "Conflito",
     415: "Formato não aceito",
     422: "Dados recusados",
     500: "Erro interno",

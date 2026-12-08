@@ -43,3 +43,19 @@ def test_c3_recusa_token_de_sessao(cliente):
         f"/interno/registros/{uuid.uuid4()}/foto", headers={"Authorization": f"Bearer {token}"}
     )
     assert r.status_code == 401
+
+
+def test_url_interna_e_publica_usam_hosts_diferentes(ambiente_app):
+    import os
+
+    from flora_captura.armazenamento import Armazenamento
+
+    armaz = Armazenamento(
+        "http://s3:8333",
+        os.environ["S3_ACESSO_CAPTURA"],
+        os.environ["S3_SEGREDO_CAPTURA"],
+        "flora-fotos",
+        endpoint_publico="https://fotos.exemplo.org",
+    )
+    assert armaz.url_assinada("registros/x.jpg").startswith("https://fotos.exemplo.org/")
+    assert armaz.url_assinada("registros/x.jpg", publica=False).startswith("http://s3:8333/")

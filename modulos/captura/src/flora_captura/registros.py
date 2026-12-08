@@ -330,6 +330,11 @@ def consultar_registro(
 
 def _apagar(registro_id: uuid.UUID, autor: uuid.UUID) -> bool:
     with banco.pool().connection() as conn, conn.transaction():
+        # Mesma ordem de travas dos workers de compressão (fila, depois registro): sem ela, o
+        # DELETE em cascata e a conclusão da compressão podem entrar em deadlock.
+        conn.execute(
+            "SELECT 1 FROM fila_compressao WHERE registro_id = %s FOR UPDATE", (registro_id,)
+        )
         linha = conn.execute(
             "SELECT foto_chave, recebido_em FROM registro"
             " WHERE id = %s AND autor_id = %s FOR UPDATE",

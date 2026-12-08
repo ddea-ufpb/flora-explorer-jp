@@ -162,6 +162,8 @@ def test_tarefa_em_andamento_no_prazo_nao_e_pega(cliente, autores, processar, li
     [
         (img.jpeg_truncado, "a.jpg", compressao.MOTIVO_ILEGIVEL),
         (img.png_gigante, "a.png", compressao.MOTIVO_GRANDE),
+        # Entre 1× e 2× o limite o Pillow só avisa; a checagem própria recusa.
+        (lambda: img.png_gigante(8000), "a.png", compressao.MOTIVO_GRANDE),
     ],
 )
 def test_foto_ilegivel_rejeita_sem_nova_tentativa(
@@ -219,3 +221,18 @@ def test_registro_apagado_durante_a_compressao_descarta_a_final(
     monkeypatch.setattr(armazenamento.Armazenamento, "gravar", gravar_e_apagar)
     assert compressao.processar_um(banco.pool(), fotos)
     assert gravadas and not fotos.existe(gravadas[0])
+
+
+def test_tarefa_retomada_conta_tentativa_e_rejeita_no_limite(cliente, autores, processar, linha):
+    """Worker que morre a cada tentativa (foto que derruba o decodificador) não prende a fila."""
+    rid = _novo(cliente, autores, img.png(400, 300))
+    with psycopg.connect(_database_url(), autocommit=True) as c:
+        c.execute(
+            "UPDATE captura.fila_compressao SET estado = 'em_andamento', tentativas = %s,"
+            " disponivel_em = now() - interval '1 minute' WHERE registro_id = %s",
+            (config.TENTATIVAS_MAX - 1, rid),
+        )
+    processar()
+    status, _, motivo, _ = _registro(linha, rid)
+    assert (status, motivo) == ("rejeitado", compressao.MOTIVO_FALHA)
+    assert _fila(linha, rid) == ("falhou", config.TENTATIVAS_MAX)

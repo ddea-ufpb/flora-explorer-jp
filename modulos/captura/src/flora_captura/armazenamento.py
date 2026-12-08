@@ -62,8 +62,13 @@ class Armazenamento:
             resposta.close()
             resposta.release_conn()
 
-    def url_assinada(self, chave: str, validade_s: int = config.VALIDADE_URL_FOTO_S) -> str:
-        return self._assinador.presigned_get_object(
+    def url_assinada(
+        self, chave: str, validade_s: int = config.VALIDADE_URL_FOTO_S, publica: bool = True
+    ) -> str:
+        """URL assinada; `publica` usa S3_ENDPOINT_PUBLICO (navegador), senão o endpoint interno
+        (outro módulo na mesma rede)."""
+        assinador = self._assinador if publica else self._cliente
+        return assinador.presigned_get_object(
             self.bucket, chave, expires=timedelta(seconds=validade_s)
         )
 

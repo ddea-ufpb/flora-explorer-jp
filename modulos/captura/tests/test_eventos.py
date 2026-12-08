@@ -138,8 +138,28 @@ def test_e1_antes_da_compressao_409_e_nao_consome(cliente, autores, interno, lin
     evento = _e1(linha, rid)
     r = cliente.post("/eventos", headers=interno, json=evento)
     assert r.status_code == 409
+    assert r.json()["title"] == "Conflito"
     processar()
     # O mesmo evento, reenviado depois da compressão, é aplicado (não ficou marcado como visto).
     r = cliente.post("/eventos", headers=interno, json=evento)
     assert r.json()["situacao"] == "aplicado"
     assert _estado(linha, rid)[0] == "processado"
+
+
+def test_e1_de_registro_rejeitado_na_compressao_e_ignorado(
+    cliente, autores, interno, linha, processar
+):
+    rid = _novo(cliente, autores, img.jpeg_truncado())
+    processar()
+    r = cliente.post("/eventos", headers=interno, json=_e1(linha, rid))
+    assert (r.status_code, r.json()["situacao"]) == (200, "sem_foto_final")
+    assert _estado(linha, rid)[:2] == ("rejeitado", "Não foi possível ler a foto; tente outra.")
+
+
+def test_evento_grande_demais_413_antes_do_token(cliente):
+    r = cliente.post(
+        "/eventos",
+        content=b"{" + b" " * (70 * 1024) + b"}",
+        headers={"Content-Type": "application/json"},
+    )
+    assert r.status_code == 413
