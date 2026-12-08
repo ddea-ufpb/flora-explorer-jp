@@ -1,0 +1,14 @@
+# Responsáveis por módulo (QUESTIONARIO 1.1 e 1.2). Mudança de contrato pede aprovação do dono
+# do módulo consumidor (CONTRATOS.md §1, regra 7).
+
+# Raiz, infra, CI e Compose: os dois; qualquer um aprova.
+*                         @dbreno @LucasGabrielFontes
+
+/modulos/captura/         @dbreno
+/modulos/mapa/            @dbreno
+/modulos/identificacao/   @LucasGabrielFontes
+/modulos/catalogo/        @LucasGabrielFontes
+
+/infra/                   @dbreno @LucasGabrielFontes
+/.github/                 @dbreno @LucasGabrielFontes
+/docker-compose.yml       @dbreno @LucasGabrielFontes

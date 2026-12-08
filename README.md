@@ -52,13 +52,14 @@ concorrente, desempenho medido e testes — os cinco, sozinho.
 
 | # | Módulo | Responsável | O que faz |
 |---|---|---|---|
-| 1 | `captura` | *a definir* | Recebe foto geolocalizada, valida, comprime, enfileira e persiste o registro |
-| 2 | `identificacao` | *a definir* | Consulta o identificador, aplica limiar de confiança e guarda o resultado com a evidência |
+| 1 | `captura` | Deivily Breno | Recebe foto geolocalizada, valida, comprime, enfileira e persiste o registro |
+| 2 | `identificacao` | Lucas Gabriel | Consulta o identificador, aplica limiar de confiança e guarda o resultado com a evidência |
 | 3 | `catalogo` | Lucas Gabriel | Catálogo pessoal e coletivo, missões, pontuação e progressão |
 | 4 | `mapa` | Deivily Breno | Consultas geoespaciais, incidência por espécie e painel do gestor |
 
 **Contrato principal:** o registro de observação — foto, coordenada, espécie sugerida e confiança.
-Captura publica; identificação enriquece; catálogo e mapa leem.
+Captura publica; identificação enriquece; catálogo e mapa leem. Os contratos entre módulos (HTTP
+C1–C9, eventos E1 e E3) e o duplo de cada um estão em [`CONTRATOS.md`](CONTRATOS.md).
 
 **Confiança não é detalhe:** abaixo do limiar, o registro entra como *não identificado* e continua
 valendo como ocorrência. Dizer a espécie errada com segurança é pior do que não dizer.
@@ -66,13 +67,17 @@ valendo como ocorrência. Dizer a espécie errada com segurança é pior do que 
 ## Dados e privacidade
 
 A foto é tirada na rua e **pode capturar o que não deveria**: fachada, janela, quintal de terceiro,
-pessoa passando. A coordenada exata de um registro é, na prática, um endereço. Decisões preliminares:
+pessoa passando. A coordenada exata de um registro é, na prática, um endereço. Decisões do grupo
+([`QUESTIONARIO.md`](QUESTIONARIO.md), seção 2):
 
-- A camada pública mostra o registro agregado em célula, não o ponto exato.
+- A camada pública mostra o registro agregado em célula de 250 m, não o ponto exato, e só com
+  k ≥ 3 registros de autores diferentes e um atraso de publicação (`ATRASO_PUBLICACAO_H`, 24 h).
 - Coordenada precisa fica restrita a quem tem papel de gestão ou pesquisa.
-- Fotos em armazenamento privado, com acesso assinado — nunca URL pública.
-- Política de recorte ou borrão quando a foto captura pessoa ou residência: **em aberto**, a decidir
-  antes de qualquer exposição pública de imagem.
+- A foto do usuário **nunca é pública**: só o autor e gestão/pesquisa a veem, por URL assinada de
+  5 minutos. Fica num bucket S3 privado, comprimida e sem EXIF; a original é descartada.
+- Antes da primeira captura, aviso com aceite: a foto vai ao Pl@ntNet, a localização não.
+- Na fatia mínima, a sessão é anônima, emitida pelo servidor; login (Google) e consentimento do
+  responsável para menores entram na Fase 4.
 
 **Dados:** gerados pelos usuários, com enriquecimento opcional de base botânica pública.
 
@@ -91,20 +96,23 @@ Detalhes, medições e limites no relatório de cada módulo.
 ```
 flora-explorer-jp/
 ├── README.md              # este arquivo — brief do projeto
-├── CONTRATOS.md           # FI-02: módulos, contratos e duplos (ainda não criado)
-├── QUESTIONARIO.md        # decisões do grupo para as fases 2 a 5 (responder por PR)
+├── CONTRATOS.md           # FI-02: módulos, contratos HTTP e eventos entre eles, duplo de cada um
+├── QUESTIONARIO.md        # decisões do grupo para as fases 2 a 5 (respondido)
+├── especificacoes/        # Trabalho 1 de cada integrante: telas, ADRs, requisitos, FI-01
 ├── pyproject.toml         # workspace uv (membros = os quatro módulos), ruff, deps de dev
 ├── uv.lock                # lock único do workspace (o CI exige que esteja atualizado)
 ├── .paul/                 # PROJECT, ROADMAP, STATE e planos por fase (PAUL)
-├── .github/workflows/     # ci.yml: lint, testes com PostGIS, imagens e publicação no GHCR
-├── docker-compose.yml     # Postgres 17 + PostGIS 3.5; APIs dos módulos no profile apps
+├── .github/workflows/     # ci.yml: lint, testes com PostGIS (e S3 na captura), imagens e GHCR
+├── .github/CODEOWNERS     # responsável de cada módulo revisa o que mexe nele
+├── docker-compose.yml     # Postgres 17 + PostGIS 3.5, S3 (SeaweedFS); APIs no profile apps
 ├── .dockerignore          # contexto da imagem: só pyproject, uv.lock e código dos módulos
 ├── .env.example           # variáveis de ambiente (copiar para .env)
 ├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py, _conexao.py
 ├── infra/docker/          # Dockerfile único (ARG MODULO): uma imagem por módulo
+├── infra/s3/              # subida do SeaweedFS: identidade da captura e bucket privado
 ├── modulos/
-│   ├── captura/        pyproject.toml  src/flora_captura/  db/migracoes/  tests/
-│   ├── identificacao/  pyproject.toml  src/flora_identificacao/  db/migracoes/  tests/
+│   ├── captura/        pyproject.toml  src/flora_captura/  db/{migracoes,dados}/  tests/
+│   ├── identificacao/  pyproject.toml  src/flora_identificacao/  db/migracoes/  gabarito/  tests/
 │   ├── catalogo/       pyproject.toml  src/flora_catalogo/  db/migracoes/  tests/  FONTE.md  coleta/  enriquecimento/
 │   └── mapa/           pyproject.toml  src/flora_mapa/  db/migracoes/  tests/  FONTE.md  coleta/  enriquecimento/
 └── .gitignore             # .claude/ fora do versionamento
@@ -134,6 +142,31 @@ Troque `mapa` por `captura`, `identificacao` ou `catalogo`. Os testes de schema 
 para cada módulo, mais o lint de `infra/` e a construção da imagem de cada módulo com teste de
 `/saude`; o job `ci-ok` só fica verde se tudo passar.
 
+### API da captura (Fase 2, em andamento)
+
+Primeira API com regra de negócio. Contratos C1 e C2 de [`CONTRATOS.md`](CONTRATOS.md):
+
+| Rota | O que faz |
+|---|---|
+| `POST /sessao` | Sessão anônima: o servidor gera o `autor_id` e devolve um token JWT (HS256, 30 dias) |
+| `POST /registros` | Foto + coordenada do navegador. Formato pelos bytes (JPEG, PNG, WebP, HEIC), até 12 MB, precisão ≤ 100 m, dentro do limite IBGE de João Pessoa, data não futura. Guarda a foto bruta no bucket privado, calcula a `celula_publica` no PostGIS e enfileira a compressão. `202`; reenvio com o mesmo `client_uuid` devolve `200` e o mesmo registro |
+| `GET /registros/{id}` | Só o autor; sem latitude, longitude nem precisão na resposta. Registro de outro autor dá `404` |
+
+Erros em `application/problem+json`. Compressão, remoção de EXIF, envio à identificação e
+`DELETE` vêm no plano 02-02.
+
+```bash
+docker compose up -d db s3 --wait                 # Postgres + S3 (SeaweedFS, bucket criado na subida)
+uv run python infra/db/migrar.py --modulo captura
+set -a; . ./.env; set +a                          # SESSAO_SEGREDO, DB_SENHA_CAPTURA, S3_* etc.
+uv run --package flora-captura fastapi dev modulos/captura/src/flora_captura/app.py --port 8001
+curl -X POST localhost:8001/sessao                # copie o token para enviar registros
+```
+
+O S3 é o SeaweedFS (`chrislusf/seaweedfs`), não o MinIO previsto no questionário: as imagens
+oficiais do MinIO deixaram de ser públicas. A API fala S3, então trocar de servidor não muda o
+código.
+
 ### Banco de dados local
 
 Postgres 17 + PostGIS 3.5 no Docker Compose, com um schema e um papel de login por módulo
@@ -157,7 +190,7 @@ banco recusa sozinho:
 
 | Módulo | Regra no DDL |
 |---|---|
-| `captura` | `foto_chave` é chave de objeto (`[A-Za-z0-9/_.-]`, sem `//`, `..` nem barra inicial), nunca URL; coordenada válida; `celula_publica` no formato `31985:<E>:<N>`; captura não pode ser futura |
+| `captura` | `foto_chave` é chave de objeto (`[A-Za-z0-9/_.-]`, sem `//`, `..` nem barra inicial), nunca URL; coordenada válida; `celula_publica` no formato `31985:<E>:<N>`; captura não pode ser futura; precisão obrigatória e ≤ 100 m; `client_uuid` único por autor; `motivo` existe só com status `rejeitado`; uma tarefa de compressão por registro |
 | `identificacao` | `resultado = 'identificado'` só com espécie e `confianca >= limiar`; confiança e limiar entre 0 e 1 |
 | `catalogo` | `origem` e `status_ameaca` enumerados; nome científico único |
 | `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`) |
@@ -190,11 +223,11 @@ As APIs ainda não usam o banco; o `db` sobe sem profile, como antes.
 
 O init de cada módulo só roda depois que isto estiver no repositório:
 
-- [ ] **FI-01 de cada integrante**, com as seções 7 e 8 escritas no nível do módulo
-- [ ] **CONTRATOS.md** do grupo: os quatro módulos, os contratos entre pares que se tocam e o duplo de cada contrato
-- [ ] **Teste de independência** respondido por cada integrante
-- [ ] **Telas do sistema** (Trabalho 1): no mínimo dez, como mock, descrição detalhada ou desenho
-- [ ] **Artefatos de arquitetura** (Trabalho 1): padrão de especificação escolhido, justificativa e os artefatos produzidos
+- [x] **FI-01 de cada integrante**, com as seções 7 e 8 escritas no nível do módulo (`especificacoes/<aluno>/FI-01.md`)
+- [x] **CONTRATOS.md** do grupo: os quatro módulos, os contratos entre pares que se tocam e o duplo de cada contrato
+- [x] **Teste de independência** respondido por cada integrante (`especificacoes/<aluno>/teste-independencia.md`)
+- [x] **Telas do sistema** (Trabalho 1): no mínimo dez, como mock, descrição detalhada ou desenho (`especificacoes/<aluno>/telas/`)
+- [x] **Artefatos de arquitetura** (Trabalho 1): padrão de especificação escolhido, justificativa e os artefatos produzidos (`especificacoes/<aluno>/arquitetura/`)
 
 ## Como o trabalho é conduzido
 

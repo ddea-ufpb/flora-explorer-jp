@@ -20,7 +20,7 @@ Phases: 1 of 5 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3 | Complete | 2026-12-03 |
-| 2 | Captura + Identificação | TBD | Not started | - |
+| 2 | Captura + Identificação | 4 | Planning | - |
 | 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
 | 4 | Gamificação + Painel do gestor | TBD | Not started | - |
 | 5 | Medição e fechamento | TBD | Not started | - |
@@ -53,6 +53,12 @@ Phases: 1 of 5 complete
 **Entrada:** respostas do `QUESTIONARIO.md` (seções 1–4)
 **Janela:** 06–09/12
 
+**Plans:**
+- [ ] 02-01: Captura — sessão anônima (C1), envio validado e idempotente (C2), MinIO privado, fila de compressão
+- [ ] 02-02: Captura — workers de compressão (sem EXIF), C3, chamada C4, consumo de E1, DELETE + E3
+- [ ] 02-03: Identificação — fila de tarefas (C4), adaptador Pl@ntNet + `plantnet-falso`, workers com semáforo e orçamento, resolução (C5/C6), E1 por outbox
+- [ ] 02-04: Integração no Compose (apps com banco e MinIO) e fluxo ponta a ponta captura → identificação
+
 ### Phase 3: Catálogo + Mapa + PWA (fatia mínima)
 
 **Goal:** Fluxo ponta a ponta: espécie identificada entra no catálogo pessoal/coletivo; mapa público agrega por célula de 250 m (nativa/exótica); PWA React cobre captura → resultado → catálogo → mapa.
@@ -76,4 +82,4 @@ Phases: 1 of 5 complete
 
 ---
 *Roadmap created: 2026-12-02*
-*Last updated: 2026-12-03 (Phase 1 complete)*
+*Last updated: 2026-12-08 (Phase 2 planning, 02-01)*

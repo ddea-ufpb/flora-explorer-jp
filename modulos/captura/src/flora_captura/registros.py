@@ -1,0 +1,269 @@
+"""Envio e consulta de registro (CONTRATOS C2).
+
+POST /registros: valida, guarda a foto bruta no bucket privado e cria o registro e a tarefa de
+compressão numa transação. A coordenada precisa entra aqui e não sai por nenhuma resposta.
+"""
+
+import logging
+import math
+import uuid
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+from . import armazenamento, banco, config, formato
+from .problemas import Problema
+from .sessao import autor_atual
+
+log = logging.getLogger(__name__)
+
+router = APIRouter()
+
+BLOCO = 1024 * 1024
+
+MSG_PRECISAO = (
+    "A localização está imprecisa demais (precisão acima de 100 m ou não informada). "
+    "Vá para céu aberto e tente de novo."
+)
+MSG_FORA_JP = "O registro está fora do município de João Pessoa e não pode ser aceito."
+MSG_FUTURO = "A data da foto está no futuro. Confira o relógio do aparelho."
+MSG_FORMATO = "Formato de foto não aceito. Envie JPEG, PNG, WebP ou HEIC."
+MSG_TAMANHO = "A foto passa de 12 MB."
+
+_SQL_LOCAL = """
+SELECT
+  ST_Contains(l.geom, q.p) AS dentro,
+  '31985:' || floor(ST_X(r.t) / 250)::bigint || ':' || floor(ST_Y(r.t) / 250)::bigint AS celula,
+  CASE
+    WHEN %(exif_lat)s::float8 IS NULL THEN false
+    ELSE ST_DistanceSphere(
+      q.p, ST_SetSRID(ST_MakePoint(%(exif_lon)s::float8, %(exif_lat)s::float8), 4326)
+    ) > %(limite_exif)s
+  END AS divergencia
+FROM limite_municipal l
+CROSS JOIN LATERAL (
+  SELECT ST_SetSRID(ST_MakePoint(%(lon)s::float8, %(lat)s::float8), 4326) AS p
+) q
+CROSS JOIN LATERAL (SELECT ST_Transform(q.p, 31985) AS t) r
+WHERE l.codigo_ibge = %(codigo)s
+"""
+
+_SQL_INSERIR = """
+INSERT INTO registro (id, autor_id, client_uuid, foto_chave, latitude, longitude, precisao_m,
+                      celula_publica, capturado_em, divergencia_exif)
+VALUES (%(id)s, %(autor)s, %(client)s, %(chave)s, %(lat)s, %(lon)s, %(precisao)s,
+        %(celula)s, %(capturado)s, %(divergencia)s)
+ON CONFLICT (autor_id, client_uuid) DO NOTHING
+RETURNING id
+"""
+
+
+class RegistroAceito(BaseModel):
+    registro_id: uuid.UUID
+    status: str
+
+
+class RegistroConsulta(BaseModel):
+    registro_id: uuid.UUID
+    status: str
+    celula_publica: str
+    capturado_em: datetime
+    identificacao: dict | None = None
+    foto_url: str | None = None
+
+
+def _existente(autor: uuid.UUID, client_uuid: uuid.UUID) -> RegistroAceito | None:
+    with banco.pool().connection() as conn:
+        linha = conn.execute(
+            "SELECT id, status FROM registro WHERE autor_id = %s AND client_uuid = %s",
+            (autor, client_uuid),
+        ).fetchone()
+    return RegistroAceito(registro_id=linha[0], status=linha[1]) if linha else None
+
+
+async def _ler_foto(foto: UploadFile) -> tuple[bytes, str]:
+    """Lê em blocos e para ao passar de 12 MB; confere o formato pelos bytes iniciais."""
+    partes: list[bytes] = []
+    total = 0
+    while bloco := await foto.read(BLOCO):
+        total += len(bloco)
+        if total > config.TAMANHO_MAX_FOTO:
+            raise Problema(413, MSG_TAMANHO)
+        partes.append(bloco)
+    dados = b"".join(partes)
+    tipo = formato.detectar(dados[: formato.BYTES_NECESSARIOS])
+    if tipo is None:
+        raise Problema(415, MSG_FORMATO)
+    return dados, formato.TIPOS[tipo]
+
+
+def _validar_campos(
+    latitude: float,
+    longitude: float,
+    precisao_m: float | None,
+    capturado_em: datetime,
+    exif_lat: float | None,
+    exif_lon: float | None,
+) -> None:
+    numeros = [latitude, longitude] + [v for v in (precisao_m, exif_lat, exif_lon) if v is not None]
+    if not all(math.isfinite(v) for v in numeros):
+        raise Problema(422, "Coordenadas e precisão precisam ser números finitos.")
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        raise Problema(422, "Coordenada fora do intervalo válido.")
+    if precisao_m is None or precisao_m < 0 or precisao_m > config.PRECISAO_MAX_M:
+        raise Problema(422, MSG_PRECISAO)
+    if capturado_em.tzinfo is None:
+        raise Problema(422, "capturado_em precisa de fuso horário (ISO 8601 com offset).")
+    limite = datetime.now(UTC) + timedelta(seconds=config.TOLERANCIA_FUTURO_S)
+    if capturado_em > limite:
+        raise Problema(422, MSG_FUTURO)
+    if (exif_lat is None) != (exif_lon is None):
+        raise Problema(422, "Envie exif_lat e exif_lon juntos, ou nenhum dos dois.")
+    if exif_lat is not None and not (-90 <= exif_lat <= 90 and -180 <= exif_lon <= 180):
+        raise Problema(422, "Coordenada do EXIF fora do intervalo válido.")
+
+
+@router.post(
+    "/registros",
+    status_code=202,
+    response_model=RegistroAceito,
+    responses={200: {"model": RegistroAceito, "description": "Reenvio do mesmo client_uuid"}},
+)
+async def enviar_registro(
+    autor: Annotated[uuid.UUID, Depends(autor_atual)],
+    client_uuid: Annotated[uuid.UUID, Form()],
+    foto: Annotated[UploadFile, File()],
+    latitude: Annotated[float, Form()],
+    longitude: Annotated[float, Form()],
+    capturado_em: Annotated[datetime, Form()],
+    precisao_m: Annotated[float | None, Form()] = None,
+    exif_lat: Annotated[float | None, Form()] = None,
+    exif_lon: Annotated[float | None, Form()] = None,
+):
+    # Banco e S3 são síncronos: rodam no pool de threads para não travar o laço de eventos.
+    if ja := await run_in_threadpool(_existente, autor, client_uuid):
+        return JSONResponse(ja.model_dump(mode="json"), status_code=200)
+
+    _validar_campos(latitude, longitude, precisao_m, capturado_em, exif_lat, exif_lon)
+    dados, tipo = await _ler_foto(foto)
+    return await run_in_threadpool(
+        _gravar,
+        autor,
+        client_uuid,
+        dados,
+        tipo,
+        latitude,
+        longitude,
+        precisao_m,
+        capturado_em,
+        exif_lat,
+        exif_lon,
+    )
+
+
+def _gravar(
+    autor,
+    client_uuid,
+    dados,
+    tipo,
+    latitude,
+    longitude,
+    precisao_m,
+    capturado_em,
+    exif_lat,
+    exif_lon,
+):
+    registro_id = uuid.uuid4()
+    chave = f"brutas/{registro_id}"
+    fotos = armazenamento.padrao()
+    gravou_objeto = False
+    try:
+        with banco.pool().connection() as conn, conn.transaction():
+            local = conn.execute(
+                _SQL_LOCAL,
+                {
+                    "lat": latitude,
+                    "lon": longitude,
+                    "exif_lat": exif_lat,
+                    "exif_lon": exif_lon,
+                    "limite_exif": config.DIVERGENCIA_EXIF_M,
+                    "codigo": config.CODIGO_IBGE_JP,
+                },
+            ).fetchone()
+            if local is None:
+                raise Problema(503, "Limite municipal não carregado.")
+            dentro, celula, divergencia = local
+            if not dentro:
+                raise Problema(422, MSG_FORA_JP)
+            inserido = conn.execute(
+                _SQL_INSERIR,
+                {
+                    "id": registro_id,
+                    "autor": autor,
+                    "client": client_uuid,
+                    "chave": chave,
+                    "lat": latitude,
+                    "lon": longitude,
+                    "precisao": precisao_m,
+                    "celula": celula,
+                    "capturado": capturado_em,
+                    "divergencia": divergencia,
+                },
+            ).fetchone()
+            if inserido is None:
+                # Outro envio com o mesmo client_uuid venceu a corrida: devolve o registro dele.
+                raise _Reenvio()
+            conn.execute("INSERT INTO fila_compressao (registro_id) VALUES (%s)", (registro_id,))
+            # A foto vai antes do COMMIT: registro sem foto não pode existir; objeto órfão pode.
+            fotos.gravar(chave, dados, tipo)
+            gravou_objeto = True
+    except _Reenvio:
+        ja = _existente(autor, client_uuid)
+        if ja is None:
+            raise Problema(503, "Conflito de envio; tente de novo.") from None
+        return JSONResponse(ja.model_dump(mode="json"), status_code=200)
+    except Problema:
+        raise
+    except Exception:
+        if gravou_objeto:
+            _remover_orfao(fotos, chave)
+        log.exception("falha ao gravar registro")
+        raise Problema(503, "Não foi possível guardar o registro agora; tente de novo.") from None
+    return JSONResponse(
+        RegistroAceito(registro_id=registro_id, status="recebido").model_dump(mode="json"),
+        status_code=202,
+    )
+
+
+class _Reenvio(Exception):
+    pass
+
+
+def _remover_orfao(fotos: armazenamento.Armazenamento, chave: str) -> None:
+    try:
+        fotos.remover(chave)
+    except Exception:
+        log.warning("objeto órfão não removido: %s", chave)
+
+
+@router.get("/registros/{registro_id}", response_model=RegistroConsulta)
+def consultar_registro(
+    registro_id: uuid.UUID,
+    autor: Annotated[uuid.UUID, Depends(autor_atual)],
+) -> RegistroConsulta:
+    with banco.pool().connection() as conn:
+        linha = conn.execute(
+            "SELECT id, status, celula_publica, capturado_em FROM registro"
+            " WHERE id = %s AND autor_id = %s",
+            (registro_id, autor),
+        ).fetchone()
+    if linha is None:
+        # 404 também para registro de outro autor: não revela que ele existe.
+        raise Problema(404, "Registro não encontrado.")
+    return RegistroConsulta(
+        registro_id=linha[0], status=linha[1], celula_publica=linha[2], capturado_em=linha[3]
+    )
