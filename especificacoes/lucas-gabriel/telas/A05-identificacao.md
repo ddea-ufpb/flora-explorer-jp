@@ -1,0 +1,28 @@
+## A05 · Identificação e resultado
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** acompanhar a identificação e ver qual planta foi registrada e quanto ganhou.
+- **Chega de / vai para:** A04 (enviado), A06 (toque num registro enviado) → A08 Perfil da espécie · A03 Nova foto · A09 (se subiu de nível ou ganhou conquista) · A02 Voltar
+- **Mostra:**
+  - Enquanto `status` ∈ {`pendente`, `processando`}: foto (`foto_url`), animação discreta "Identificando sua planta…", texto "Você pode sair; avisamos quando terminar no seu histórico".
+  - Se `identificado`: `especie.nome_popular`, `especie.nome_cientifico` (itálico), `especie.foto_referencia_url` ao lado da foto do jogador, selo "Nova descoberta!" se `primeira_descoberta`, `pontos_concedidos` ("+50 pontos"), `conquistas_desbloqueadas`, aviso de novo `nivel_apos` se mudou; alerta de invasora se `especie.origem = exotica_invasora`.
+  - Se `nao_identificado`: "Não reconhecemos esta planta" + dica (foto mais próxima, folha inteira) + "Ela pode não estar no nosso catálogo ainda".
+  - Se `falha`: "Tivemos um problema ao analisar esta foto".
+- **Coleta:** nenhuma.
+- **Ações:**
+  - Ao abrir, consulta `obterRegistro` com recuo 1 s → 2 s → 4 s → 8 s (teto) e `If-None-Match` até estado final (ADR-0005) → permanece
+  - "Ver ficha da planta" (primário, se `identificado`) → A08
+  - "Tentar outra foto" (primário, se `nao_identificado`/`falha`) → A03
+  - "Ver meu progresso" (se novo nível/conquista) → A09
+  - Voltar → A02 (a consulta para; o estado continua no servidor)
+- **Estados:**
+  - carregando: abertura com foto + esqueleto do cartão de resultado
+  - vazio: não se aplica
+  - erro: falha na consulta → mantém "Identificando…" e tenta de novo no próximo intervalo; após 3 falhas seguidas, "Não conseguimos checar agora. O resultado aparecerá no histórico." (o registro não se perde — REQ-21); `falha` (REQ-19) → mensagem acima, sem pontos
+  - sucesso: `identificado` (REQ-17, REQ-22–24) ou `nao_identificado` (REQ-18)
+  - offline: "Sem internet — o resultado aparece quando você reconectar"; consulta pausa e retoma ao reconectar; nada de espécie inventada (REQ-07)
+  - sem permissão: 404 para registro de outro usuário → volta para A02 com "Registro não encontrado"; sessão expirada → A01 (REQ-04)
+- **Regras:** pontos e espécie aparecem só com `status = identificado` (princípio 2); resultado é exibido uma vez com celebração, depois só como histórico; celebração respeita `prefers-reduced-motion`; alerta de invasora orienta a não arrancar a planta (REQ-27).
+- **Requisitos · contrato:** REQ-07, REQ-16, REQ-17, REQ-18, REQ-19, REQ-21, REQ-22, REQ-23, REQ-24, REQ-27, REQ-29 · `GET /registros/{id}` (`obterRegistro`)
+- **Acessibilidade:** mudança de estado anunciada por região *live* ("Planta identificada: Ipê-amarelo, *Handroanthus albus*. Mais 50 pontos."); animação de espera substituível por texto estático; contraste do alerta de invasora com ícone, não só cor.
+- **Anexo:** —

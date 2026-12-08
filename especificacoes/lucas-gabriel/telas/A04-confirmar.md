@@ -1,0 +1,31 @@
+## A04 · Confirmar registro
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** conferir a foto e o local e enviar o registro.
+- **Chega de / vai para:** A03 → A05 (enviado com rede) · A06 (sem rede ou "Enviar depois") · "Refazer foto" → A03
+- **Mostra:**
+  - Miniatura da foto capturada.
+  - Mapa pequeno com pino na `latitude`/`longitude` e círculo de `precisao_m`.
+  - `capturado_em` formatado ("Hoje, 14:32").
+  - Estado de conexão: "Com internet" ou "Sem internet — vamos guardar no seu celular".
+- **Coleta:** nenhuma nova; confirma os campos de A03 (`client_uuid`, foto, `latitude`, `longitude`, `precisao_m`, `capturado_em`).
+- **Ações:**
+  - "Enviar" (primário, com rede) → `enviarRegistro` → 202/200: A05 com `id` · 4xx: mensagem na própria tela
+  - "Guardar e enviar depois" (primário, sem rede) → registro fica local → A06
+  - "Refazer foto" → apaga registro local → A03
+- **Estados:**
+  - carregando: "Enviando…" com barra de envio; botões desabilitados; se a rede cair no meio, o registro continua salvo e vai para A06
+  - vazio: não se aplica
+  - erro (por `codigo`):
+    - `FORA_DA_AREA` (422) → "Este lugar fica fora de João Pessoa. Por enquanto, só valem plantas da cidade." (REQ-11)
+    - `PRECISAO_INSUFICIENTE` (422) → "O GPS estava impreciso. Refaça a foto num lugar aberto." (REQ-13)
+    - 413/415 → "Não conseguimos enviar esta foto. Refaça a foto." (REQ-12)
+    - `TERMOS_PENDENTES` (403) → leva a A01 passo 2 (REQ-05)
+    - 5xx ou tempo esgotado → "Não deu para enviar agora. Guardamos no seu celular." → A06
+  - sucesso: 202 (REQ-09) ou 200 já existente (REQ-10) → A05
+  - offline: botão primário vira "Guardar e enviar depois"; texto "Salvo no aparelho — será enviado quando houver internet" (REQ-07)
+  - sem permissão: sessão expirada → A01, registro local preservado (REQ-04)
+- **Regras:** o jogador não escolhe nem edita o local; ele vem do GPS (o município é resolvido pelo ponto, REQ-11); envio usa o mesmo `client_uuid` em toda tentativa (ADR-0003); nenhuma espécie ou ponto é mostrado aqui (REQ-07).
+- **Requisitos · contrato:** REQ-05, REQ-07, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13 · `POST /registros` (`enviarRegistro`)
+- **Acessibilidade:** o mapa tem descrição textual ("Local registrado: precisão de 12 metros"); a mensagem de erro recebe foco e é anunciada; botões ≥ 48 px.
+- **Anexo:** —

@@ -1,0 +1,29 @@
+## A02 · Explorar (início e mapa)
+
+- **Superfície · ator:** app mobile · adolescente
+- **Objetivo:** saber onde procurar plantas e começar uma captura.
+- **Chega de / vai para:** A01, barra inferior, voltar de A05/A07/A09/A10 → A03 Câmera (botão central) · A07 Catálogo · A09 Progresso · A10 Turma · A06 Fila (aviso de pendentes)
+- **Mostra:**
+  - Topo: `usuario.apelido`, `nivel`, barra de progresso `pontuacao_total` / `pontos_proximo_nivel`.
+  - Mapa centrado na posição atual com as células próximas (`celula_id`, `centro_lat`, `centro_lon`), cada uma com `especies_distintas`; ícone de alerta se `tem_invasora`.
+  - Cartão do desafio ativo, se houver (`especie_alvo.nome_popular`, `fim`, `pontos_premio`).
+  - Aviso "N registros aguardando envio" se houver registros locais ou `pendente`/`falha`.
+  - Botão alternativo "Ver em lista" (células ordenadas por distância).
+- **Coleta:** nenhuma (usa `lat`, `lon` do GPS para a consulta, não gravados).
+- **Ações:**
+  - Botão câmera (primário) → abre câmera → A03
+  - Toque numa célula → folha inferior com `especies_distintas` e "Há N espécies registradas aqui" → permanece
+  - Cartão do desafio → A10
+  - Aviso de pendentes → A06
+  - "Ver em lista" ↔ alterna mapa/lista → permanece
+- **Estados:**
+  - carregando: esqueleto da barra de XP e mapa cinza com indicador "Procurando sua posição…"
+  - vazio: nenhuma célula com registro no raio → "Ninguém registrou plantas por aqui ainda. Seja o primeiro!" (REQ-38)
+  - erro: falha ao carregar células → mapa sem camadas + "Não conseguimos carregar o mapa. Tentar de novo"; XP continua visível do último carregamento
+  - sucesso: mapa com células, XP atualizado
+  - offline: faixa "Sem internet — você ainda pode fotografar"; mapa com últimas células em cache; botão câmera ativo (princípio 3, REQ-06)
+  - sem permissão: localização negada → mapa centrado em João Pessoa, mensagem "Ative a localização para ver o que há perto de você" + botão "Abrir configurações"; sessão expirada → A01 (REQ-04)
+- **Regras:** o mapa nunca mostra registros individuais, só células agregadas (REQ-28); raio padrão 2 km (REQ-38); posição do jogador não é enviada ao servidor além da consulta.
+- **Requisitos · contrato:** REQ-07, REQ-28, REQ-38 · `GET /me/progresso` (`obterProgresso`), `GET /explorar/celulas` (`listarCelulasProximas`), `GET /me/registros?status=pendente,falha` (`listarMeusRegistros`), `GET /me/desafios` (`listarMeusDesafios`)
+- **Acessibilidade:** a lista é alternativa completa ao mapa; células anunciadas como "Célula a 300 metros, 4 espécies, contém espécie invasora"; botão câmera rotulado "Fotografar planta".
+- **Anexo:** —
