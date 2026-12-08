@@ -54,7 +54,7 @@ def test_compressao_grava_final_sem_exif(
     assert final.format == "JPEG" and final.mode == "RGB"
     assert final.size == lado_esperado
     assert max(final.size) <= config.LADO_MAX_PX
-    assert len(final.getexif()) != 0  # TEMPORÁRIO: prova de vermelho
+    assert len(final.getexif()) == 0  # nem GPS, nem câmera, nem orientação
     assert "exif" not in final.info and "icc_profile" not in final.info
 
     assert _fila(linha, rid) == ("concluida", 0)
