@@ -14,6 +14,15 @@ set -eu
 : "${S3_SEGREDO_CAPTURA:?defina S3_SEGREDO_CAPTURA}"
 : "${FOTOS_BUCKET:?defina FOTOS_BUCKET}"
 
+# Os valores vão direto para o JSON: aspas, barra invertida e controle quebrariam o arquivo.
+for valor in "$S3_ACESSO_CAPTURA" "$S3_SEGREDO_CAPTURA" "$FOTOS_BUCKET"; do
+  if printf '%s' "$valor" | grep -q '["\\[:cntrl:]]'; then
+    echo "S3_ACESSO_CAPTURA, S3_SEGREDO_CAPTURA e FOTOS_BUCKET não podem ter aspas," \
+      "barra invertida nem caractere de controle" >&2
+    exit 1
+  fi
+done
+
 rm -f /tmp/pronto
 umask 077
 cat > /tmp/s3.json <<JSON

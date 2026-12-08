@@ -9,6 +9,7 @@ import logging
 from functools import lru_cache
 from urllib.parse import urlsplit
 
+import urllib3
 from minio import Minio
 from minio.error import S3Error
 
@@ -30,6 +31,12 @@ class Armazenamento:
             secret_key=segredo,
             secure=partes.scheme == "https",
             region="us-east-1",
+            # Prazo curto: um S3 travado não pode prender a requisição (nem o worker) por minutos.
+            http_client=urllib3.PoolManager(
+                timeout=urllib3.Timeout(connect=3, read=30),
+                retries=urllib3.Retry(total=2, backoff_factor=0.2),
+                maxsize=10,
+            ),
         )
 
     def gravar(self, chave: str, dados: bytes, tipo: str) -> None:

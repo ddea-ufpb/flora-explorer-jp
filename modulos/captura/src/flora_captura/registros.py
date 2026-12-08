@@ -165,6 +165,37 @@ async def enviar_registro(
     )
 
 
+def _local(latitude, longitude, exif_lat, exif_lon):
+    """Confere o limite municipal e calcula célula e divergência do EXIF (só leitura)."""
+    with banco.pool().connection() as conn:
+        local = conn.execute(
+            _SQL_LOCAL,
+            {
+                "lat": latitude,
+                "lon": longitude,
+                "exif_lat": exif_lat,
+                "exif_lon": exif_lon,
+                "limite_exif": config.DIVERGENCIA_EXIF_M,
+                "codigo": config.CODIGO_IBGE_JP,
+            },
+        ).fetchone()
+    if local is None:
+        raise Problema(503, "Limite municipal não carregado.")
+    return local
+
+
+def _registro_existe(registro_id: uuid.UUID) -> bool | None:
+    """True/False se deu para conferir; None se o banco não respondeu."""
+    try:
+        with banco.pool().connection() as conn:
+            return (
+                conn.execute("SELECT 1 FROM registro WHERE id = %s", (registro_id,)).fetchone()
+                is not None
+            )
+    except Exception:
+        return None
+
+
 def _gravar(
     autor,
     client_uuid,
@@ -177,28 +208,25 @@ def _gravar(
     exif_lat,
     exif_lon,
 ):
+    dentro, celula, divergencia = _local(latitude, longitude, exif_lat, exif_lon)
+    if not dentro:
+        raise Problema(422, MSG_FORA_JP)
+
     registro_id = uuid.uuid4()
     chave = f"brutas/{registro_id}"
     fotos = armazenamento.padrao()
-    gravou_objeto = False
+
+    # A foto sobe antes da transação: o S3 não segura conexão do pool nem trava de índice.
+    # Registro sem foto não pode existir; objeto órfão pode (e é removido quando dá).
+    try:
+        fotos.gravar(chave, dados, tipo)
+    except Exception:
+        log.exception("falha ao gravar a foto no S3")
+        _remover_orfao(fotos, chave)  # o servidor pode ter guardado mesmo com erro na resposta
+        raise Problema(503, "Não foi possível guardar a foto agora; tente de novo.") from None
+
     try:
         with banco.pool().connection() as conn, conn.transaction():
-            local = conn.execute(
-                _SQL_LOCAL,
-                {
-                    "lat": latitude,
-                    "lon": longitude,
-                    "exif_lat": exif_lat,
-                    "exif_lon": exif_lon,
-                    "limite_exif": config.DIVERGENCIA_EXIF_M,
-                    "codigo": config.CODIGO_IBGE_JP,
-                },
-            ).fetchone()
-            if local is None:
-                raise Problema(503, "Limite municipal não carregado.")
-            dentro, celula, divergencia = local
-            if not dentro:
-                raise Problema(422, MSG_FORA_JP)
             inserido = conn.execute(
                 _SQL_INSERIR,
                 {
@@ -218,20 +246,18 @@ def _gravar(
                 # Outro envio com o mesmo client_uuid venceu a corrida: devolve o registro dele.
                 raise _Reenvio()
             conn.execute("INSERT INTO fila_compressao (registro_id) VALUES (%s)", (registro_id,))
-            # A foto vai antes do COMMIT: registro sem foto não pode existir; objeto órfão pode.
-            fotos.gravar(chave, dados, tipo)
-            gravou_objeto = True
     except _Reenvio:
+        _remover_orfao(fotos, chave)
         ja = _existente(autor, client_uuid)
         if ja is None:
             raise Problema(503, "Conflito de envio; tente de novo.") from None
         return JSONResponse(ja.model_dump(mode="json"), status_code=200)
-    except Problema:
-        raise
     except Exception:
-        if gravou_objeto:
-            _remover_orfao(fotos, chave)
         log.exception("falha ao gravar registro")
+        # Erro no COMMIT não diz se ele aconteceu: só apaga a foto se o registro com certeza
+        # não existe. Na dúvida, fica um objeto órfão, nunca um registro sem foto.
+        if _registro_existe(registro_id) is False:
+            _remover_orfao(fotos, chave)
         raise Problema(503, "Não foi possível guardar o registro agora; tente de novo.") from None
     return JSONResponse(
         RegistroAceito(registro_id=registro_id, status="recebido").model_dump(mode="json"),
