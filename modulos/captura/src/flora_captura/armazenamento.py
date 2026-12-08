@@ -1,0 +1,56 @@
+"""Fotos no bucket S3 privado (QUESTIONARIO 3.4; SeaweedFS no Compose).
+
+Só chaves de objeto circulam pelo sistema; URL, quando houver, é assinada e de curta duração
+(plano 02-02). Este módulo nunca torna o bucket ou um objeto público.
+"""
+
+import io
+import logging
+from functools import lru_cache
+from urllib.parse import urlsplit
+
+from minio import Minio
+from minio.error import S3Error
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+
+class Armazenamento:
+    def __init__(self, endpoint: str, acesso: str, segredo: str, bucket: str):
+        partes = urlsplit(endpoint)
+        if partes.scheme not in ("http", "https") or not partes.netloc:
+            raise config.ConfiguracaoAusente("S3_ENDPOINT deve ser http(s)://host:porta")
+        self.bucket = bucket
+        # Região fixa: evita a consulta de localização do bucket, que o SeaweedFS não precisa.
+        self._cliente = Minio(
+            partes.netloc,
+            access_key=acesso,
+            secret_key=segredo,
+            secure=partes.scheme == "https",
+            region="us-east-1",
+        )
+
+    def gravar(self, chave: str, dados: bytes, tipo: str) -> None:
+        self._cliente.put_object(
+            self.bucket, chave, io.BytesIO(dados), len(dados), content_type=tipo
+        )
+
+    def remover(self, chave: str) -> None:
+        self._cliente.remove_object(self.bucket, chave)
+
+    def existe(self, chave: str) -> bool:
+        try:
+            self._cliente.stat_object(self.bucket, chave)
+        except S3Error as erro:
+            if erro.code in ("NoSuchKey", "NoSuchObject", "NotFound"):
+                return False
+            raise
+        return True
+
+
+@lru_cache(maxsize=1)
+def padrao() -> Armazenamento:
+    cfg = config.carregar()
+    return Armazenamento(cfg.s3_endpoint, cfg.s3_acesso, cfg.s3_segredo, cfg.fotos_bucket)

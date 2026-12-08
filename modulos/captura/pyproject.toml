@@ -3,7 +3,12 @@ name = "flora-captura"
 version = "0.0.0"
 description = "Módulo captura do Flora Explorer JP"
 requires-python = ">=3.12"
-dependencies = ["fastapi[standard]"]
+dependencies = [
+    "fastapi[standard]",
+    "minio>=7.2.20",
+    "psycopg[binary,pool]>=3.3.9",
+    "pyjwt>=2.15.1",
+]
 
 [build-system]
 requires = ["hatchling"]

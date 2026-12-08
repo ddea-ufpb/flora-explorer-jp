@@ -42,6 +42,12 @@ jobs:
       DB_SENHA_CATALOGO: ci-catalogo
       DB_SENHA_MAPA: ci-mapa
       DATABASE_URL: postgresql://postgres:ci-postgres@localhost:5432/flora
+      # S3 das fotos e sessão da captura: valores fixos do CI, não são segredo.
+      S3_ACESSO_CAPTURA: ci-acesso-captura
+      S3_SEGREDO_CAPTURA: ci-segredo-captura-s3
+      FOTOS_BUCKET: flora-fotos
+      S3_ENDPOINT: http://localhost:8333
+      SESSAO_SEGREDO: ci-sessao-segredo-fixo-com-mais-de-32-bytes
     steps:
       - uses: actions/checkout@v4
 
@@ -57,6 +63,18 @@ jobs:
 
       - name: Formatação
         run: uv run ruff format --check modulos/${{ matrix.modulo }}
+
+      # SeaweedFS (S3 das fotos) só para a captura. Não dá para ser `services:`: o container precisa
+      # do script de subida do repositório, montado depois do checkout.
+      - name: S3 - SeaweedFS
+        if: matrix.modulo == 'captura'
+        run: |
+          docker run -d --name s3 -p 8333:8333 \
+            -e S3_ACESSO_CAPTURA -e S3_SEGREDO_CAPTURA -e FOTOS_BUCKET \
+            -v "$PWD/infra/s3:/infra/s3:ro" --entrypoint /bin/sh \
+            chrislusf/seaweedfs:4.57 /infra/s3/iniciar.sh
+          timeout 120 sh -c 'until docker exec s3 test -f /tmp/pronto; do sleep 2; done' \
+            || { docker logs s3 | tail -50; exit 1; }
 
       - name: Banco - schemas e papéis
         run: bash infra/db/init/20_schemas_e_papeis.sh

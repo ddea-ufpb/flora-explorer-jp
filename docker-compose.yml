@@ -20,6 +20,26 @@ services:
       timeout: 3s
       retries: 20
 
+  # Armazenamento S3 das fotos (QUESTIONARIO 3.4). SeaweedFS no lugar do MinIO: as imagens
+  # oficiais do MinIO deixaram de ser públicas. Bucket privado, uma identidade só (a da captura).
+  s3:
+    image: chrislusf/seaweedfs:4.57
+    entrypoint: ["/bin/sh", "/infra/s3/iniciar.sh"]
+    environment:
+      S3_ACESSO_CAPTURA: ${S3_ACESSO_CAPTURA:?defina no .env}
+      S3_SEGREDO_CAPTURA: ${S3_SEGREDO_CAPTURA:?defina no .env}
+      FOTOS_BUCKET: ${FOTOS_BUCKET:-flora-fotos}
+    ports:
+      - "127.0.0.1:${S3_PORTA:-8333}:8333"
+    volumes:
+      - dados_s3:/data
+      - ./infra/s3:/infra/s3:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/pronto"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
   # APIs dos módulos: só sobem com `docker compose --profile apps up`. Sempre puxam a imagem
   # publicada no GHCR (nunca constroem o código local com o nome dela). Ainda não usam o banco.
   captura:
@@ -52,3 +72,4 @@ services:
 
 volumes:
   dados_db:
+  dados_s3:
