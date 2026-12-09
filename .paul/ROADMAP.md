@@ -20,7 +20,7 @@ Phases: 1 of 5 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3 | Complete | 2026-12-03 |
-| 2 | Captura + Identificação | 4 | In progress (1/4) | - |
+| 2 | Captura + Identificação | 4 | In progress (2/4) | - |
 | 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
 | 4 | Gamificação + Painel do gestor | TBD | Not started | - |
 | 5 | Medição e fechamento | TBD | Not started | - |
