@@ -4,6 +4,7 @@ POST /registros: valida, guarda a foto bruta no bucket privado e cria o registro
 compressão numa transação. A coordenada precisa entra aqui e não sai por nenhuma resposta.
 """
 
+import json
 import logging
 import math
 import uuid
@@ -12,10 +13,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
-from . import armazenamento, banco, config, formato
+from . import armazenamento, banco, compressao, config, formato, saida
 from .problemas import Problema
 from .sessao import autor_atual
 
@@ -72,6 +73,7 @@ class RegistroConsulta(BaseModel):
     status: str
     celula_publica: str
     capturado_em: datetime
+    motivo: str | None = None
     identificacao: dict | None = None
     foto_url: str | None = None
 
@@ -276,20 +278,93 @@ def _remover_orfao(fotos: armazenamento.Armazenamento, chave: str) -> None:
         log.warning("objeto órfão não removido: %s", chave)
 
 
+class Identificacao(BaseModel):
+    resultado: str
+    especie_id: int | None
+    nome_sugerido: str | None
+    confianca: float | None
+
+
+_SQL_CONSULTA = """
+SELECT r.id, r.status, r.celula_publica, r.capturado_em, r.foto_chave, r.motivo,
+       i.resultado, i.especie_id, i.nome_sugerido, i.confianca
+FROM registro r
+LEFT JOIN resultado_identificacao i ON i.registro_id = r.id
+WHERE r.id = %s AND r.autor_id = %s
+"""
+
+
 @router.get("/registros/{registro_id}", response_model=RegistroConsulta)
 def consultar_registro(
     registro_id: uuid.UUID,
     autor: Annotated[uuid.UUID, Depends(autor_atual)],
 ) -> RegistroConsulta:
     with banco.pool().connection() as conn:
-        linha = conn.execute(
-            "SELECT id, status, celula_publica, capturado_em FROM registro"
-            " WHERE id = %s AND autor_id = %s",
-            (registro_id, autor),
-        ).fetchone()
+        linha = conn.execute(_SQL_CONSULTA, (registro_id, autor)).fetchone()
     if linha is None:
         # 404 também para registro de outro autor: não revela que ele existe.
         raise Problema(404, "Registro não encontrado.")
-    return RegistroConsulta(
-        registro_id=linha[0], status=linha[1], celula_publica=linha[2], capturado_em=linha[3]
+    rid, status, celula, capturado, chave, motivo, resultado, especie, nome, confianca = linha
+    identificacao = None
+    if resultado is not None:
+        identificacao = Identificacao(
+            resultado=resultado,
+            especie_id=especie,
+            nome_sugerido=nome,
+            confianca=float(confianca) if confianca is not None else None,
+        ).model_dump()
+    # Só a versão comprimida e sem EXIF é entregue; a bruta nunca sai do bucket.
+    foto_url = (
+        armazenamento.padrao().url_assinada(chave) if chave.startswith("registros/") else None
     )
+    return RegistroConsulta(
+        registro_id=rid,
+        status=status,
+        celula_publica=celula,
+        capturado_em=capturado,
+        motivo=motivo,
+        identificacao=identificacao,
+        foto_url=foto_url,
+    )
+
+
+def _apagar(registro_id: uuid.UUID, autor: uuid.UUID) -> bool:
+    with banco.pool().connection() as conn, conn.transaction():
+        # Mesma ordem de travas dos workers de compressão (fila, depois registro): sem ela, o
+        # DELETE em cascata e a conclusão da compressão podem entrar em deadlock.
+        conn.execute(
+            "SELECT 1 FROM fila_compressao WHERE registro_id = %s FOR UPDATE", (registro_id,)
+        )
+        linha = conn.execute(
+            "SELECT foto_chave, recebido_em FROM registro"
+            " WHERE id = %s AND autor_id = %s FOR UPDATE",
+            (registro_id, autor),
+        ).fetchone()
+        if linha is None:
+            return False
+        chave, recebido_em = linha
+        # A bruta pode ainda existir (remoção pendente na saída) e a final pode já ter sido
+        # gravada por um worker em curso: as duas chaves são removidas. Remover chave ausente
+        # não é erro.
+        chaves = {chave, f"brutas/{registro_id}", compressao.chave_final(registro_id, recebido_em)}
+        for c in sorted(chaves):
+            conn.execute(
+                "INSERT INTO saida (tipo, destino, corpo) VALUES ('apagar_objeto', 's3', %s)",
+                (json.dumps({"chave": c}),),
+            )
+        saida.publicar_evento(
+            conn, "registro.apagado", {"registro_id": str(registro_id), "autor_id": str(autor)}
+        )
+        conn.execute("DELETE FROM registro WHERE id = %s", (registro_id,))
+    return True
+
+
+@router.delete("/registros/{registro_id}", status_code=204)
+async def apagar_registro(
+    registro_id: uuid.UUID,
+    autor: Annotated[uuid.UUID, Depends(autor_atual)],
+) -> Response:
+    """Apaga registro, coordenada, resultado e fotos (QUESTIONARIO 2.6) e publica E3."""
+    if not await run_in_threadpool(_apagar, registro_id, autor):
+        raise Problema(404, "Registro não encontrado.")
+    return Response(status_code=204)

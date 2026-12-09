@@ -14,15 +14,18 @@ from .registros import MSG_TAMANHO
 class _CorpoGrande(HTTPException):
     """HTTPException para o FastAPI repassar (outro erro no parse do corpo viraria 400)."""
 
-    def __init__(self) -> None:
-        super().__init__(413, MSG_TAMANHO)
+    def __init__(self, mensagem: str) -> None:
+        super().__init__(413, mensagem)
 
 
 class LimiteCorpo:
-    def __init__(self, app: ASGIApp, limite: int, caminhos: tuple[str, ...]):
+    def __init__(
+        self, app: ASGIApp, limite: int, caminhos: tuple[str, ...], mensagem: str = MSG_TAMANHO
+    ):
         self.app = app
         self.limite = limite
         self.caminhos = caminhos
+        self.mensagem = mensagem
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or scope.get("path") not in self.caminhos:
@@ -32,7 +35,7 @@ class LimiteCorpo:
         cabecalhos = dict(scope.get("headers") or [])
         declarado = cabecalhos.get(b"content-length")
         if declarado is not None and declarado.isdigit() and int(declarado) > self.limite:
-            await resposta(413, MSG_TAMANHO)(scope, receive, send)
+            await resposta(413, self.mensagem)(scope, receive, send)
             return
 
         recebido = 0
@@ -44,7 +47,7 @@ class LimiteCorpo:
             if mensagem["type"] == "http.request":
                 recebido += len(mensagem.get("body", b""))
                 if recebido > self.limite:
-                    raise _CorpoGrande
+                    raise _CorpoGrande(self.mensagem)
             return mensagem
 
         async def enviar(mensagem: Message) -> None:
@@ -57,4 +60,4 @@ class LimiteCorpo:
             await self.app(scope, receber, enviar)
         except _CorpoGrande:
             if not iniciou:
-                await resposta(413, MSG_TAMANHO)(scope, receive, send)
+                await resposta(413, self.mensagem)(scope, receive, send)

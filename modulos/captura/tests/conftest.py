@@ -56,6 +56,7 @@ def conn():
 # --- API: app real contra banco e S3 reais (plano 02-01) -------------------------------------
 
 SEGREDO_TESTE = "segredo-de-teste-da-sessao-com-mais-de-32-bytes"
+INTERNO_TESTE = "token-interno-de-teste-entre-modulos-com-48-bytes!!"
 VARIAVEIS_APP = (
     "DB_SENHA_CAPTURA",
     "DB_PORTA",
@@ -78,11 +79,16 @@ def ambiente_app():
     ]
     if faltando:
         pytest.fail(f"Ambiente da API incompleto (suba db e s3 e confira o .env): {faltando}")
-    antes = {k: os.environ.get(k) for k in (*VARIAVEIS_APP, "SESSAO_SEGREDO")}
+    fixas = ("SESSAO_SEGREDO", "INTERNO_TOKEN", "IDENTIFICACAO_URL", "CATALOGO_URL", "MAPA_URL")
+    antes = {k: os.environ.get(k) for k in (*VARIAVEIS_APP, *fixas)}
     for chave in VARIAVEIS_APP:
         if env.get(chave):
             os.environ[chave] = env[chave]
     os.environ["SESSAO_SEGREDO"] = SEGREDO_TESTE
+    os.environ["INTERNO_TOKEN"] = INTERNO_TESTE
+    # Sem destino por padrão; os testes da saída apontam para o servidor falso.
+    for destino in ("IDENTIFICACAO_URL", "CATALOGO_URL", "MAPA_URL"):
+        os.environ.pop(destino, None)
 
     from flora_captura import armazenamento, banco, config
 
@@ -143,16 +149,88 @@ def autores(ambiente_app):
     yield novo
     if criados:
         with psycopg.connect(_database_url(), autocommit=True) as c:
-            chaves = c.execute(
-                "DELETE FROM captura.registro WHERE autor_id = ANY(%s) RETURNING foto_chave",
+            linhas = c.execute(
+                "DELETE FROM captura.registro WHERE autor_id = ANY(%s)"
+                " RETURNING id, foto_chave, recebido_em",
                 (criados,),
             ).fetchall()
+            ids = [str(i) for i, _, _ in linhas]
+            # Itens da saída ligados aos registros (C4, E3, remoções), já entregues ou não.
+            c.execute(
+                "DELETE FROM captura.saida WHERE corpo->>'registro_id' = ANY(%s)"
+                " OR corpo->'dados'->>'registro_id' = ANY(%s)"
+                " OR substring(corpo->>'chave' from '([0-9a-f-]{36})') = ANY(%s)",
+                (ids, ids, ids),
+            )
         fotos = armazenamento.padrao()
-        for (chave,) in chaves:
-            try:
-                fotos.remover(chave)
-            except Exception:
-                pass
+        for rid, chave, recebido in linhas:
+            for ch in {chave, f"brutas/{rid}", f"registros/{recebido:%Y/%m}/{rid}.jpg"}:
+                try:
+                    fotos.remover(ch)
+                except Exception:
+                    pass
+
+
+INTERNO = {"Authorization": f"Bearer {INTERNO_TESTE}"}
+
+
+@pytest.fixture
+def interno():
+    """Cabeçalho das rotas entre módulos com o token de teste."""
+    return dict(INTERNO)
+
+
+@pytest.fixture
+def saida_vazia(ambiente_app):
+    """A saída começa e termina vazia: os testes do worker de saída pegam qualquer item."""
+
+    def limpar():
+        with psycopg.connect(_database_url(), autocommit=True) as c:
+            c.execute("DELETE FROM captura.saida")
+
+    limpar()
+    yield
+    limpar()
+
+
+@pytest.fixture
+def servidor(ambiente_app, monkeypatch):
+    """Servidor falso no papel de identificação e catálogo (destinos da saída)."""
+    from servidor_falso import ServidorFalso
+
+    with ServidorFalso() as falso:
+        monkeypatch.setenv("IDENTIFICACAO_URL", falso.url)
+        monkeypatch.setenv("CATALOGO_URL", falso.url)
+        yield falso
+
+
+@pytest.fixture
+def processar(ambiente_app):
+    """Roda o worker de compressão até a fila não ter tarefa disponível."""
+    from flora_captura import armazenamento, banco, compressao
+
+    def _processar(limite=200):
+        feitos = 0
+        while feitos < limite and compressao.processar_um(banco.pool(), armazenamento.padrao()):
+            feitos += 1
+        return feitos
+
+    return _processar
+
+
+@pytest.fixture
+def entregar(ambiente_app):
+    """Roda o worker de saída até não haver item disponível."""
+    from flora_captura import armazenamento, banco, saida
+
+    def _entregar(limite=200):
+        feitos = 0
+        with saida.cliente_http() as http:
+            while feitos < limite and saida.entregar_um(banco.pool(), http, armazenamento.padrao()):
+                feitos += 1
+        return feitos
+
+    return _entregar
 
 
 @pytest.fixture

@@ -11,19 +11,19 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 fechado; próximo 02-02)
+**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 e 02-02 fechados; próximo 02-03)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — In Progress (1 of 4 plans)
-Plan: 02-01 complete; next: 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
+Phase: 2 of 5 (Captura + Identificação) — In Progress (2 of 4 plans)
+Plan: 02-02 complete; next: 02-03 (identificacao: fila, Pl@ntNet, C4, C3, E1)
 Status: Loop closed, ready for next PLAN
-Last activity: 2026-12-08 — UNIFY 02-01 (.paul/phases/02-captura-identificacao/02-01-SUMMARY.md)
+Last activity: 2026-12-08 — UNIFY 02-02 (.paul/phases/02-captura-identificacao/02-02-SUMMARY.md)
 
 Progress:
-- Milestone: [███░░░░░░░] 25%
-- Phase 2: [██░░░░░░░░] 25%
+- Milestone: [███░░░░░░░] 30%
+- Phase 2: [█████░░░░░] 50%
 
 ## Loop Position
 
@@ -48,26 +48,31 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 02-01: SeaweedFS 4.57 no lugar do MinIO (imagens oficiais do MinIO deixaram de ser públicas); bucket criado pelo próprio container; variáveis `S3_*`
 - 02-01: config da API lida na primeira rota que precisa (/saude sem dependências); erros em problem+json, dependência fora = 503; foto sobe antes da transação
 - 02-01: checkpoint de 1 aprovação em main adiado pelo usuário (não travar merges até 17/12)
+- 02-02: compressão e entregas por outbox (`captura.saida`, sem FK); workers por CLI `python -m flora_captura.trabalhadores`; tomada com prazo + SKIP LOCKED; travar fila antes de registro
+- 02-02: URL assinada pública (`S3_ENDPOINT_PUBLICO`) só para a PWA; C3 usa o endpoint interno; `INTERNO_TOKEN` único entre módulos
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
 - 1 aprovação obrigatória em main + `require_code_owner_reviews` (QUESTIONARIO 1.2; checkpoint do 02-01, adiado)
 - Portas internas do SeaweedFS (9333/8080/8888) sem auth na rede do Compose: isolar no 02-04 (/security-review 02-01)
 - Polígono IBGE corta a faixa de praia: buffer na consulta se recusar registros legítimos
+- E3 não vai para destino sem URL: configurar CATALOGO_URL e MAPA_URL no 02-04 (/code-review 02-02)
+- Saída tenta para sempre, inclusive em 4xx; estado terminal + alerta quando houver painel de operação (/code-review 02-02)
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Janela da Fase 2 (06–09/12) termina em 09/12 com 3 planos pendentes
+- Janela da Fase 2 (06–09/12) termina em 09/12 com 2 planos pendentes
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: Plan 02-01 closed (SUMMARY criado)
-Next action: /paul:plan para o 02-02 (captura: workers de compressão, C3, C4, E1, DELETE + E3)
-Resume file: .paul/phases/02-captura-identificacao/02-01-SUMMARY.md
+Stopped at: UNIFY 02-02 (PR #13, aguardando merge)
+Next action: merge do PR #13 (com aprovação), depois /paul:plan 02-03
+Resume file: .paul/phases/02-captura-identificacao/02-02-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
+- Branch: paul/plan-02-02
 - Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
 Git strategy: branch + PR (main protegida)
 

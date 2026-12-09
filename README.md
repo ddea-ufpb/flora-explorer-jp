@@ -144,16 +144,27 @@ para cada módulo, mais o lint de `infra/` e a construção da imagem de cada m�
 
 ### API da captura (Fase 2, em andamento)
 
-Primeira API com regra de negócio. Contratos C1 e C2 de [`CONTRATOS.md`](CONTRATOS.md):
+Primeira API com regra de negócio. Contratos C1, C2, C3 e E1 de [`CONTRATOS.md`](CONTRATOS.md):
 
 | Rota | O que faz |
 |---|---|
 | `POST /sessao` | Sessão anônima: o servidor gera o `autor_id` e devolve um token JWT (HS256, 30 dias) |
 | `POST /registros` | Foto + coordenada do navegador. Formato pelos bytes (JPEG, PNG, WebP, HEIC), até 12 MB, precisão ≤ 100 m, dentro do limite IBGE de João Pessoa, data não futura. Guarda a foto bruta no bucket privado, calcula a `celula_publica` no PostGIS e enfileira a compressão. `202`; reenvio com o mesmo `client_uuid` devolve `200` e o mesmo registro |
-| `GET /registros/{id}` | Só o autor; sem latitude, longitude nem precisão na resposta. Registro de outro autor dá `404` |
+| `GET /registros/{id}` | Só o autor; sem latitude, longitude nem precisão na resposta. Traz `identificacao` (resultado, espécie, confiança), `motivo` quando rejeitado e `foto_url` assinada por 5 min da foto comprimida. Registro de outro autor dá `404` |
+| `DELETE /registros/{id}` | Só o autor. Apaga registro, coordenada, resultado e fotos e avisa os outros módulos (E3 `registro.apagado`). `204` |
+| `GET /interno/registros/{id}/foto` | C3, só com `INTERNO_TOKEN`: URL assinada de 5 min da foto final, para a identificação |
+| `POST /eventos` | Só com `INTERNO_TOKEN`: consome E1 `identificacao.concluida` (idempotente por `evento_id`; vale o `ocorrido_em` mais novo) |
 
-Erros em `application/problem+json`. Compressão, remoção de EXIF, envio à identificação e
-`DELETE` vêm no plano 02-02.
+Erros em `application/problem+json`.
+
+**Workers.** A compressão é o componente concorrente da captura: N workers pegam tarefas de
+`captura.fila_compressao` com `FOR UPDATE SKIP LOCKED`, geram JPEG de lado maior 1600 px e
+qualidade 80 **sem EXIF** (sem GPS), gravam em `registros/<aaaa>/<mm>/<id>.jpg` e descartam a
+bruta. Tarefa presa por um worker que morreu volta à fila depois de 120 s; foto ilegível ou
+grande demais vira `rejeitado` com motivo; falha temporária tenta 3 vezes. Tudo o que sai para
+outro módulo (tarefa C4, evento E3) ou para o S3 (remoção de foto) é gravado na tabela
+`captura.saida` na mesma transação da mudança e entregue pelos workers de saída, com nova
+tentativa em espera crescente (pelo menos uma vez).
 
 ```bash
 docker compose up -d db s3 --wait                 # Postgres + S3 (SeaweedFS, bucket criado na subida)
@@ -161,7 +172,13 @@ uv run python infra/db/migrar.py --modulo captura
 set -a; . ./.env; set +a                          # SESSAO_SEGREDO, DB_SENHA_CAPTURA, S3_* etc.
 uv run --package flora-captura fastapi dev modulos/captura/src/flora_captura/app.py --port 8001
 curl -X POST localhost:8001/sessao                # copie o token para enviar registros
+# em outro terminal, com o mesmo .env:
+uv run --package flora-captura python -m flora_captura.trabalhadores --compressao 4 --saida 1
 ```
+
+No `.env`: `INTERNO_TOKEN` (igual em todos os módulos), `IDENTIFICACAO_URL` (destino de C4),
+`CATALOGO_URL` e `MAPA_URL` (destinos de E3; vazio = módulo não avisado) e, opcional,
+`S3_ENDPOINT_PUBLICO` (host do S3 que o navegador alcança, usado na URL assinada).
 
 O S3 é o SeaweedFS (`chrislusf/seaweedfs`), não o MinIO previsto no questionário: as imagens
 oficiais do MinIO deixaram de ser públicas. A API fala S3, então trocar de servidor não muda o
