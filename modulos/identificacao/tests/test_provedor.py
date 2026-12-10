@@ -147,3 +147,9 @@ def test_padroes_do_questionario(monkeypatch) -> None:
         450,
         10,
     )
+
+
+def test_score_fora_do_formato_vira_falha_temporaria() -> None:
+    corpo = {"results": [{"score": "abc", "species": {"scientificNameWithoutAuthor": "X y"}}]}
+    with pytest.raises(FalhaTemporaria):
+        provedor.palpite_plantnet(corpo)

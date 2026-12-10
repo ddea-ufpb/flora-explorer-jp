@@ -7,7 +7,8 @@ import pytest
 from apoio import adiantar, nova_tarefa, sql
 from duplos import CHAVE_PLANTNET
 
-from flora_identificacao.identificar import MOTIVO_FALHA, MOTIVO_INTERROMPIDO
+from flora_identificacao.config import ConfiguracaoAusente
+from flora_identificacao.identificar import MOTIVO_FALHA, MOTIVO_INTERROMPIDO, MOTIVO_RESOLUCAO
 
 
 def identificacoes(registro_id):
@@ -221,6 +222,31 @@ def test_catalogo_fora_do_ar_reagenda_em_vez_de_nao_identificar(processar, duplo
     adiantar()
     processar(duplos)
     assert identificacoes(t["registro_id"])[0][0] == "identificado"
+    # A nova tentativa usou o palpite guardado: uma só chamada paga ao provedor.
+    assert duplos.chamadas_plantnet == 1
+    assert sql("SELECT usados FROM orcamento_diario") == [(1,)]
+
+
+def test_catalogo_fora_do_ar_tres_vezes_rejeita_sem_chamar_de_novo(processar, duplos) -> None:
+    duplos.fora_do_ar.add("catalogo")
+    t = nova_tarefa()
+    for _ in range(3):
+        processar(duplos)
+        adiantar()
+
+    assert tarefa(t["id"])[:3] == ("rejeitada", 2, MOTIVO_RESOLUCAO)
+    assert duplos.chamadas_plantnet == 1
+
+
+def test_configuracao_ausente_nao_pega_tarefa(processar, duplos, monkeypatch) -> None:
+    monkeypatch.delenv("MAPA_URL")
+    t = nova_tarefa()
+
+    with pytest.raises(ConfiguracaoAusente):
+        processar(duplos)
+
+    assert tarefa(t["id"])[:2] == ("pendente", 0)
+    assert duplos.chamadas_plantnet == 0
 
 
 def test_foto_indisponivel_conta_tentativa(processar, duplos) -> None:

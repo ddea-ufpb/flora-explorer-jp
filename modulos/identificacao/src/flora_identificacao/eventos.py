@@ -70,6 +70,18 @@ async def _aplicar_e3(envelope: Envelope, dados: DadosE3) -> str:
                 (vezes, nome),
             )
         await conn.execute("DELETE FROM tarefa WHERE registro_id = %s", (dados.registro_id,))
+        # E1 do registro ainda não entregue não sai mais: catálogo e mapa já aplicaram (ou vão
+        # aplicar) o E3, e um E1 atrasado traria de volta a contribuição de um registro apagado.
+        await conn.execute(
+            "DELETE FROM saida WHERE estado <> 'enviado'"
+            " AND corpo -> 'dados' ->> 'registro_id' = %s",
+            (str(dados.registro_id),),
+        )
+        # Lápide: um C4 que chegue depois deste E3 não recria a tarefa.
+        await conn.execute(
+            "INSERT INTO registro_apagado (registro_id) VALUES (%s) ON CONFLICT DO NOTHING",
+            (dados.registro_id,),
+        )
     return "aplicado" if apagadas else "sem_dados"
 
 

@@ -32,8 +32,13 @@ def test_e3_apaga_identificacoes_tarefa_e_candidatos(processar, duplos, cliente,
         assert sql(contar.format(tabela), (apagado["registro_id"],)) == [(0,)]
         assert sql(contar.format(tabela), (outro["registro_id"],)) == [(1,)]
     assert sql("SELECT vezes FROM nome_sem_correspondencia") == [(1,)]
-    # E1 já na saída continua sendo entregue (a captura ignora registro inexistente).
-    assert sql("SELECT count(*) FROM saida")[0][0] == e1_antes
+    # E1 ainda não entregue do registro apagado sai da fila; o do outro registro fica.
+    assert e1_antes == 6
+    restantes = sql("SELECT DISTINCT corpo -> 'dados' ->> 'registro_id' FROM saida")
+    assert restantes == [(str(outro["registro_id"]),)]
+    assert sql(
+        "SELECT count(*) FROM registro_apagado WHERE registro_id = %s", (apagado["registro_id"],)
+    ) == [(1,)]
 
     outro_evento = envelope(registro_id=outro["registro_id"], autor_id=outro["autor_id"])
     cliente.post("/eventos", json=outro_evento, headers=interno)
@@ -45,7 +50,7 @@ def test_e3_repetido_nao_tem_efeito(cliente, interno) -> None:
     evento = envelope(registro_id=t["registro_id"], autor_id=t["autor_id"])
 
     primeira = cliente.post("/eventos", json=evento, headers=interno)
-    nova = nova_tarefa(registro_id=t["registro_id"])  # C4 atrasado depois do E3
+    nova = nova_tarefa(registro_id=t["registro_id"])  # inserida direto, sem passar pelo C4
     segunda = cliente.post("/eventos", json=evento, headers=interno)
 
     assert (primeira.json()["situacao"], segunda.json()["situacao"]) == ("sem_dados", "repetido")

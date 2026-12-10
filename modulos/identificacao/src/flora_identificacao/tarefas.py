@@ -1,7 +1,9 @@
 """C4: fila de identificação (CONTRATOS C4; QUESTIONARIO 4.5).
 
-- `POST /interno/tarefas` → 202 {tarefa_id}; com tarefa aberta para o registro, 200 com a mesma
-  (idempotente: a saída da captura entrega pelo menos uma vez).
+- `POST /interno/tarefas` → 202 {tarefa_id}; se o registro já tem tarefa (aberta ou concluída), 200
+  com a mais recente (idempotente: a saída da captura entrega pelo menos uma vez, e um reenvio
+  depois da conclusão não pode gerar outra chamada ao provedor nem outro E1). Registro já apagado
+  (E3 chegou antes) → 200 com `tarefa_id: null`, sem tarefa. Reidentificar é só pelo reprocessar.
 - `POST /interno/tarefas/{registro_id}/reprocessar` → reabre a tarefa `rejeitada` do registro.
 """
 
@@ -25,7 +27,7 @@ class NovaTarefa(BaseModel):
 
 
 class TarefaCriada(BaseModel):
-    tarefa_id: uuid.UUID
+    tarefa_id: uuid.UUID | None
 
 
 _SQL_CRIAR = """
@@ -35,7 +37,11 @@ ON CONFLICT (registro_id) WHERE estado <> 'concluida' DO NOTHING
 RETURNING id
 """
 
-_SQL_ABERTA = "SELECT id FROM tarefa WHERE registro_id = %s AND estado <> 'concluida'"
+_SQL_EXISTENTE = (
+    "SELECT id FROM tarefa WHERE registro_id = %s ORDER BY (estado <> 'concluida') DESC,"
+    " criada_em DESC LIMIT 1"
+)
+_SQL_APAGADO = "SELECT 1 FROM registro_apagado WHERE registro_id = %s"
 
 
 @router.post("/interno/tarefas", response_model=TarefaCriada, status_code=202)
@@ -47,16 +53,19 @@ async def criar_tarefa(corpo: NovaTarefa, resposta: Response) -> TarefaCriada:
         "capturado": corpo.capturado_em,
     }
     pool = await banco.pool()
-    # Duas voltas: a tarefa aberta pode ser concluída entre o INSERT recusado e o SELECT.
+    # Duas voltas: entre o SELECT vazio e o INSERT recusado, outro pedido pode ter criado a tarefa.
     for _ in range(2):
         async with pool.connection() as conn:
+            if await (await conn.execute(_SQL_APAGADO, (corpo.registro_id,))).fetchone():
+                resposta.status_code = 200
+                return TarefaCriada(tarefa_id=None)
+            existente = await (await conn.execute(_SQL_EXISTENTE, (corpo.registro_id,))).fetchone()
+            if existente is not None:
+                resposta.status_code = 200
+                return TarefaCriada(tarefa_id=existente[0])
             criada = await (await conn.execute(_SQL_CRIAR, parametros)).fetchone()
             if criada is not None:
                 return TarefaCriada(tarefa_id=criada[0])
-            aberta = await (await conn.execute(_SQL_ABERTA, (corpo.registro_id,))).fetchone()
-        if aberta is not None:
-            resposta.status_code = 200
-            return TarefaCriada(tarefa_id=aberta[0])
     raise Problema(409, "Tarefa do registro mudou durante o pedido; reenvie.")
 
 

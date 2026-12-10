@@ -52,15 +52,27 @@ def test_c4_com_tarefa_rejeitada_aberta_devolve_a_mesma(cliente, interno) -> Non
     assert resposta.json()["tarefa_id"] == tarefa_id
 
 
-def test_c4_depois_de_concluida_cria_outra(cliente, interno) -> None:
+def test_c4_depois_de_concluida_devolve_a_mesma(cliente, interno) -> None:
     corpo = corpo_c4()
     primeira = cliente.post("/interno/tarefas", json=corpo, headers=interno).json()["tarefa_id"]
     sql("UPDATE tarefa SET estado = 'concluida' WHERE id = %s", (primeira,))
 
     resposta = cliente.post("/interno/tarefas", json=corpo, headers=interno)
 
-    assert resposta.status_code == 202
-    assert resposta.json()["tarefa_id"] != primeira
+    assert resposta.status_code == 200
+    assert resposta.json()["tarefa_id"] == primeira
+    assert sql("SELECT count(*) FROM tarefa") == [(1,)]
+
+
+def test_c4_depois_do_e3_nao_cria_tarefa(cliente, interno) -> None:
+    corpo = corpo_c4()
+    sql("INSERT INTO registro_apagado (registro_id) VALUES (%s)", (corpo["registro_id"],))
+
+    resposta = cliente.post("/interno/tarefas", json=corpo, headers=interno)
+
+    assert resposta.status_code == 200
+    assert resposta.json() == {"tarefa_id": None}
+    assert sql("SELECT count(*) FROM tarefa") == [(0,)]
 
 
 def test_reprocessar_reabre_tarefa_rejeitada(cliente, interno) -> None:

@@ -49,7 +49,7 @@ def sql(consulta: str, params=()):
 def limpar() -> None:
     sql(
         "DELETE FROM identificacao; DELETE FROM tarefa; DELETE FROM saida;"
-        " DELETE FROM nome_sem_correspondencia;"
+        " DELETE FROM nome_sem_correspondencia; DELETE FROM registro_apagado;"
         " DELETE FROM orcamento_diario WHERE dia >= (now() AT TIME ZONE 'UTC')::date - 1"
     )
 

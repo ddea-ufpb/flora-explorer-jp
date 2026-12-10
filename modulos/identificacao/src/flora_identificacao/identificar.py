@@ -8,8 +8,10 @@ passa por dois limites:
   `usados < limite`. Sem reserva, a tarefa espera a próxima 00:00 UTC sem gastar tentativa.
 
 Passos de uma tarefa: pegar → foto por C3 → reservar orçamento → provedor (sob o semáforo) →
-resolver a espécie (C5/C6) e aplicar o limiar → numa transação, identificação, tarefa concluída e
-E1 na saída. Nenhuma transação fica aberta durante HTTP. Só conclui quem ainda é dono da tomada
+guardar o palpite na tarefa → resolver a espécie (C5/C6) e aplicar o limiar → numa transação,
+identificação, tarefa concluída e E1 na saída. Com palpite já guardado (o catálogo ou o mapa
+falhou na tentativa anterior), a tarefa pula direto para a resolução: sem outra chamada paga.
+Nenhuma transação fica aberta durante HTTP. Só conclui quem ainda é dono da tomada
 (mesmo `disponivel_em`): uma tomada vencida e retomada por outro worker não grava duas vezes.
 """
 
@@ -31,6 +33,7 @@ log = logging.getLogger(__name__)
 
 MOTIVO_FALHA = "O identificador de plantas não respondeu; peça para reprocessar mais tarde."
 MOTIVO_INTERROMPIDO = "A identificação foi interrompida várias vezes; peça para reprocessar."
+MOTIVO_RESOLUCAO = "O catálogo de espécies não respondeu; peça para reprocessar mais tarde."
 
 _SQL_PEGAR = """
 UPDATE tarefa t
@@ -49,7 +52,7 @@ WHERE t.id = (
   LIMIT 1
 )
 RETURNING t.id, t.registro_id, t.autor_id, t.celula_publica, t.capturado_em, t.tentativas,
-          t.disponivel_em
+          t.disponivel_em, t.palpite
 """
 
 # Dia UTC, como a cota do Pl@ntNet. O limite vem da configuração a cada reserva.
@@ -75,6 +78,7 @@ class Tarefa:
     capturado_em: datetime
     tentativas: int
     prazo: datetime  # disponivel_em gravado ao pegar: identifica esta tomada
+    palpite: dict | None = None  # palpite guardado numa tentativa anterior
 
 
 @dataclass(frozen=True)
@@ -106,6 +110,34 @@ async def reservar(pool, limite: int) -> bool:
     async with pool.connection() as conn:
         linha = await (await conn.execute(_SQL_RESERVAR, {"limite": limite})).fetchone()
     return linha is not None
+
+
+def _palpite_json(palpite: Palpite) -> str:
+    return json.dumps(
+        {
+            "nome": palpite.nome,
+            "confianca": str(palpite.confianca),
+            "bruta": palpite.bruta,
+            "provedor": palpite.provedor,
+        }
+    )
+
+
+def _palpite_de(guardado: dict) -> Palpite:
+    return Palpite(
+        guardado["nome"], Decimal(guardado["confianca"]), guardado["bruta"], guardado["provedor"]
+    )
+
+
+async def _guardar_palpite(pool, tarefa: Tarefa, palpite: Palpite) -> bool:
+    async with pool.connection() as conn, conn.transaction():
+        if not await _ainda_minha(conn, tarefa):
+            return False
+        await conn.execute(
+            "UPDATE tarefa SET palpite = %s, atualizada_em = now() WHERE id = %s",
+            (_palpite_json(palpite), tarefa.id),
+        )
+    return True
 
 
 async def _foto(http: httpx.AsyncClient, registro_id: uuid.UUID) -> bytes:
@@ -232,6 +264,24 @@ async def _reagendar(pool, tarefa: Tarefa, *, gasta_tentativa: bool) -> None:
             )
 
 
+def _checar_configuracao() -> None:
+    """Configuração que a tarefa vai precisar, conferida antes de pegá-la.
+
+    Sem isso, uma URL ausente só apareceria depois da chamada paga ao provedor, e cada retomada
+    da tarefa pagaria de novo. Levanta ConfiguracaoAusente.
+    """
+    config.interno_token()
+    for modulo in ("captura", "catalogo", "mapa"):
+        config.url_obrigatoria(modulo)
+
+
+async def _falhou(pool, tarefa: Tarefa, motivo: str, limiar: Decimal) -> None:
+    if tarefa.tentativas + 1 >= config.TENTATIVAS_MAX:
+        await _rejeitar(pool, tarefa, motivo, limiar)
+    else:
+        await _reagendar(pool, tarefa, gasta_tentativa=True)
+
+
 async def processar_um(
     pool,
     http: httpx.AsyncClient,
@@ -242,35 +292,46 @@ async def processar_um(
     limiar: Decimal | None = None,
 ) -> bool:
     """Processa uma tarefa. Devolve False quando a fila não tem tarefa disponível."""
+    limiar = config.limiar() if limiar is None else limiar
+    _checar_configuracao()
     tarefa = await _pegar(pool)
     if tarefa is None:
         return False
-    limiar = config.limiar() if limiar is None else limiar
     if tarefa.tentativas >= config.TENTATIVAS_MAX:
         log.warning("tarefa %s esgotou as tentativas (worker interrompido)", tarefa.id)
         await _rejeitar(pool, tarefa, MOTIVO_INTERROMPIDO, limiar)
         return True
-    try:
-        foto = await _foto(http, tarefa.registro_id)
-        limite = config.orcamento_dia() if limite_dia is None else limite_dia
-        if not await reservar(pool, limite):
-            log.info("orçamento do dia esgotado; tarefa %s espera a 00:00 UTC", tarefa.id)
+
+    if tarefa.palpite is not None:
+        palpite = _palpite_de(tarefa.palpite)
+    else:
+        try:
+            foto = await _foto(http, tarefa.registro_id)
+            limite = config.orcamento_dia() if limite_dia is None else limite_dia
+            if not await reservar(pool, limite):
+                log.info("orçamento do dia esgotado; tarefa %s espera a 00:00 UTC", tarefa.id)
+                await _reagendar(pool, tarefa, gasta_tentativa=False)
+                return True
+            async with semaforo:
+                palpite = await provedor.identificar(foto, f"{tarefa.registro_id}.jpg")
+        except CotaEsgotada:
+            # A reserva não é devolvida: o provedor já contou a chamada (ou a cota acabou antes).
+            log.warning("provedor recusou por cota; tarefa %s espera a 00:00 UTC", tarefa.id)
             await _reagendar(pool, tarefa, gasta_tentativa=False)
             return True
-        async with semaforo:
-            palpite = await provedor.identificar(foto, f"{tarefa.registro_id}.jpg")
+        except FalhaTemporaria as erro:
+            log.warning("tarefa %s: falha temporária: %s", tarefa.id, erro)
+            await _falhou(pool, tarefa, MOTIVO_FALHA, limiar)
+            return True
+        if not await _guardar_palpite(pool, tarefa, palpite):
+            log.info("tarefa %s mudou de dono ou foi apagada; palpite descartado", tarefa.id)
+            return True
+
+    try:
         resultado = await classificar(http, palpite, limiar)
-    except CotaEsgotada:
-        # A reserva não é devolvida: o provedor já contou a chamada (ou a cota acabou antes).
-        log.warning("provedor recusou por cota; tarefa %s espera a 00:00 UTC", tarefa.id)
-        await _reagendar(pool, tarefa, gasta_tentativa=False)
-        return True
     except FalhaTemporaria as erro:
-        log.warning("tarefa %s: falha temporária: %s", tarefa.id, erro)
-        if tarefa.tentativas + 1 >= config.TENTATIVAS_MAX:
-            await _rejeitar(pool, tarefa, MOTIVO_FALHA, limiar)
-        else:
-            await _reagendar(pool, tarefa, gasta_tentativa=True)
+        log.warning("tarefa %s: resolução falhou: %s", tarefa.id, erro)
+        await _falhou(pool, tarefa, MOTIVO_RESOLUCAO, limiar)
         return True
 
     if not await _concluir(pool, tarefa, palpite, resultado, limiar):

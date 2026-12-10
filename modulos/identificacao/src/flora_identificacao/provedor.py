@@ -74,8 +74,11 @@ def palpite_plantnet(corpo: dict) -> Palpite:
     if not resultados:
         return Palpite(None, Decimal(0), bruta)
     melhor = resultados[0]
-    nome = ((melhor.get("species") or {}).get("scientificNameWithoutAuthor") or "").strip()
-    return Palpite(nome[:300] or None, confianca(melhor.get("score")), bruta)
+    try:
+        nome = ((melhor.get("species") or {}).get("scientificNameWithoutAuthor") or "").strip()
+        return Palpite(nome[:300] or None, confianca(melhor.get("score")), bruta)
+    except (AttributeError, TypeError, ArithmeticError):  # InvalidOperation é ArithmeticError
+        raise FalhaTemporaria("Pl@ntNet respondeu fora do formato esperado") from None
 
 
 class PlantNet:

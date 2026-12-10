@@ -129,10 +129,11 @@ async def publicar_e1(
     confianca: Decimal | None = None,
     motivo: str | None = None,
 ) -> int:
-    """Grava E1 na saída para cada destino com URL (na transação de `conn`).
+    """Grava E1 na saída para cada destino (na transação de `conn`).
 
-    O mesmo evento_id vai para todos os destinos. Destino sem URL fica no log. Devolve quantos
-    itens foram gravados.
+    O mesmo evento_id vai para todos os destinos. Destino sem URL também recebe o item: a entrega
+    falha com DestinoSemUrl e reagenda, e o evento sai quando a URL for configurada. Devolve
+    quantos itens foram gravados.
     """
     envelope = {
         "evento_id": str(uuid.uuid4()),
@@ -153,9 +154,6 @@ async def publicar_e1(
     }
     gravados = 0
     for destino in config.DESTINOS_EVENTO:
-        if config.url_destino(destino) is None:
-            log.warning("E1 sem destino %s: %s_URL não configurada", destino, destino.upper())
-            continue
         await conn.execute(
             "INSERT INTO saida (tipo, destino, corpo) VALUES ('evento', %s, %s)",
             (destino, json.dumps(envelope)),
