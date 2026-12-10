@@ -1,0 +1,198 @@
+"""Teste ponta a ponta da Fase 2 no Docker Compose (plano 02-04, AC-4).
+
+Faz o papel da PWA contra o stack de pé (infra/e2e/subir.sh):
+1. sessão anônima (C1) e envio de um JPEG com EXIF e GPS de um ponto de João Pessoa (C2);
+2. espera a captura comprimir, a identificação pedir a foto (C3), chamar o plantnet-falso (cenário
+   "alta": Opuntia dillenii 0,87), resolver pelo C5 real e devolver o E1 à captura;
+3. confere o resultado, a foto sem EXIF e, no banco, a tarefa e a saída da identificação;
+4. apaga o registro (E3) e espera a identificação apagar o que tinha dele.
+
+Uso: uv run --package flora-captura python infra/e2e/fluxo.py
+Sai com código 1 na primeira expectativa não cumprida, mostrando o último estado visto.
+"""
+
+import io
+import os
+import sys
+import time
+import uuid
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from urllib.parse import quote
+
+import httpx
+import psycopg
+from PIL import Image
+
+RAIZ = Path(__file__).resolve().parents[2]
+PONTO = (-7.1195, -34.8631)  # centro de João Pessoa, dentro do limite IBGE
+ESPECIE_ESPERADA = 1613  # Opuntia dillenii no seed especie_catalogo (cenário "alta" do falso)
+CONFIANCA_ESPERADA = 0.87
+PRAZO_IDENTIFICACAO_S = 60
+PRAZO_REMOCAO_S = 30
+
+
+class Falhou(Exception):
+    pass
+
+
+def ler_env() -> dict[str, str]:
+    valores: dict[str, str] = {}
+    caminho = RAIZ / ".env"
+    if caminho.exists():
+        for linha in caminho.read_text(encoding="utf-8").splitlines():
+            linha = linha.strip()
+            if linha and not linha.startswith("#") and "=" in linha:
+                chave, valor = linha.split("=", 1)
+                valores[chave.strip()] = valor.strip().strip("'\"")
+    return {**valores, **os.environ}
+
+
+def esperar(descricao: str, prazo_s: float, passo: Callable[[], object]) -> object:
+    """Repete `passo` a cada 1 s até devolver algo verdadeiro; senão, falha com o último valor."""
+    fim = time.monotonic() + prazo_s
+    ultimo: object = None
+    while time.monotonic() < fim:
+        ultimo = passo()
+        if ultimo:
+            return ultimo
+        time.sleep(1)
+    raise Falhou(f"{descricao}: não aconteceu em {prazo_s:g} s (último estado: {ultimo!r})")
+
+
+def conferir(condicao: bool, mensagem: str) -> None:
+    if not condicao:
+        raise Falhou(mensagem)
+
+
+def jpeg_com_gps() -> bytes:
+    """JPEG 1200×900 com EXIF de câmera e GPS: a captura precisa tirar tudo isso."""
+    imagem = Image.new("RGB", (1200, 900), (60, 140, 70))
+    exif = Image.Exif()
+    exif[0x010F] = "CameraDeTeste"  # Make
+    exif[0x8825] = {  # GPSInfo
+        1: "S",
+        2: (7.0, 7.0, 10.2),
+        3: "W",
+        4: (34.0, 51.0, 47.2),
+    }
+    saida = io.BytesIO()
+    imagem.save(saida, "JPEG", quality=90, exif=exif)
+    dados = saida.getvalue()
+    conferir(bool(Image.open(io.BytesIO(dados)).getexif()), "o JPEG de teste saiu sem EXIF")
+    return dados
+
+
+def main() -> None:
+    env = ler_env()
+    captura = f"http://127.0.0.1:{env.get('PORTA_CAPTURA') or '8001'}"
+    senha = quote(env["POSTGRES_PASSWORD"], safe="")
+    banco = f"postgresql://postgres:{senha}@127.0.0.1:{env.get('DB_PORTA') or '5432'}/flora"
+
+    def consulta(sql: str, *params) -> list[tuple]:
+        with psycopg.connect(banco, autocommit=True) as conn:
+            return conn.execute(sql, params).fetchall()
+
+    with httpx.Client(base_url=captura, timeout=10) as http:
+        # 1. Sessão (C1) e envio (C2)
+        sessao = http.post("/sessao")
+        conferir(sessao.status_code == 201, f"POST /sessao → {sessao.status_code} {sessao.text}")
+        cabecalhos = {"Authorization": f"Bearer {sessao.json()['token']}"}
+
+        inicio = time.monotonic()
+        envio = http.post(
+            "/registros",
+            headers=cabecalhos,
+            data={
+                "client_uuid": str(uuid.uuid4()),
+                "latitude": str(PONTO[0]),
+                "longitude": str(PONTO[1]),
+                "precisao_m": "10",
+                "capturado_em": (datetime.now(UTC) - timedelta(minutes=1)).isoformat(),
+            },
+            files={"foto": ("planta.jpg", jpeg_com_gps(), "image/jpeg")},
+        )
+        conferir(envio.status_code == 202, f"POST /registros → {envio.status_code} {envio.text}")
+        registro_id = envio.json()["registro_id"]
+        print(f"1. registro {registro_id} recebido")
+
+        # 2. Identificação de volta na captura (E1)
+        ultimo: dict = {}
+
+        def com_resultado():
+            ultimo.update(http.get(f"/registros/{registro_id}", headers=cabecalhos).json())
+            return dict(ultimo) if ultimo.get("identificacao") else None
+
+        corpo = esperar("identificação na captura", PRAZO_IDENTIFICACAO_S, com_resultado)
+        latencia = time.monotonic() - inicio
+        ident = corpo["identificacao"]
+        conferir(ident["resultado"] == "identificado", f"resultado inesperado: {corpo!r}")
+        conferir(ident["especie_id"] == ESPECIE_ESPERADA, f"espécie inesperada: {ident!r}")
+        conferir(ident["confianca"] == CONFIANCA_ESPERADA, f"confiança inesperada: {ident!r}")
+        especie, confianca = ident["especie_id"], ident["confianca"]
+        print(f"2. identificado como {especie} ({confianca}) em {latencia:.1f} s")
+
+        # 3. Foto comprimida sem EXIF, pela URL assinada
+        foto = httpx.get(corpo["foto_url"], timeout=10)
+        conferir(foto.status_code == 200, f"foto_url → {foto.status_code}")
+        imagem = Image.open(io.BytesIO(foto.content))
+        conferir(not imagem.getexif(), f"a foto entregue ainda tem EXIF: {dict(imagem.getexif())}")
+        conferir(max(imagem.size) <= 1600, f"foto não foi reduzida: {imagem.size}")
+        print(f"3. foto {imagem.size[0]}×{imagem.size[1]} sem EXIF")
+
+        # 4. Tarefa e saída da identificação
+        tarefas = consulta(
+            "SELECT estado FROM identificacao.tarefa WHERE registro_id = %s", registro_id
+        )
+        conferir(tarefas == [("concluida",)], f"tarefa da identificação: {tarefas!r}")
+
+        def saida_esperada():
+            linhas = consulta(
+                "SELECT destino, estado FROM identificacao.saida"
+                " WHERE corpo -> 'dados' ->> 'registro_id' = %s ORDER BY destino",
+                registro_id,
+            )
+            # Catálogo e mapa ainda não consomem E1 (Fase 3): o evento fica na fila, pendente.
+            esperado = [("captura", "enviado"), ("catalogo", "pendente"), ("mapa", "pendente")]
+            normalizado = [(d, "pendente" if e == "em_andamento" else e) for d, e in linhas]
+            return linhas if normalizado == esperado else None
+
+        esperar("E1 na saída da identificação", 15, saida_esperada)
+        print("4. tarefa concluída; E1 entregue à captura e na fila para catálogo e mapa")
+
+        # 5. DELETE (E3) apaga a identificação do registro
+        inicio = time.monotonic()
+        apagado = http.delete(f"/registros/{registro_id}", headers=cabecalhos)
+        conferir(apagado.status_code == 204, f"DELETE → {apagado.status_code} {apagado.text}")
+
+        def sem_restos():
+            restos = consulta(
+                "SELECT (SELECT count(*) FROM identificacao.identificacao WHERE registro_id = %s),"
+                " (SELECT count(*) FROM identificacao.tarefa WHERE registro_id = %s),"
+                " (SELECT count(*) FROM identificacao.saida WHERE estado <> 'enviado'"
+                "   AND corpo -> 'dados' ->> 'registro_id' = %s::text),"
+                " (SELECT count(*) FROM identificacao.registro_apagado WHERE registro_id = %s)",
+                registro_id,
+                registro_id,
+                registro_id,
+                registro_id,
+            )[0]
+            return restos if restos == (0, 0, 0, 1) else None
+
+        esperar("remoção na identificação (E3)", PRAZO_REMOCAO_S, sem_restos)
+        print(f"5. E3 aplicado na identificação em {time.monotonic() - inicio:.1f} s")
+
+        conferir(
+            http.get(f"/registros/{registro_id}", headers=cabecalhos).status_code == 404,
+            "registro ainda visível depois do DELETE",
+        )
+    print("fluxo ponta a ponta: ok")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Falhou as erro:
+        print(f"FALHOU: {erro}", file=sys.stderr)
+        sys.exit(1)

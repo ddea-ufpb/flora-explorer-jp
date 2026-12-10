@@ -164,18 +164,55 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # Fluxo ponta a ponta no Compose (plano 02-04): constrói as imagens do código, sobe banco, S3,
+  # APIs, workers e plantnet-falso, e roda infra/e2e/fluxo.py. Pl@ntNet real nunca entra aqui.
+  e2e:
+    name: e2e (compose)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar dependências (lock obrigatório)
+        run: uv sync --locked
+
+      # Segredos aleatórios a cada execução: os valores "troque-me" do exemplo viram aleatórios.
+      - name: Gerar .env
+        run: |
+          while IFS= read -r linha; do
+            case "$linha" in
+              *=troque-me*) echo "${linha%%=*}=$(openssl rand -hex 32)" ;;
+              *) echo "$linha" ;;
+            esac
+          done < .env.example > .env
+          if grep -q troque-me .env; then echo "sobrou troque-me no .env"; exit 1; fi
+
+      - name: Subir o Compose (build local, migrações, seeds)
+        run: infra/e2e/subir.sh
+
+      - name: Fluxo ponta a ponta
+        run: uv run --package flora-captura python infra/e2e/fluxo.py
+
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose -f docker-compose.yml -f docker-compose.local.yml --profile apps logs --tail 200
+
   ci-ok:
     name: ci-ok
     runs-on: ubuntu-latest
-    needs: [modulo, infra, imagem]
+    needs: [modulo, infra, imagem, e2e]
     if: always()
     steps:
-      - name: Exigir sucesso de módulos, infra e imagens
+      - name: Exigir sucesso de módulos, infra, imagens e e2e
         run: |
-          echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }} / imagem: ${{ needs.imagem.result }}"
+          echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }} / imagem: ${{ needs.imagem.result }} / e2e: ${{ needs.e2e.result }}"
           [ "${{ needs.modulo.result }}" = "success" ]
           [ "${{ needs.infra.result }}" = "success" ]
           [ "${{ needs.imagem.result }}" = "success" ]
+          [ "${{ needs.e2e.result }}" = "success" ]
 
   # Deploy: só em push na main e só depois do ci-ok verde. PR nunca publica.
   # Envia a mesma imagem que o job imagem testou (artefato), sem reconstruir nem fazer checkout.
