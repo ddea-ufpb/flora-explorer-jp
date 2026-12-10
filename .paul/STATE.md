@@ -11,15 +11,15 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 a 02-03 fechados; próximo 02-04)
+**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-04: Compose e fluxo ponta a ponta)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — In Progress (3 of 4 plans done)
-Plan: 02-03 complete (PR #14); next: 02-04 (integração no Compose, fluxo ponta a ponta)
-Status: Loop closed, ready for next PLAN
-Last activity: 2026-12-10 — UNIFY 02-03 (.paul/phases/02-captura-identificacao/02-03-SUMMARY.md)
+Phase: 2 of 5 (Captura + Identificação) — Planning (3 of 4 plans done)
+Plan: 02-04 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-10 — Created .paul/phases/02-captura-identificacao/02-04-PLAN.md
 
 Progress:
 - Milestone: [███░░░░░░░] 30%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -72,12 +72,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: UNIFY 02-03 complete (PR #14 aguardando aprovação de merge)
-Next action: merge do PR #14 (com aprovação), depois /paul:plan 02-04
-Resume file: .paul/phases/02-captura-identificacao/02-03-SUMMARY.md
+Stopped at: Plan 02-04 created (PR #14 mergeado em main, 457a6e6)
+Next action: Review and approve plan, then run /paul:apply .paul/phases/02-captura-identificacao/02-04-PLAN.md
+Resume file: .paul/phases/02-captura-identificacao/02-04-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-02-03
+- Branch: paul/plan-02-04
 - Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 Git strategy: branch + PR (main protegida)
