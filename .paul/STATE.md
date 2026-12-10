@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 
 Milestone: v0.1 Initial Release
 Phase: 2 of 5 (Captura + Identificação) — Planning (2 of 4 plans done)
-Plan: 02-03 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-09 — Created .paul/phases/02-captura-identificacao/02-03-PLAN.md (PR #13 mergeado)
+Plan: 02-03 executed (PR #14)
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-10 — APPLY 02-03 (3/3 tarefas, 98 testes, prova de vermelho no CI)
 
 Progress:
 - Milestone: [███░░░░░░░] 30%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [APPLY complete; /security-review e /code-review antes do UNIFY]
 ```
 
 ## Accumulated Context
@@ -50,6 +50,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 02-01: checkpoint de 1 aprovação em main adiado pelo usuário (não travar merges até 17/12)
 - 02-02: compressão e entregas por outbox (`captura.saida`, sem FK); workers por CLI `python -m flora_captura.trabalhadores`; tomada com prazo + SKIP LOCKED; travar fila antes de registro
 - 02-02: URL assinada pública (`S3_ENDPOINT_PUBLICO`) só para a PWA; C3 usa o endpoint interno; `INTERNO_TOKEN` único entre módulos
+- 02-03: identificação com workers asyncio (um laço, semáforo compartilhado); foto por C3 antes de reservar orçamento; abaixo do limiar não consulta C5 nem vira candidato; log do httpx silenciado (api-key na URL)
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -66,14 +67,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-09
-Stopped at: Plan 02-03 created
-Next action: revisar e aprovar o plano, depois /paul:apply .paul/phases/02-captura-identificacao/02-03-PLAN.md
+Last session: 2026-12-10
+Stopped at: APPLY 02-03 complete (PR #14)
+Next action: /security-review e /code-review no diff, depois /paul:unify .paul/phases/02-captura-identificacao/02-03-PLAN.md
 Resume file: .paul/phases/02-captura-identificacao/02-03-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-02-03
 - Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
+- Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 Git strategy: branch + PR (main protegida)
 
 ---
