@@ -1,48 +1,126 @@
-"""Conexão de teste ao banco, agindo como o papel do módulo identificacao.
+"""Fixtures da identificação: banco real (papel identificacao_app) e duplos HTTP.
 
-Cada teste roda numa transação desfeita ao final. Sem banco configurado o teste falha (não pula):
-teste de banco pulado em silêncio deixaria o CI verde sem testar nada.
+Sem banco configurado o teste falha (não pula): teste de banco pulado em silêncio deixaria o CI
+verde sem testar nada.
+
+Os testes da API e dos workers comitam. Eles são donos das tabelas de trabalho do schema
+`identificacao` no banco de teste: `limpo` esvazia tarefa, identificação, saída, candidatos e o
+orçamento do dia antes e depois de cada teste (não rode contra um banco com dados de verdade).
 """
 
+import asyncio
 import os
+import sys
 from pathlib import Path
-from urllib.parse import quote
 
 import psycopg
 import pytest
 
-MODULO = "identificacao"
-RAIZ = Path(__file__).resolve().parents[3]
+# Com --import-mode=importlib a pasta de testes não entra no sys.path; os testes importam duplos.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from apoio import MODULO, database_url, ler_env, limpar, rodar  # noqa: E402
+from duplos import CHAVE_PLANTNET, PLANTNET_URL, TOKEN_TESTE, URLS, Duplos  # noqa: E402
 
-def _ler_env() -> dict[str, str]:
-    valores: dict[str, str] = {}
-    caminho = RAIZ / ".env"
-    if caminho.exists():
-        for linha in caminho.read_text(encoding="utf-8").splitlines():
-            linha = linha.strip()
-            if linha and not linha.startswith("#") and "=" in linha:
-                chave, valor = linha.split("=", 1)
-                valores[chave.strip()] = valor.strip().strip("'\"")
-    return valores
-
-
-def _database_url() -> str:
-    """Mesma regra de infra/db/_conexao.py: DATABASE_URL, senão POSTGRES_PASSWORD + DB_PORTA."""
-    env = {**_ler_env(), **os.environ}
-    if env.get("DATABASE_URL"):
-        return env["DATABASE_URL"]
-    if env.get("POSTGRES_PASSWORD"):
-        senha = quote(env["POSTGRES_PASSWORD"], safe="")
-        porta = env.get("DB_PORTA") or "5432"
-        return f"postgresql://postgres:{senha}@127.0.0.1:{porta}/flora"
-    pytest.fail("Banco não configurado: suba o banco (docker compose up -d db) e crie o .env")
+INTERNO = {"Authorization": f"Bearer {TOKEN_TESTE}"}
 
 
 @pytest.fixture
 def conn():
-    with psycopg.connect(_database_url()) as conexao:
+    with psycopg.connect(database_url()) as conexao:
         conexao.execute(f"SET ROLE {MODULO}_app")
         conexao.execute(f"SET search_path = {MODULO}, public")
         yield conexao
         conexao.rollback()
+
+
+@pytest.fixture
+def ambiente(monkeypatch):
+    """Ambiente do app e dos workers: banco do .env ou do CI, token e URLs dos duplos."""
+    env = {**ler_env(), **os.environ}
+    if not (env.get("IDENTIFICACAO_DATABASE_URL") or env.get("DB_SENHA_IDENTIFICACAO")):
+        pytest.fail("Defina DB_SENHA_IDENTIFICACAO (no .env ou no ambiente)")
+    for chave in ("DB_SENHA_IDENTIFICACAO", "DB_PORTA", "DB_HOST", "IDENTIFICACAO_DATABASE_URL"):
+        if env.get(chave):
+            monkeypatch.setenv(chave, env[chave])
+    monkeypatch.setenv("INTERNO_TOKEN", TOKEN_TESTE)
+    for chave, valor in URLS.items():
+        monkeypatch.setenv(chave, valor)
+    monkeypatch.setenv("PLANTNET_URL", PLANTNET_URL)
+    monkeypatch.setenv("PLANTNET_CHAVE", CHAVE_PLANTNET)
+    for chave in ("LIMIAR", "ORCAMENTO_DIA", "SIMULTANEAS", "IDENTIFICADOR"):
+        monkeypatch.delenv(chave, raising=False)
+
+    from flora_identificacao import config
+
+    config.database_url.cache_clear()
+    yield
+    config.database_url.cache_clear()
+
+
+@pytest.fixture
+def limpo(ambiente):
+    limpar()
+    yield
+    limpar()
+
+
+@pytest.fixture
+def cliente(limpo):
+    from fastapi.testclient import TestClient
+
+    from flora_identificacao.app import app
+
+    with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture
+def interno():
+    return dict(INTERNO)
+
+
+@pytest.fixture
+def duplos():
+    return Duplos()
+
+
+@pytest.fixture
+def processar(limpo):
+    """Roda o worker de identificação até a fila não ter tarefa disponível."""
+    from flora_identificacao import identificar
+    from flora_identificacao.provedor import PlantNet
+
+    def _processar(duplos: Duplos, *, limite_dia=None, limiar=None, simultaneas=10, maximo=200):
+        async def _rodar(pool):
+            feitos = 0
+            semaforo = asyncio.Semaphore(simultaneas)
+            async with duplos.cliente() as http:
+                provedor = PlantNet(http, PLANTNET_URL, CHAVE_PLANTNET)
+                while feitos < maximo and await identificar.processar_um(
+                    pool, http, provedor, semaforo, limite_dia=limite_dia, limiar=limiar
+                ):
+                    feitos += 1
+            return feitos
+
+        return rodar(_rodar)
+
+    return _processar
+
+
+@pytest.fixture
+def entregar(limpo):
+    """Roda o worker de saída até não haver item disponível."""
+    from flora_identificacao import saida
+
+    def _entregar(duplos: Duplos, maximo=200):
+        async def _rodar(pool):
+            feitos = 0
+            async with duplos.cliente() as http:
+                while feitos < maximo and await saida.entregar_um(pool, http):
+                    feitos += 1
+            return feitos
+
+        return rodar(_rodar)
+
+    return _entregar

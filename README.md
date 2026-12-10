@@ -184,6 +184,47 @@ O S3 é o SeaweedFS (`chrislusf/seaweedfs`), não o MinIO previsto no questioná
 oficiais do MinIO deixaram de ser públicas. A API fala S3, então trocar de servidor não muda o
 código.
 
+### API da identificação (Fase 2, em andamento)
+
+Recebe tarefas da captura, consulta o Pl@ntNet e publica o resultado. Contratos C4, E1 e E3 de
+[`CONTRATOS.md`](CONTRATOS.md); consome C3 (captura), C5 (catálogo) e C6 (mapa). Todas as rotas
+exigem `INTERNO_TOKEN`:
+
+| Rota | O que faz |
+|---|---|
+| `POST /interno/tarefas` | C4: `202 {tarefa_id}`; o mesmo `registro_id` com tarefa aberta devolve `200` e a mesma tarefa |
+| `POST /interno/tarefas/{registro_id}/reprocessar` | Reabre a tarefa `rejeitada` do registro (`409` se não estiver rejeitada, `404` se não existir) |
+| `POST /eventos` | Consome E3 `registro.apagado`: apaga identificações, evidência e tarefa do registro (idempotente) |
+
+**Workers.** A identificação é o componente concorrente do módulo: N workers assíncronos pegam
+tarefas com `FOR UPDATE SKIP LOCKED`, pedem a foto à captura (C3), chamam o Pl@ntNet e resolvem a
+espécie (binômio exato por C5; senão os equivalentes de C6). Dois limites protegem a cota de uma
+conta só (500/dia, 20 simultâneas): um semáforo de `SIMULTANEAS` chamadas (10) e um orçamento de
+`ORCAMENTO_DIA` (450) por dia UTC, reservado no banco antes de cada chamada. `identificado` só com
+espécie no catálogo e confiança ≥ `LIMIAR` (0,50). 429 e orçamento esgotado esperam a 00:00 UTC
+sem gastar tentativa; 404 vira `nao_identificado`; timeout (10 s) e 5xx tentam 3 vezes e depois
+`rejeitado`. O resultado (E1) vai para captura, catálogo e mapa pela tabela `identificacao.saida`.
+
+```bash
+uv run python infra/db/migrar.py --modulo identificacao
+set -a; . ./.env; set +a                          # DB_SENHA_IDENTIFICACAO, INTERNO_TOKEN, *_URL
+uv run --package flora-identificacao fastapi dev modulos/identificacao/src/flora_identificacao/app.py --port 8002
+# em outro terminal, com o mesmo .env (precisa de PLANTNET_CHAVE):
+uv run --package flora-identificacao python -m flora_identificacao.trabalhadores --identificacao 4 --saida 1
+```
+
+No `.env`: `PLANTNET_CHAVE` (**só no `.env` ou nos secrets do GitHub; o repositório é público**),
+`CAPTURA_URL`, `CATALOGO_URL`, `MAPA_URL`, `LIMIAR`, `ORCAMENTO_DIA` e `SIMULTANEAS`. Para testes
+de integração e carga sem gastar cota, `PLANTNET_URL` aponta para o duplo `plantnet-falso`
+(`uvicorn flora_identificacao.plantnet_falso:app`), que responde no formato do Pl@ntNet com
+latência configurável (`PLANTNET_FALSO_LATENCIA_MS=min,max`) e expõe o pico de chamadas
+simultâneas em `/estatisticas`.
+
+**Gabarito.** Quem tem a chave grava as respostas reais das 40 fotos e calibra o limiar:
+`gabarito/gravar_respostas.py` e depois `gabarito/calibrar.py` (detalhes em
+[`gabarito/respostas/README.md`](modulos/identificacao/gabarito/respostas/README.md)). Até lá, os
+testes usam respostas sintéticas com a mesma estrutura.
+
 ### Banco de dados local
 
 Postgres 17 + PostGIS 3.5 no Docker Compose, com um schema e um papel de login por módulo
