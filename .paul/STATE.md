@@ -11,26 +11,26 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-04: Compose e fluxo ponta a ponta)
+**Current focus:** v0.1 — Phase 2 completa; próxima: Phase 3 Catálogo + Mapa + PWA (fatia mínima)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — In Progress (3 of 4 plans done)
-Plan: 02-04 executed (PR #15)
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-10 — APPLY 02-04 (3/3 tarefas, e2e no Compose e no CI, prova de vermelho)
+Phase: 2 of 5 (Captura + Identificação) — Complete (4 of 4 plans)
+Plan: 02-04 complete (PR #15); next: Phase 3 (planejar 03-01)
+Status: Loop closed, phase complete, ready for next PLAN
+Last activity: 2026-12-10 — UNIFY 02-04 (.paul/phases/02-captura-identificacao/02-04-SUMMARY.md)
 
 Progress:
-- Milestone: [███░░░░░░░] 30%
-- Phase 2: [████████░░] 75%
+- Milestone: [████░░░░░░] 40%
+- Phase 2: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [APPLY complete; /security-review e /code-review antes do UNIFY]
+  ✓        ✓        ✓     [Loop complete - Phase 2 complete]
 ```
 
 ## Accumulated Context
@@ -61,6 +61,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Saída tenta para sempre, inclusive em 4xx; estado terminal + alerta quando houver painel de operação (/code-review 02-02)
 - E1 já em entrega quando chega o E3 pode chegar depois dele: catálogo e mapa devem ignorar E1 de registro apagado (levar ao CONTRATOS na Fase 3) (/code-review 02-03)
 - Calibrar LIMIAR com respostas reais do Pl@ntNet (precisa de PLANTNET_CHAVE do Lucas)
+- Pool de captura e identificação não fecha quando o banco está fora (corrigido só em catálogo/mapa) (/code-review 02-04)
+- Pytest local divide o banco com os workers do Compose: banco de teste separado se incomodar (02-04)
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
@@ -70,9 +72,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: APPLY 02-04 complete (PR #15)
-Next action: /security-review e /code-review no diff, depois /paul:unify .paul/phases/02-captura-identificacao/02-04-PLAN.md
-Resume file: .paul/phases/02-captura-identificacao/02-04-PLAN.md
+Stopped at: UNIFY 02-04 complete, Phase 2 complete (PR #15 aguardando aprovação de merge)
+Next action: merge do PR #15 (com aprovação), depois /paul:plan para a Phase 3
+Resume file: .paul/phases/02-captura-identificacao/02-04-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-02-04
