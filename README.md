@@ -159,6 +159,10 @@ Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue
 fila para catálogo e mapa (que só consomem eventos na Fase 3), e o E3 aplicado na identificação.
 O script imprime as latências do envio até o resultado e do DELETE até a remoção.
 
+Os testes dos módulos usam o mesmo banco e esvaziam as filas. Antes de rodar `pytest` com o
+Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
+`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores`.
+
 | Serviço | Porta no host | Papel |
 |---|---|---|
 | `captura`, `identificacao`, `catalogo`, `mapa` | 8001–8004 | APIs |
