@@ -18,10 +18,10 @@ phases = 5
 number = 2
 name = "Captura + Identificação"
 status = "in_progress"
-plans_completed = 2
+plans_completed = 3
 
 [loop]
-position = "APPLY"
+position = "UNIFY"
 plan = "02-03"
 plan_path = "phases/02-captura-identificacao/02-03-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 5
-last_activity = "2026-12-10T18:45:00-03:00"
+last_activity = "2026-12-10T20:30:00-03:00"

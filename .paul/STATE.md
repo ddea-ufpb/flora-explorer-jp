@@ -11,26 +11,26 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 e 02-02 fechados; próximo 02-03)
+**Current focus:** v0.1 — Phase 2 Captura + Identificação (02-01 a 02-03 fechados; próximo 02-04)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — Planning (2 of 4 plans done)
-Plan: 02-03 executed (PR #14)
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-10 — APPLY 02-03 (3/3 tarefas, 98 testes, prova de vermelho no CI)
+Phase: 2 of 5 (Captura + Identificação) — In Progress (3 of 4 plans done)
+Plan: 02-03 complete (PR #14); next: 02-04 (integração no Compose, fluxo ponta a ponta)
+Status: Loop closed, ready for next PLAN
+Last activity: 2026-12-10 — UNIFY 02-03 (.paul/phases/02-captura-identificacao/02-03-SUMMARY.md)
 
 Progress:
 - Milestone: [███░░░░░░░] 30%
-- Phase 2: [█████░░░░░] 50%
+- Phase 2: [████████░░] 75%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [APPLY complete; /security-review e /code-review antes do UNIFY]
+  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
 ```
 
 ## Accumulated Context
@@ -51,6 +51,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 02-02: compressão e entregas por outbox (`captura.saida`, sem FK); workers por CLI `python -m flora_captura.trabalhadores`; tomada com prazo + SKIP LOCKED; travar fila antes de registro
 - 02-02: URL assinada pública (`S3_ENDPOINT_PUBLICO`) só para a PWA; C3 usa o endpoint interno; `INTERNO_TOKEN` único entre módulos
 - 02-03: identificação com workers asyncio (um laço, semáforo compartilhado); foto por C3 antes de reservar orçamento; abaixo do limiar não consulta C5 nem vira candidato; log do httpx silenciado (api-key na URL)
+- 02-03 (revisão): palpite guardado na tarefa (falha de C5/C6 não paga outra chamada); C4 idempotente em qualquer estado (reidentificar só por /reprocessar); E3 grava lápide e apaga E1 pendente; E1 gravado para todo destino, mesmo sem URL
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -59,6 +60,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Polígono IBGE corta a faixa de praia: buffer na consulta se recusar registros legítimos
 - E3 não vai para destino sem URL: configurar CATALOGO_URL e MAPA_URL no 02-04 (/code-review 02-02)
 - Saída tenta para sempre, inclusive em 4xx; estado terminal + alerta quando houver painel de operação (/code-review 02-02)
+- E1 já em entrega quando chega o E3 pode chegar depois dele: catálogo e mapa devem ignorar E1 de registro apagado (levar ao CONTRATOS na Fase 3) (/code-review 02-03)
+- Workers da identificação exigem CATALOGO_URL e MAPA_URL: no 02-04, duplo ou rota mínima de C5/C6 no Compose
+- Calibrar LIMIAR com respostas reais do Pl@ntNet (precisa de PLANTNET_CHAVE do Lucas)
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
@@ -68,9 +72,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: APPLY 02-03 complete (PR #14)
-Next action: /security-review e /code-review no diff, depois /paul:unify .paul/phases/02-captura-identificacao/02-03-PLAN.md
-Resume file: .paul/phases/02-captura-identificacao/02-03-PLAN.md
+Stopped at: UNIFY 02-03 complete (PR #14 aguardando aprovação de merge)
+Next action: merge do PR #14 (com aprovação), depois /paul:plan 02-04
+Resume file: .paul/phases/02-captura-identificacao/02-03-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-02-03

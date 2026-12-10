@@ -192,9 +192,9 @@ exigem `INTERNO_TOKEN`:
 
 | Rota | O que faz |
 |---|---|
-| `POST /interno/tarefas` | C4: `202 {tarefa_id}`; o mesmo `registro_id` com tarefa aberta devolve `200` e a mesma tarefa |
+| `POST /interno/tarefas` | C4: `202 {tarefa_id}`; o mesmo `registro_id` com tarefa (aberta ou concluída) devolve `200` e a mais recente; registro já apagado por E3 devolve `200 {tarefa_id: null}` sem criar tarefa |
 | `POST /interno/tarefas/{registro_id}/reprocessar` | Reabre a tarefa `rejeitada` do registro (`409` se não estiver rejeitada, `404` se não existir) |
-| `POST /eventos` | Consome E3 `registro.apagado`: apaga identificações, evidência e tarefa do registro (idempotente) |
+| `POST /eventos` | Consome E3 `registro.apagado`: apaga identificações, evidência, tarefa e E1 ainda não entregue do registro (idempotente) |
 
 **Workers.** A identificação é o componente concorrente do módulo: N workers assíncronos pegam
 tarefas com `FOR UPDATE SKIP LOCKED`, pedem a foto à captura (C3), chamam o Pl@ntNet e resolvem a
@@ -203,7 +203,8 @@ conta só (500/dia, 20 simultâneas): um semáforo de `SIMULTANEAS` chamadas (10
 `ORCAMENTO_DIA` (450) por dia UTC, reservado no banco antes de cada chamada. `identificado` só com
 espécie no catálogo e confiança ≥ `LIMIAR` (0,50). 429 e orçamento esgotado esperam a 00:00 UTC
 sem gastar tentativa; 404 vira `nao_identificado`; timeout (10 s) e 5xx tentam 3 vezes e depois
-`rejeitado`. O resultado (E1) vai para captura, catálogo e mapa pela tabela `identificacao.saida`.
+`rejeitado`. O palpite fica guardado na tarefa: se o catálogo ou o mapa falhar, a nova tentativa só
+resolve de novo, sem outra chamada ao Pl@ntNet. O resultado (E1) vai para captura, catálogo e mapa pela tabela `identificacao.saida`.
 
 ```bash
 uv run python infra/db/migrar.py --modulo identificacao
