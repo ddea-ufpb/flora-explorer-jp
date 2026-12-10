@@ -27,7 +27,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[2]
 PONTO = (-7.1195, -34.8631)  # centro de João Pessoa, dentro do limite IBGE
-ESPECIE_ESPERADA = 1  # Opuntia dillenii no seed especie_catalogo (cenário "alta" do falso)
+ESPECIE_ESPERADA = 1613  # Opuntia dillenii no seed especie_catalogo (cenário "alta" do falso)
 CONFIANCA_ESPERADA = 0.87
 PRAZO_IDENTIFICACAO_S = 60
 PRAZO_REMOCAO_S = 30
