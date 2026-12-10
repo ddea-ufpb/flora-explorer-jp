@@ -65,7 +65,7 @@ def test_workers_respeitam_semaforo_e_orcamento_sem_duplicar(limpo) -> None:
     contagem = rodar(lambda pool: _ate_esvaziar(pool, duplos))
 
     # Semáforo: o pico observado no provedor não passa do limite (e houve concorrência de fato).
-    assert duplos.pico > SIMULTANEAS  # TEMPORÁRIO: prova de vermelho
+    assert 2 <= duplos.pico <= SIMULTANEAS
     # Orçamento: exatamente 20 chamadas no dia.
     assert duplos.chamadas_plantnet == ORCAMENTO
     assert sql("SELECT usados, limite FROM orcamento_diario") == [(ORCAMENTO, ORCAMENTO)]
