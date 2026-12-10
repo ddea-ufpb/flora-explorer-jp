@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — Planning (3 of 4 plans done)
-Plan: 02-04 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-10 — Created .paul/phases/02-captura-identificacao/02-04-PLAN.md
+Phase: 2 of 5 (Captura + Identificação) — In Progress (3 of 4 plans done)
+Plan: 02-04 executed (PR #15)
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-10 — APPLY 02-04 (3/3 tarefas, e2e no Compose e no CI, prova de vermelho)
 
 Progress:
 - Milestone: [███░░░░░░░] 30%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [APPLY complete; /security-review e /code-review antes do UNIFY]
 ```
 
 ## Accumulated Context
@@ -51,17 +51,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 02-02: compressão e entregas por outbox (`captura.saida`, sem FK); workers por CLI `python -m flora_captura.trabalhadores`; tomada com prazo + SKIP LOCKED; travar fila antes de registro
 - 02-02: URL assinada pública (`S3_ENDPOINT_PUBLICO`) só para a PWA; C3 usa o endpoint interno; `INTERNO_TOKEN` único entre módulos
 - 02-03: identificação com workers asyncio (um laço, semáforo compartilhado); foto por C3 antes de reservar orçamento; abaixo do limiar não consulta C5 nem vira candidato; log do httpx silenciado (api-key na URL)
+- 02-04: C5/C6 reais no catálogo e no mapa (sobre os seeds) em vez de duplos; docker-compose.local.yml constrói flora-<m>:local (GHCR da org não publica); PLANTNET_URL padrão do Compose = plantnet-falso; SeaweedFS só com S3 exposto e IAM embutido desligado; job e2e exigido pelo ci-ok
 - 02-03 (revisão): palpite guardado na tarefa (falha de C5/C6 não paga outra chamada); C4 idempotente em qualquer estado (reidentificar só por /reprocessar); E3 grava lápide e apaga E1 pendente; E1 gravado para todo destino, mesmo sem URL
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
 - 1 aprovação obrigatória em main + `require_code_owner_reviews` (QUESTIONARIO 1.2; checkpoint do 02-01, adiado)
-- Portas internas do SeaweedFS (9333/8080/8888) sem auth na rede do Compose: isolar no 02-04 (/security-review 02-01)
 - Polígono IBGE corta a faixa de praia: buffer na consulta se recusar registros legítimos
-- E3 não vai para destino sem URL: configurar CATALOGO_URL e MAPA_URL no 02-04 (/code-review 02-02)
 - Saída tenta para sempre, inclusive em 4xx; estado terminal + alerta quando houver painel de operação (/code-review 02-02)
 - E1 já em entrega quando chega o E3 pode chegar depois dele: catálogo e mapa devem ignorar E1 de registro apagado (levar ao CONTRATOS na Fase 3) (/code-review 02-03)
-- Workers da identificação exigem CATALOGO_URL e MAPA_URL: no 02-04, duplo ou rota mínima de C5/C6 no Compose
 - Calibrar LIMIAR com respostas reais do Pl@ntNet (precisa de PLANTNET_CHAVE do Lucas)
 
 ### Blockers/Concerns
@@ -72,14 +70,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 02-04 created (PR #14 mergeado em main, 457a6e6)
-Next action: Review and approve plan, then run /paul:apply .paul/phases/02-captura-identificacao/02-04-PLAN.md
+Stopped at: APPLY 02-04 complete (PR #15)
+Next action: /security-review e /code-review no diff, depois /paul:unify .paul/phases/02-captura-identificacao/02-04-PLAN.md
 Resume file: .paul/phases/02-captura-identificacao/02-04-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-02-04
 - Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
+- Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores antes do pytest local
 Git strategy: branch + PR (main protegida)
 
 ---
