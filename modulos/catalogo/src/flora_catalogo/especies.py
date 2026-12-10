@@ -2,7 +2,8 @@
 
 `GET /interno/especies/resolver?nome_cientifico=<binômio>` → 200 {especie_id, nome_cientifico,
 origem, via} ou 404 quando a espécie não está no catálogo da PB. O nome é comparado sem o autor e
-sem diferença de maiúsculas. `via` é sempre "exato": os sinônimos do REFLORA ainda não foram
+sem diferença de maiúsculas; o sinal de híbrido segue o seed ("Citrus ×limon").
+`via` é sempre "exato": os sinônimos do REFLORA ainda não foram
 carregados (4.3, passo 3).
 """
 
@@ -25,9 +26,23 @@ class EspecieResolvida(BaseModel):
     via: Literal["exato", "sinonimo_reflora"]
 
 
+_SINAIS_HIBRIDO = {"×", "x", "X"}
+
+
+def normalizar(nome: str) -> str:
+    """Espaços colapsados e o sinal de híbrido colado ao epíteto, como no seed ("Citrus ×limon").
+
+    "Citrus × limon", "Citrus x limon" e "Citrus ×limon" viram "Citrus ×limon".
+    """
+    tokens = nome.split()
+    if len(tokens) >= 3 and tokens[1] in _SINAIS_HIBRIDO:
+        tokens = [tokens[0], "×" + tokens[2], *tokens[3:]]
+    return " ".join(tokens)
+
+
 def binomio(nome: str) -> str:
-    """Gênero + epíteto: espaços colapsados e o autor (o que vem depois) descartado."""
-    return " ".join(nome.split()[:2])
+    """Gênero + epíteto (com o sinal de híbrido); sem autor nem categoria infraespecífica."""
+    return " ".join(normalizar(nome).split()[:2])
 
 
 @router.get("/interno/especies/resolver", response_model=EspecieResolvida)

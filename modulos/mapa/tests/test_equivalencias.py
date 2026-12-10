@@ -68,3 +68,19 @@ def test_sem_token_configurado_da_503(cliente, interno, monkeypatch) -> None:
     monkeypatch.delenv("INTERNO_TOKEN")
     resposta = cliente.get(ROTA, params={"binomio": "Caesalpinia echinata"}, headers=interno)
     assert resposta.status_code == 503
+
+
+def test_nome_com_variedade_usa_o_par_infraespecifico_e_o_do_binomio(cliente, interno) -> None:
+    variedade = cliente.get(
+        ROTA, params={"binomio": "Catharanthus roseus var. albus"}, headers=interno
+    ).json()
+    com_autor = cliente.get(
+        ROTA, params={"binomio": "Caesalpinia echinata Lam."}, headers=interno
+    ).json()
+
+    assert {"binomio": "Catharanthus roseus", "mesma_especie": True, "confianca": "alta"} in (
+        variedade
+    )
+    assert com_autor == [
+        {"binomio": "Paubrasilia echinata", "mesma_especie": True, "confianca": "alta"}
+    ]

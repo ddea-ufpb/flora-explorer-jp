@@ -68,3 +68,26 @@ def test_saude_sem_banco(monkeypatch) -> None:
     monkeypatch.delenv("INTERNO_TOKEN", raising=False)
     with TestClient(app) as c:
         assert c.get("/saude").json() == {"modulo": "catalogo", "status": "ok"}
+
+
+@pytest.mark.parametrize(
+    "nome", ["Citrus × limon", "Citrus x limon", "citrus ×LIMON", "Citrus ×limon L."]
+)
+def test_hibrido_resolve_como_no_seed(cliente, interno, nome) -> None:
+    resposta = cliente.get(ROTA, params={"nome_cientifico": nome}, headers=interno)
+
+    assert resposta.status_code == 200
+    assert resposta.json()["nome_cientifico"] == "Citrus ×limon"
+
+
+def test_banco_fora_da_503_sem_deixar_pool_aberto(cliente, interno, monkeypatch) -> None:
+    from flora_catalogo import banco, config
+
+    monkeypatch.setenv("CATALOGO_DATABASE_URL", "postgresql://x:y@127.0.0.1:1/flora")
+    config.database_url.cache_clear()
+    banco.fechar()
+
+    resposta = cliente.get(ROTA, params={"nome_cientifico": "Opuntia dillenii"}, headers=interno)
+
+    assert resposta.status_code == 503
+    assert banco._pool is None

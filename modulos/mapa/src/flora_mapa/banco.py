@@ -22,7 +22,12 @@ def pool() -> ConnectionPool:
                     open=False,
                     kwargs={"options": "-c search_path=mapa,public"},
                 )
-                novo.open(wait=True, timeout=10)
+                try:
+                    novo.open(wait=True, timeout=5)
+                except BaseException:
+                    # Banco fora: sem isso, cada requisição deixaria um pool tentando conectar.
+                    novo.close()
+                    raise
                 _pool = novo
     return _pool
 
