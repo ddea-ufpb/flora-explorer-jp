@@ -37,9 +37,12 @@ cat > /tmp/s3.json <<JSON
 }
 JSON
 
+# Só o S3 (8333) escuta fora do container. Master (9333), volume (8080), filer (8888) e as portas
+# gRPC ficam no loopback: na rede do Compose, os outros serviços não falam com eles sem assinatura.
+# A API IAM embutida no S3 fica desligada: as identidades vêm só deste arquivo.
 mkdir -p /data
-weed server -dir=/data -ip=127.0.0.1 -ip.bind=0.0.0.0 -volume.max=4 \
-  -s3 -s3.port=8333 -s3.config=/tmp/s3.json &
+weed server -dir=/data -ip=127.0.0.1 -ip.bind=127.0.0.1 -volume.max=4 \
+  -s3 -s3.port=8333 -s3.ip.bind=0.0.0.0 -s3.iam=false -s3.config=/tmp/s3.json &
 SERVIDOR=$!
 trap 'kill -TERM "$SERVIDOR" 2>/dev/null' TERM INT
 

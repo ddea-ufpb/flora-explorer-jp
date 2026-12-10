@@ -1,0 +1,44 @@
+# Override para rodar os módulos a partir do código local:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml --profile apps up -d --build
+#
+# A organização não publica pacotes no GHCR, então o arquivo principal (que só puxa imagens
+# publicadas) não sobe os apps fora do CI. Aqui cada serviço constrói a imagem do módulo com o
+# Dockerfile de sempre e a chama flora-<m>:local: o nome nunca colide com a imagem publicada.
+x-build: &build
+  context: .
+  dockerfile: infra/docker/Dockerfile
+
+services:
+  captura:
+    image: flora-captura:local
+    pull_policy: build
+    build:
+      <<: *build
+      args: {MODULO: captura}
+  captura-trabalhadores:
+    image: flora-captura:local
+    pull_policy: never
+  identificacao:
+    image: flora-identificacao:local
+    pull_policy: build
+    build:
+      <<: *build
+      args: {MODULO: identificacao}
+  identificacao-trabalhadores:
+    image: flora-identificacao:local
+    pull_policy: never
+  plantnet-falso:
+    image: flora-identificacao:local
+    pull_policy: never
+  catalogo:
+    image: flora-catalogo:local
+    pull_policy: build
+    build:
+      <<: *build
+      args: {MODULO: catalogo}
+  mapa:
+    image: flora-mapa:local
+    pull_policy: build
+    build:
+      <<: *build
+      args: {MODULO: mapa}
