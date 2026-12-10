@@ -608,6 +608,7 @@ version = "0.0.0"
 source = { editable = "modulos/catalogo" }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
+    { name = "psycopg", extra = ["binary", "pool"] },
 ]
 
 [package.dev-dependencies]
@@ -617,7 +618,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fastapi", extras = ["standard"] }]
+requires-dist = [
+    { name = "fastapi", extras = ["standard"] },
+    { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3.9" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -683,6 +687,7 @@ version = "0.0.0"
 source = { editable = "modulos/mapa" }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
+    { name = "psycopg", extra = ["binary", "pool"] },
 ]
 
 [package.dev-dependencies]
@@ -692,7 +697,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fastapi", extras = ["standard"] }]
+requires-dist = [
+    { name = "fastapi", extras = ["standard"] },
+    { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3.9" },
+]
 
 [package.metadata.requires-dev]
 dev = [
