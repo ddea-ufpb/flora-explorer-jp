@@ -139,10 +139,42 @@ uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # s
 
 Troque `mapa` por `captura`, `identificacao` ou `catalogo`. Os testes de schema precisam do banco
 (seção abaixo). O CI (`.github/workflows/ci.yml`) roda lint, formatação, migrações, seeds e testes
-para cada módulo, mais o lint de `infra/` e a construção da imagem de cada módulo com teste de
-`/saude`; o job `ci-ok` só fica verde se tudo passar.
+para cada módulo, mais o lint de `infra/`, a construção da imagem de cada módulo com teste de
+`/saude` e o fluxo ponta a ponta no Compose (job `e2e`); o job `ci-ok` só fica verde se tudo
+passar.
 
-### API da captura (Fase 2, em andamento)
+### Fluxo ponta a ponta no Compose
+
+Sobe tudo a partir do código local e faz o papel da PWA: sessão, envio de uma foto com GPS no
+EXIF, compressão sem EXIF, identificação pelo `plantnet-falso` com a espécie resolvida no catálogo
+real (C5), resultado de volta na captura (E1) e remoção (E3).
+
+```bash
+cp .env.example .env    # e troque os valores troque-me (o CI gera aleatórios)
+infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 9 serviços (--limpar apaga os volumes antes)
+uv run --package flora-captura python infra/e2e/fluxo.py
+```
+
+Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue à captura e na
+fila para catálogo e mapa (que só consomem eventos na Fase 3), e o E3 aplicado na identificação.
+O script imprime as latências do envio até o resultado e do DELETE até a remoção.
+
+Os testes dos módulos usam o mesmo banco e esvaziam as filas. Antes de rodar `pytest` com o
+Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
+`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores`.
+
+| Serviço | Porta no host | Papel |
+|---|---|---|
+| `captura`, `identificacao`, `catalogo`, `mapa` | 8001–8004 | APIs |
+| `captura-trabalhadores` | — | compressão e saída (C4, E3, remoção de fotos) |
+| `identificacao-trabalhadores` | — | Pl@ntNet sob semáforo e orçamento, saída de E1 |
+| `plantnet-falso` | — | duplo do Pl@ntNet (`PLANTNET_FALSO_CENARIO`, padrão `alta`) |
+| `db`, `s3` | `DB_PORTA`, 8333 | Postgres/PostGIS e SeaweedFS (só o S3 aceita conexão de outros containers) |
+
+Para usar o Pl@ntNet real, defina `PLANTNET_URL=https://my-api.plantnet.org` e `PLANTNET_CHAVE`
+no `.env` (nunca em arquivo versionado). Cada foto gasta uma chamada da cota de 500 por dia.
+
+### API da captura (Fase 2)
 
 Primeira API com regra de negócio. Contratos C1, C2, C3 e E1 de [`CONTRATOS.md`](CONTRATOS.md):
 
@@ -184,7 +216,7 @@ O S3 é o SeaweedFS (`chrislusf/seaweedfs`), não o MinIO previsto no questioná
 oficiais do MinIO deixaram de ser públicas. A API fala S3, então trocar de servidor não muda o
 código.
 
-### API da identificação (Fase 2, em andamento)
+### API da identificação (Fase 2)
 
 Recebe tarefas da captura, consulta o Pl@ntNet e publica o resultado. Contratos C4, E1 e E3 de
 [`CONTRATOS.md`](CONTRATOS.md); consome C3 (captura), C5 (catálogo) e C6 (mapa). Todas as rotas
@@ -270,14 +302,15 @@ dependências de desenvolvimento e rodando sem root. O caminho até o registro �
 
 ```bash
 docker run --rm -p 127.0.0.1:8004:8000 ghcr.io/ddea-ufpb/flora-mapa:latest   # GET /saude
-docker compose --profile apps up -d --wait          # as quatro APIs em 127.0.0.1:8001..8004
+docker compose --profile apps up -d --wait          # APIs em 127.0.0.1:8001..8004, workers e plantnet-falso
 TAG=<sha> docker compose --profile apps up -d       # uma versão publicada específica
 ```
 
-O Compose sempre puxa a imagem publicada. Para testar o código local, construa com outro nome:
-`docker build -f infra/docker/Dockerfile --build-arg MODULO=mapa -t flora-mapa:local .`.
-No profile `apps`, a captura recebe banco (`db`) e S3 (`s3`) pelo nome do serviço; as outras APIs
-ainda não usam o banco. `db` e `s3` sobem sem profile.
+O `docker-compose.yml` sempre puxa a imagem publicada. Para o código local, some o
+`docker-compose.local.yml`, que constrói `flora-<m>:local` (nome que nunca colide com o publicado):
+`docker compose -f docker-compose.yml -f docker-compose.local.yml --profile apps up -d --build`.
+No profile `apps`, os módulos recebem banco (`db`), S3 (`s3`) e uns aos outros pelo nome do
+serviço; `db` e `s3` sobem sem profile.
 
 ## Artefatos de entrada do `/paul:init`
 

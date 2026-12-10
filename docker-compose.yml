@@ -40,22 +40,29 @@ services:
       timeout: 5s
       retries: 30
 
-  # APIs dos módulos: só sobem com `docker compose --profile apps up`. Sempre puxam a imagem
-  # publicada no GHCR (nunca constroem o código local com o nome dela). Só a captura usa banco
-  # e S3 por enquanto (plano 02-01); as outras entram no 02-03 e no 02-04.
+  # Módulos: só sobem com `docker compose --profile apps up`. Puxam a imagem publicada no GHCR
+  # (nunca constroem o código local com o nome dela). Para construir do código local, some o
+  # docker-compose.local.yml (imagens flora-<m>:local); é o que infra/e2e/subir.sh faz.
+  # Dentro da rede do Compose os módulos se falam por http://<serviço>:8000 com o INTERNO_TOKEN.
   captura:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
     pull_policy: always
-    environment:
+    environment: &ambiente-captura
       DB_HOST: db
       DB_PORTA: "5432"
       DB_SENHA_CAPTURA: ${DB_SENHA_CAPTURA:?defina no .env}
       SESSAO_SEGREDO: ${SESSAO_SEGREDO:?defina no .env}
+      INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
       S3_ENDPOINT: http://s3:8333
+      # A PWA (e o teste ponta a ponta) baixam a foto pelo host; o C3 continua assinando com s3:8333.
+      S3_ENDPOINT_PUBLICO: http://127.0.0.1:${S3_PORTA:-8333}
       S3_ACESSO_CAPTURA: ${S3_ACESSO_CAPTURA:?defina no .env}
       S3_SEGREDO_CAPTURA: ${S3_SEGREDO_CAPTURA:?defina no .env}
       FOTOS_BUCKET: ${FOTOS_BUCKET:-flora-fotos}
+      IDENTIFICACAO_URL: http://identificacao:8000
+      CATALOGO_URL: http://catalogo:8000
+      MAPA_URL: http://mapa:8000
     depends_on:
       db:
         condition: service_healthy
@@ -64,17 +71,86 @@ services:
     ports:
       - "127.0.0.1:${PORTA_CAPTURA:-8001}:8000"
 
+  # Compressão (sem EXIF) e saída da captura (C4, E3, remoção de fotos). Sem porta.
+  captura-trabalhadores:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
+    pull_policy: always
+    command: ["python", "-m", "flora_captura.trabalhadores", "--compressao", "2", "--saida", "1"]
+    environment: *ambiente-captura
+    healthcheck:
+      disable: true
+    depends_on:
+      captura:
+        condition: service_healthy
+
   identificacao:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-identificacao:${TAG:-latest}
     pull_policy: always
+    environment: &ambiente-identificacao
+      DB_HOST: db
+      DB_PORTA: "5432"
+      DB_SENHA_IDENTIFICACAO: ${DB_SENHA_IDENTIFICACAO:?defina no .env}
+      INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
+      CAPTURA_URL: http://captura:8000
+      CATALOGO_URL: http://catalogo:8000
+      MAPA_URL: http://mapa:8000
+      # Padrão: o duplo plantnet-falso. O Pl@ntNet real só com PLANTNET_URL e PLANTNET_CHAVE no
+      # .env (a chave nunca vai para arquivo versionado). O falso aceita qualquer chave não vazia.
+      PLANTNET_URL: ${PLANTNET_URL:-http://plantnet-falso:8000}
+      PLANTNET_CHAVE: ${PLANTNET_CHAVE:-chave-do-plantnet-falso}
+      LIMIAR: ${LIMIAR:-0.50}
+      ORCAMENTO_DIA: ${ORCAMENTO_DIA:-450}
+      SIMULTANEAS: ${SIMULTANEAS:-10}
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${PORTA_IDENTIFICACAO:-8002}:8000"
 
+  # Workers da identificação (Pl@ntNet sob semáforo e orçamento) e saída de E1. Sem porta.
+  identificacao-trabalhadores:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-identificacao:${TAG:-latest}
+    pull_policy: always
+    command: ["python", "-m", "flora_identificacao.trabalhadores", "--identificacao", "2", "--saida", "1"]
+    environment: *ambiente-identificacao
+    healthcheck:
+      disable: true
+    depends_on:
+      identificacao:
+        condition: service_healthy
+      catalogo:
+        condition: service_healthy
+      mapa:
+        condition: service_healthy
+      plantnet-falso:
+        condition: service_healthy
+
+  # Duplo do Pl@ntNet (mesmo formato de resposta, sem cota). Só na rede interna: sem porta no host.
+  plantnet-falso:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-identificacao:${TAG:-latest}
+    pull_policy: always
+    command: ["uvicorn", "flora_identificacao.plantnet_falso:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      PLANTNET_FALSO_CENARIO: ${PLANTNET_FALSO_CENARIO:-alta}
+      PLANTNET_FALSO_LATENCIA_MS: ${PLANTNET_FALSO_LATENCIA_MS:-0}
+
+  # Catálogo e mapa: por enquanto só C5 e C6 (consultas da identificação); o resto é da Fase 3.
   catalogo:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-catalogo:${TAG:-latest}
     pull_policy: always
+    environment:
+      DB_HOST: db
+      DB_PORTA: "5432"
+      DB_SENHA_CATALOGO: ${DB_SENHA_CATALOGO:?defina no .env}
+      INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${PORTA_CATALOGO:-8003}:8000"
 
@@ -82,6 +158,14 @@ services:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-mapa:${TAG:-latest}
     pull_policy: always
+    environment:
+      DB_HOST: db
+      DB_PORTA: "5432"
+      DB_SENHA_MAPA: ${DB_SENHA_MAPA:?defina no .env}
+      INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${PORTA_MAPA:-8004}:8000"
 

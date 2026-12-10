@@ -46,3 +46,40 @@ def conn():
         conexao.execute(f"SET search_path = {MODULO}, public")
         yield conexao
         conexao.rollback()
+
+
+TOKEN_TESTE = "token-interno-de-teste-com-mais-de-32-bytes"
+INTERNO = {"Authorization": f"Bearer {TOKEN_TESTE}"}
+
+
+@pytest.fixture
+def ambiente(monkeypatch):
+    """Ambiente da API: papel mapa_app com a senha do .env ou do CI e o token de teste."""
+    env = {**_ler_env(), **os.environ}
+    if not (env.get("MAPA_DATABASE_URL") or env.get("DB_SENHA_MAPA")):
+        pytest.fail("Defina DB_SENHA_MAPA (no .env ou no ambiente)")
+    for chave in ("DB_SENHA_MAPA", "DB_PORTA", "DB_HOST", "MAPA_DATABASE_URL"):
+        if env.get(chave):
+            monkeypatch.setenv(chave, env[chave])
+    monkeypatch.setenv("INTERNO_TOKEN", TOKEN_TESTE)
+
+    from flora_mapa import config
+
+    config.database_url.cache_clear()
+    yield
+    config.database_url.cache_clear()
+
+
+@pytest.fixture
+def cliente(ambiente):
+    from fastapi.testclient import TestClient
+
+    from flora_mapa.app import app
+
+    with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture
+def interno() -> dict[str, str]:
+    return dict(INTERNO)
