@@ -1,0 +1,310 @@
+{
+ "id": "foto-12",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "5108128e0571d0c42060aed9d0e06579"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "5108128e0571d0c42060aed9d0e06579",
+    "filename": "foto-12.jpg",
+    "organ": "flower",
+    "score": 0.87445
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Eriotheca pubescens (Mart. & Zucc.) Schott & Endl.",
+  "results": [
+   {
+    "score": 0.01538,
+    "species": {
+     "scientificNameWithoutAuthor": "Eriotheca pubescens",
+     "scientificNameAuthorship": "(Mart. & Zucc.) Schott & Endl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eriotheca",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eriotheca"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malvaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malvaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Eriotheca pubescens (Mart. & Zucc.) Schott & Endl."
+    },
+    "gbif": {
+     "id": "7296176"
+    },
+    "powo": {
+     "id": "559559-1"
+    }
+   },
+   {
+    "score": 0.01088,
+    "species": {
+     "scientificNameWithoutAuthor": "Pulsatilla alpina",
+     "scientificNameAuthorship": "(L.) Chaz.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pulsatilla",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pulsatilla"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Ranunculaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ranunculaceae"
+     },
+     "commonNames": [
+      "Alpine pasqueflower",
+      "Alpine anemone"
+     ],
+     "scientificName": "Pulsatilla alpina (L.) Chaz."
+    },
+    "gbif": null,
+    "powo": {
+     "id": "20009462-1"
+    }
+   },
+   {
+    "score": 0.01061,
+    "species": {
+     "scientificNameWithoutAuthor": "Stanhopea ecornuta",
+     "scientificNameAuthorship": "Lem.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Stanhopea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Stanhopea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Orchidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Orchidaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Stanhopea ecornuta Lem."
+    },
+    "gbif": {
+     "id": "2801658"
+    },
+    "powo": {
+     "id": "330617-2"
+    }
+   },
+   {
+    "score": 0.00958,
+    "species": {
+     "scientificNameWithoutAuthor": "Eschweilera ovata",
+     "scientificNameAuthorship": "(Cambess.) Mart. ex Miers",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eschweilera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eschweilera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Lecythidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lecythidaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Eschweilera ovata (Cambess.) Mart. ex Miers"
+    },
+    "gbif": {
+     "id": "3083384"
+    },
+    "powo": {
+     "id": "592619-1"
+    },
+    "iucn": {
+     "id": "149193762",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00919,
+    "species": {
+     "scientificNameWithoutAuthor": "Rosa xanthina",
+     "scientificNameAuthorship": "Lindl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Rosa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rosa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rosaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rosaceae"
+     },
+     "commonNames": [
+      "Yellow rose",
+      "Manchu rose",
+      "Father Hugo Rose"
+     ],
+     "scientificName": "Rosa xanthina Lindl."
+    },
+    "gbif": {
+     "id": "3002481"
+    },
+    "powo": {
+     "id": "734748-1"
+    }
+   },
+   {
+    "score": 0.0079,
+    "species": {
+     "scientificNameWithoutAuthor": "Bombax ceiba",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bombax",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bombax"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malvaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malvaceae"
+     },
+     "commonNames": [
+      "Red silk cottontree",
+      "Red silk cotton tree",
+      "Simal"
+     ],
+     "scientificName": "Bombax ceiba L."
+    },
+    "gbif": {
+     "id": "3152226"
+    },
+    "powo": {
+     "id": "559120-1"
+    },
+    "iucn": {
+     "id": "61781914",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00543,
+    "species": {
+     "scientificNameWithoutAuthor": "Eschweilera costaricensis",
+     "scientificNameAuthorship": "S.A.Mori",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eschweilera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eschweilera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Lecythidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lecythidaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Eschweilera costaricensis S.A.Mori"
+    },
+    "gbif": {
+     "id": "3083407"
+    },
+    "powo": {
+     "id": "276903-2"
+    },
+    "iucn": {
+     "id": "151362860",
+     "category": "NT"
+    }
+   },
+   {
+    "score": 0.00532,
+    "species": {
+     "scientificNameWithoutAuthor": "Dietes bicolor",
+     "scientificNameAuthorship": "(Steud.) Sweet ex Klatt",
+     "genus": {
+      "scientificNameWithoutAuthor": "Dietes",
+      "scientificNameAuthorship": "",
+      "scientificName": "Dietes"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Iridaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Iridaceae"
+     },
+     "commonNames": [
+      "African Iris",
+      "Fortnight Lily",
+      "Peacock Flower"
+     ],
+     "scientificName": "Dietes bicolor (Steud.) Sweet ex Klatt"
+    },
+    "gbif": {
+     "id": "2742454"
+    },
+    "powo": {
+     "id": "436864-1"
+    }
+   },
+   {
+    "score": 0.00525,
+    "species": {
+     "scientificNameWithoutAuthor": "Gardenia subacaulis",
+     "scientificNameAuthorship": "Stapf & Hutch.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Gardenia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Gardenia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Gardenia subacaulis Stapf & Hutch."
+    },
+    "gbif": {
+     "id": "5335150"
+    },
+    "powo": {
+     "id": "751276-1"
+    }
+   },
+   {
+    "score": 0.00498,
+    "species": {
+     "scientificNameWithoutAuthor": "Cymbidium devonianum",
+     "scientificNameAuthorship": "Paxton",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cymbidium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cymbidium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Orchidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Orchidaceae"
+     },
+     "commonNames": [
+      "Orchid"
+     ],
+     "scientificName": "Cymbidium devonianum Paxton"
+    },
+    "gbif": {
+     "id": "5305553"
+    },
+    "powo": {
+     "id": "624987-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 488
+ }
+}

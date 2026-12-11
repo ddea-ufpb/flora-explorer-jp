@@ -1,0 +1,334 @@
+{
+ "id": "foto-03",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "e8132bd254d08b2e57dfb87caf739302"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "e8132bd254d08b2e57dfb87caf739302",
+    "filename": "foto-03.jpg",
+    "organ": "flower",
+    "score": 0.85191
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Ipomoea imperati (Vahl) Griseb.",
+  "results": [
+   {
+    "score": 0.90704,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea imperati",
+     "scientificNameAuthorship": "(Vahl) Griseb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Beach morning glory",
+      "Fiddle leaf morning-glory",
+      "White flower beach"
+     ],
+     "scientificName": "Ipomoea imperati (Vahl) Griseb."
+    },
+    "gbif": {
+     "id": "2928596"
+    },
+    "powo": {
+     "id": "60442184-2"
+    }
+   },
+   {
+    "score": 0.00889,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea aquatica",
+     "scientificNameAuthorship": "Forssk.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Swamp morning glory",
+      "Water spinach",
+      "Chinese water spinach"
+     ],
+     "scientificName": "Ipomoea aquatica Forssk."
+    },
+    "gbif": {
+     "id": "2928525"
+    },
+    "powo": {
+     "id": "268410-1"
+    },
+    "iucn": {
+     "id": "168908",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00279,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea obscura",
+     "scientificNameAuthorship": "(L.) Ker Gawl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Obscure morning glory",
+      "Lesser Glory",
+      "Small white morning glory"
+     ],
+     "scientificName": "Ipomoea obscura (L.) Ker Gawl."
+    },
+    "gbif": {
+     "id": "2928565"
+    },
+    "powo": {
+     "id": "269406-1"
+    }
+   },
+   {
+    "score": 0.00234,
+    "species": {
+     "scientificNameWithoutAuthor": "Convolvulus arvensis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Convolvulus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Wild morning glory",
+      "Field bindweed",
+      "Small bindweed"
+     ],
+     "scientificName": "Convolvulus arvensis L."
+    },
+    "gbif": {
+     "id": "2928390"
+    },
+    "powo": {
+     "id": "265849-1"
+    }
+   },
+   {
+    "score": 0.00139,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea violacea",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Beach moonflower",
+      "Sea moonflower",
+      "Heavenlyblue morning glory"
+     ],
+     "scientificName": "Ipomoea violacea L."
+    },
+    "gbif": {
+     "id": "2928516"
+    },
+    "powo": {
+     "id": "270063-1"
+    }
+   },
+   {
+    "score": 0.00121,
+    "species": {
+     "scientificNameWithoutAuthor": "Calystegia sepium",
+     "scientificNameAuthorship": "(L.) R.Br.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calystegia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calystegia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Wild Morning glory",
+      "Hedge Bindweed",
+      "Greater Bindweed"
+     ],
+     "scientificName": "Calystegia sepium (L.) R.Br."
+    },
+    "gbif": {
+     "id": "2928441"
+    },
+    "powo": {
+     "id": "30033025-2"
+    },
+    "iucn": {
+     "id": "19224959",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00112,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea blepharophylla",
+     "scientificNameAuthorship": "Hallier f.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Ciliate Glory",
+      "Fringe Glory"
+     ],
+     "scientificName": "Ipomoea blepharophylla Hallier f."
+    },
+    "gbif": {
+     "id": "8014775"
+    },
+    "powo": {
+     "id": "268509-1"
+    }
+   },
+   {
+    "score": 0.00111,
+    "species": {
+     "scientificNameWithoutAuthor": "Operculina turpethum",
+     "scientificNameAuthorship": "(L.) Silva Manso",
+     "genus": {
+      "scientificNameWithoutAuthor": "Operculina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Operculina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Indian jalap",
+      "Transparent wood rose",
+      "Turpeth"
+     ],
+     "scientificName": "Operculina turpethum (L.) Silva Manso"
+    },
+    "gbif": {
+     "id": "5341747"
+    },
+    "powo": {
+     "id": "270819-1"
+    }
+   },
+   {
+    "score": 0.0011,
+    "species": {
+     "scientificNameWithoutAuthor": "Calystegia soldanella",
+     "scientificNameAuthorship": "(L.) Roem. & Schult.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calystegia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calystegia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Sea bindweed",
+      "Seashore false bindweed",
+      "Beach morning glory"
+     ],
+     "scientificName": "Calystegia soldanella (L.) Roem. & Schult."
+    },
+    "gbif": {
+     "id": "2928434"
+    },
+    "powo": {
+     "id": "265700-1"
+    }
+   },
+   {
+    "score": 0.00106,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea alba",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Tropical White Morning Glory",
+      "Moonflower",
+      "Moon flower"
+     ],
+     "scientificName": "Ipomoea alba L."
+    },
+    "gbif": {
+     "id": "2928631"
+    },
+    "powo": {
+     "id": "129128-2"
+    },
+    "iucn": {
+     "id": "126421388",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 499
+ }
+}

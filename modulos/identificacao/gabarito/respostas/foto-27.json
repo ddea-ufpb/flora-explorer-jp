@@ -1,0 +1,337 @@
+{
+ "id": "foto-27",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "bb2aa7761b229d4a513ae7bf46a6fbc7"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "bb2aa7761b229d4a513ae7bf46a6fbc7",
+    "filename": "foto-27.jpg",
+    "organ": "flower",
+    "score": 0.60547
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Ipomoea mauritiana Jacq.",
+  "results": [
+   {
+    "score": 0.19957,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea mauritiana",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Mauritanian convolvulus",
+      "Giant Potato",
+      "Natal Cotton Plant"
+     ],
+     "scientificName": "Ipomoea mauritiana Jacq."
+    },
+    "gbif": {
+     "id": "4927144"
+    },
+    "powo": {
+     "id": "269292-1"
+    }
+   },
+   {
+    "score": 0.11406,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea tiliacea",
+     "scientificNameAuthorship": "(Willd.) Choisy",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Bejuco de puerco",
+      "Wild potato",
+      "Wild Potato Vine"
+     ],
+     "scientificName": "Ipomoea tiliacea (Willd.) Choisy"
+    },
+    "gbif": {
+     "id": "2928552"
+    },
+    "powo": {
+     "id": "269949-1"
+    },
+    "iucn": {
+     "id": "20682086",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.05127,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea rubens",
+     "scientificNameAuthorship": "Choisy",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Water Morning glory"
+     ],
+     "scientificName": "Ipomoea rubens Choisy"
+    },
+    "gbif": {
+     "id": "4927157"
+    },
+    "powo": {
+     "id": "269697-1"
+    },
+    "iucn": {
+     "id": "140392190",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.04333,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea cairica",
+     "scientificNameAuthorship": "(L.) Sweet",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Cairo Morningglory",
+      "Mile a minute vine",
+      "Railway creeper"
+     ],
+     "scientificName": "Ipomoea cairica (L.) Sweet"
+    },
+    "gbif": {
+     "id": "2928531"
+    },
+    "powo": {
+     "id": "268564-1"
+    },
+    "iucn": {
+     "id": "19237651",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.03944,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea carnea",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Gloria de la manana",
+      "Morning glory",
+      "Bush Morning Glory"
+     ],
+     "scientificName": "Ipomoea carnea Jacq."
+    },
+    "gbif": {
+     "id": "2928590"
+    },
+    "powo": {
+     "id": "30299665-2"
+    }
+   },
+   {
+    "score": 0.02141,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea aquatica",
+     "scientificNameAuthorship": "Forssk.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Swamp morning glory",
+      "Water spinach",
+      "Chinese water spinach"
+     ],
+     "scientificName": "Ipomoea aquatica Forssk."
+    },
+    "gbif": {
+     "id": "2928525"
+    },
+    "powo": {
+     "id": "268410-1"
+    },
+    "iucn": {
+     "id": "168908",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01964,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea batatoides",
+     "scientificNameAuthorship": "Choisy",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ipomoea batatoides Choisy"
+    },
+    "gbif": {
+     "id": "7324062"
+    },
+    "powo": {
+     "id": "268480-1"
+    }
+   },
+   {
+    "score": 0.01927,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea philomega",
+     "scientificNameAuthorship": "(Vell.) House",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ipomoea philomega (Vell.) House"
+    },
+    "gbif": {
+     "id": "7926928"
+    },
+    "powo": {
+     "id": "129579-2"
+    }
+   },
+   {
+    "score": 0.01885,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea cordatotriloba",
+     "scientificNameAuthorship": "Dennst.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Tievine",
+      "Sharp pod Morning Glory",
+      "Cotton Morning Glory"
+     ],
+     "scientificName": "Ipomoea cordatotriloba Dennst."
+    },
+    "gbif": {
+     "id": "2928541"
+    },
+    "powo": {
+     "id": "30231094-2"
+    },
+    "iucn": {
+     "id": "20681691",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01838,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea sagittata",
+     "scientificNameAuthorship": "Poir.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Saltmarsh morning glory",
+      "Arrow leaved morning glory",
+      "Glade Morning Glory"
+     ],
+     "scientificName": "Ipomoea sagittata Poir."
+    },
+    "gbif": {
+     "id": "2928626"
+    },
+    "powo": {
+     "id": "269719-1"
+    },
+    "iucn": {
+     "id": "164179",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 474
+ }
+}

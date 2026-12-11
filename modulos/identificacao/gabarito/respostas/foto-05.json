@@ -1,0 +1,126 @@
+{
+ "id": "foto-05",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "9c21c4c5c542cd5e8b4c3cd4c536916a"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "9c21c4c5c542cd5e8b4c3cd4c536916a",
+    "filename": "foto-05.jpg",
+    "organ": "flower",
+    "score": 0.71475
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Canavalia rosea (Sw.) DC.",
+  "results": [
+   {
+    "score": 0.93973,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia rosea",
+     "scientificNameAuthorship": "(Sw.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Baybean",
+      "Bay bean",
+      "Beach bean"
+     ],
+     "scientificName": "Canavalia rosea (Sw.) DC."
+    },
+    "gbif": {
+     "id": "2962021"
+    },
+    "powo": {
+     "id": "30187778-2"
+    },
+    "iucn": {
+     "id": "65899681",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02176,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia lineata",
+     "scientificNameAuthorship": "(Thunb.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Asian beach jackbean"
+     ],
+     "scientificName": "Canavalia lineata (Thunb.) DC."
+    },
+    "gbif": {
+     "id": "2962029"
+    },
+    "powo": {
+     "id": "483666-1"
+    }
+   },
+   {
+    "score": 0.00889,
+    "species": {
+     "scientificNameWithoutAuthor": "Lathyrus japonicus",
+     "scientificNameAuthorship": "Willd.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Lathyrus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lathyrus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Beach pea",
+      "Sea pea",
+      "Sea vetchling"
+     ],
+     "scientificName": "Lathyrus japonicus Willd."
+    },
+    "gbif": {
+     "id": "5356714"
+    },
+    "powo": {
+     "id": "30381438-2"
+    },
+    "iucn": {
+     "id": "120074445",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 499
+ }
+}

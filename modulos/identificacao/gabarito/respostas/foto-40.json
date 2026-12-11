@@ -1,0 +1,327 @@
+{
+ "id": "foto-40",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "5b1e5ad4b3fd1954c1774821d828aa90"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "5b1e5ad4b3fd1954c1774821d828aa90",
+    "filename": "foto-40.jpg",
+    "organ": "habit",
+    "score": 0.6596
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Elaeis guineensis Jacq.",
+  "results": [
+   {
+    "score": 0.72949,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis guineensis",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "African oil palm",
+      "Oil palm",
+      "Macaw fat"
+     ],
+     "scientificName": "Elaeis guineensis Jacq."
+    },
+    "gbif": {
+     "id": "2731882"
+    },
+    "powo": {
+     "id": "666802-1"
+    },
+    "iucn": {
+     "id": "13416970",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01519,
+    "species": {
+     "scientificNameWithoutAuthor": "Acrocomia aculeata",
+     "scientificNameAuthorship": "(Jacq.) Lodd. ex R.Keith",
+     "genus": {
+      "scientificNameWithoutAuthor": "Acrocomia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Acrocomia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Corozo",
+      "Macaw palm",
+      "Mucaja acrocomia"
+     ],
+     "scientificName": "Acrocomia aculeata (Jacq.) Lodd. ex R.Keith"
+    },
+    "gbif": {
+     "id": "7413879"
+    },
+    "powo": {
+     "id": "663914-1"
+    },
+    "iucn": {
+     "id": "201622",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01248,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis oleifera",
+     "scientificNameAuthorship": "(Kunth) Cortés",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "American oil palm"
+     ],
+     "scientificName": "Elaeis oleifera (Kunth) Cortés"
+    },
+    "gbif": {
+     "id": "8791596"
+    },
+    "powo": {
+     "id": "88982-2"
+    }
+   },
+   {
+    "score": 0.00868,
+    "species": {
+     "scientificNameWithoutAuthor": "Syagrus romanzoffiana",
+     "scientificNameAuthorship": "(Cham.) Glassman",
+     "genus": {
+      "scientificNameWithoutAuthor": "Syagrus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Syagrus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Queen palm",
+      "Giriba palm",
+      "Cocos Palm"
+     ],
+     "scientificName": "Syagrus romanzoffiana (Cham.) Glassman"
+    },
+    "gbif": {
+     "id": "5293897"
+    },
+    "powo": {
+     "id": "246966-2"
+    },
+    "iucn": {
+     "id": "67557507",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00773,
+    "species": {
+     "scientificNameWithoutAuthor": "Ravenea robustior",
+     "scientificNameAuthorship": "Jum. & H.Perrier",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ravenea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ravenea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ravenea robustior Jum. & H.Perrier"
+    },
+    "gbif": {
+     "id": "2739041"
+    },
+    "powo": {
+     "id": "669551-1"
+    },
+    "iucn": {
+     "id": "38678",
+     "category": "NT"
+    }
+   },
+   {
+    "score": 0.00728,
+    "species": {
+     "scientificNameWithoutAuthor": "Attalea dubia",
+     "scientificNameAuthorship": "(Mart.) Burret",
+     "genus": {
+      "scientificNameWithoutAuthor": "Attalea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Attalea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Attalea dubia (Mart.) Burret"
+    },
+    "gbif": {
+     "id": "2732744"
+    },
+    "powo": {
+     "id": "26562-2"
+    }
+   },
+   {
+    "score": 0.00264,
+    "species": {
+     "scientificNameWithoutAuthor": "Roystonea oleracea",
+     "scientificNameAuthorship": "(Jacq.) O.F.Cook",
+     "genus": {
+      "scientificNameWithoutAuthor": "Roystonea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Roystonea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Caribbean royal palm",
+      "South American royal palm",
+      "Cabbage palm"
+     ],
+     "scientificName": "Roystonea oleracea (Jacq.) O.F.Cook"
+    },
+    "gbif": {
+     "id": "2733738"
+    },
+    "powo": {
+     "id": "222805-2"
+    }
+   },
+   {
+    "score": 0.00238,
+    "species": {
+     "scientificNameWithoutAuthor": "Ravenea madagascariensis",
+     "scientificNameAuthorship": "Becc.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ravenea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ravenea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ravenea madagascariensis Becc."
+    },
+    "gbif": {
+     "id": "2739050"
+    },
+    "powo": {
+     "id": "669549-1"
+    },
+    "iucn": {
+     "id": "38673",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00231,
+    "species": {
+     "scientificNameWithoutAuthor": "Welfia regia",
+     "scientificNameAuthorship": "H.Wendl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Welfia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Welfia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Amargo Palm"
+     ],
+     "scientificName": "Welfia regia H.Wendl."
+    },
+    "gbif": {
+     "id": "2738927"
+    },
+    "powo": {
+     "id": "670285-1"
+    }
+   },
+   {
+    "score": 0.00197,
+    "species": {
+     "scientificNameWithoutAuthor": "Astrocaryum chambira",
+     "scientificNameAuthorship": "Burret",
+     "genus": {
+      "scientificNameWithoutAuthor": "Astrocaryum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Astrocaryum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Astrocaryum chambira Burret"
+    },
+    "gbif": {
+     "id": "2738064"
+    },
+    "powo": {
+     "id": "25854-2"
+    },
+    "iucn": {
+     "id": "67531376",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 460
+ }
+}
