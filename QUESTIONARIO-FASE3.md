@@ -39,11 +39,11 @@ estava prevista para 10/12. Já está acertado:
 
 Se não, vale o plano B (notebook do Deivily)?
 
-**Resposta:** **[confirmar com Deivily]** Ainda não há confirmação registrada. Deivily preenche aqui
-os quatro itens (máquina, quem tem acesso, Docker, túnel HTTPS). Se até 12/12 o laboratório não
-estiver acertado nos quatro, vale o plano B: o notebook do Deivily, com Docker Compose e saída para a
-internet (túnel e Pl@ntNet). Nos dois casos, ensaiamos a demo completa na máquina escolhida até
-15/12, para sobrar tempo de trocar se algo falhar.
+**Resposta:** Não sei ainda: depende do professor, que não confirmou a máquina, o acesso, a instalação
+do Docker nem o túnel. Quem decide: o professor; Deivily acompanha e registra a resposta aqui. Prazo:
+12/12. Se até lá o laboratório não estiver acertado nos quatro itens, vale o plano B: o notebook do
+Deivily, com Docker Compose e saída para a internet (túnel e Pl@ntNet). Nos dois casos, ensaiamos a
+demo completa na máquina escolhida até 15/12, para sobrar tempo de trocar se algo falhar.
 
 **0.2** (grupo) O celular só usa câmera e GPS em HTTPS, então a demo passa por um túnel. Há um
 detalhe técnico: a foto que a PWA mostra vem do S3 por URL assinada, e a assinatura inclui o
@@ -53,7 +53,7 @@ endereço. Por isso o S3 também precisa de um endereço HTTPS, separado do app.
 (c) outro.
 *Sugestão:* (a). Se ninguém tiver domínio, digam e o plano propõe outra saída.
 
-**Resposta:** (c), sem precisar de domínio: a foto passa pela **mesma origem** do app. O cliente S3 da
+**Resposta:** Não temos domínio próprio, então (c), sem precisar de domínio: a foto passa pela **mesma origem** do app. O cliente S3 da
 captura assina em estilo de caminho (`<host>/<bucket>/<chave>`), então basta:
 - `S3_ENDPOINT_PUBLICO` apontar para o endereço HTTPS do túnel, o mesmo do app;
 - o nginx da PWA (4.2) encaminhar `/<bucket>/` ao SeaweedFS **preservando o cabeçalho `Host`**, para
@@ -63,8 +63,8 @@ Assim um endereço só basta, e serve tanto o túnel rápido do Cloudflare (`try
 sem domínio) quanto o ngrok grátis. O bucket continua privado (2.3): sem assinatura válida, o S3
 recusa. Limite: o endereço do túnel rápido muda a cada reinício, então `S3_ENDPOINT_PUBLICO` é
 ajustado no `.env` antes da demo. Se a assinatura não conferir atrás do proxy (testar no 03-03),
-caímos para (a) com dois túneis rápidos do Cloudflare, um para o app e outro para as fotos.
-**[confirmar: nenhum de nós tem domínio próprio?]**
+caímos para dois túneis rápidos do Cloudflare, um para o app e outro para as fotos, também sem
+domínio.
 
 **0.3** (Lucas) A conta do Pl@ntNet já existe? A chave precisa ir para:
 - o `.env` da máquina da demo;
@@ -75,9 +75,8 @@ grava as 40 respostas reais e escolhe o limiar (gasta 40 das 500 chamadas do dia
 quando? **A chave nunca vai para arquivo versionado: o repositório é público.**
 *Sugestão:* Lucas, até 12/12.
 
-**Resposta:** **[confirmar com Lucas: a conta já existe?]** Lucas, até 12/12:
-1. cria (ou confirma) a conta em my.plantnet.org e põe a chave no `.env` da máquina da demo e no
-   secret `PLANTNET_CHAVE` do GitHub;
+**Resposta:** A conta já existe (Lucas). Lucas, até 12/12:
+1. põe a chave no `.env` da máquina da demo e no secret `PLANTNET_CHAVE` do GitHub;
 2. roda `gravar_respostas.py` uma vez e, em seguida, `calibrar.py`;
 3. abre um PR com as 40 respostas gravadas e o limiar escolhido, pelo critério da 4.2 (menor limiar
    com precisão ≥ 90%).
@@ -267,18 +266,19 @@ haver coleta de campo (a própria resposta 2.5 reconhece). Como a demo mostra o 
 (c) as duas.
 *Sugestão:* (c). O script de (b) só roda com uma variável explícita e nunca em produção.
 
-**Resposta:** (c).
-- **Coleta de campo:** o k ≥ 3 exige 3 autores diferentes na mesma célula, e o grupo tem 2
-  integrantes. Cada saída precisa de pelo menos um terceiro adulto (o professor ou um colega), cada um
-  com o próprio celular. Proposta: 14/12, no Campus I da UFPB, com a meta de 3 células com ≥ 3
-  autores e cerca de 30 registros no total (gasta umas 30 das 500 chamadas do dia).
-  **[confirmar data, local e quem é o terceiro autor]**
+**Resposta:** (b), sem coleta de campo. O k ≥ 3 exige 3 autores diferentes na mesma célula, e o grupo
+tem só 2 integrantes, sem um terceiro autor disponível. Criar sessões extras para simular autores
+seria burlar o k (o limite já citado na 2.5), então a camada de usuários da demo vem do script:
 - **Script de carga:** só roda com `DEMO_CARGA_SINTETICA=1` e recusa rodar se `AMBIENTE=producao`.
   Ele usa os próprios contratos: envia E1 sintéticos ao `POST /eventos` do catálogo e do mapa, com um
   campo opcional `dados.sintetico: true` (campo novo e opcional não quebra o contrato, regra 7), e
   apaga mandando o E3 de cada registro. Não há caminho especial no código, e a tela mostra "inclui
   dados de demonstração" enquanto houver registro sintético.
-- Na demo ao vivo, `ATRASO_PUBLICACAO_H=0`, declarado na apresentação (2.5).
+- O script gera células com ≥ 3 autores sintéticos (para aparecerem) e algumas com 1 ou 2 (para
+  mostrar que o k as esconde).
+- Na demo ao vivo, com `ATRASO_PUBLICACAO_H=0` (2.5): os registros que fizermos entram no catálogo
+  pessoal na hora; no mapa, só aparecem se caírem numa célula que já tem ≥ 3 autores, contando os
+  sintéticos. A apresentação declara as duas coisas.
 
 **3.5** O seed não tem espécie `exotica_invasora` (resposta 6.3). Na Fase 3, a legenda do mapa e o
 filtro mostram três categorias (nativa, exótica, invasora) ou duas?
@@ -288,8 +288,8 @@ até quando?
 **Resposta:** Duas na Fase 3, sem fechar a porta: a API já devolve as três contagens (invasora = 0
 hoje), e a PWA só mostra "Exótica invasora" na legenda e no filtro quando houver alguma no catálogo.
 Enriquecimento: Lucas, dono do `especie_catalogo`, na Fase 4 se sobrar tempo, cruzando as 872
-espécies com a Base de Dados Nacional de Espécies Exóticas Invasoras (Instituto Hórus).
-**[confirmar a licença da fonte antes de usar]** Sem isso, fica como limite declarado na defesa.
+espécies com a Base de Dados Nacional de Espécies Exóticas Invasoras (Instituto Hórus), depois de
+conferir a licença da fonte. Sem isso, fica como limite declarado na defesa.
 
 ---
 
@@ -306,7 +306,7 @@ React (PROJECT.md).
 
 Alguém tem experiência ou preferência diferente?
 
-**Resposta:** De acordo. **[confirmar com Deivily se tem outra preferência]** Duas observações:
+**Resposta:** De acordo; Deivily já tinha concordado com essa stack. Duas observações:
 - versões fixadas no `package-lock.json`, com `npm ci` no CI;
 - um job `pwa` próprio no CI (lint, `tsc`, Vitest e build), exigido pelo `ci-ok`. O Playwright roda
   dentro do job `e2e`, que já sobe o Compose.
