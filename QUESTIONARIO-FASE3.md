@@ -75,15 +75,17 @@ grava as 40 respostas reais e escolhe o limiar (gasta 40 das 500 chamadas do dia
 quando? **A chave nunca vai para arquivo versionado: o repositório é público.**
 *Sugestão:* Lucas, até 12/12.
 
-**Resposta:** A conta já existe (Lucas). Lucas, até 12/12:
-1. põe a chave no `.env` da máquina da demo e no secret `PLANTNET_CHAVE` do GitHub;
-2. roda `gravar_respostas.py` uma vez e, em seguida, `calibrar.py`;
-3. abre um PR com as 40 respostas gravadas e o limiar escolhido, pelo critério da 4.2 (menor limiar
-   com precisão ≥ 90%).
+**Resposta:** Feito por Lucas em 11/12, com a conta que já existia:
+1. a chave está no `.env` local de Lucas e no secret `PLANTNET_CHAVE` do GitHub;
+2. `gravar_respostas.py` gravou as 40 respostas (todas com status 200), e nenhum arquivo contém a
+   chave;
+3. `calibrar.py` escolheu **0,75**, o menor limiar com precisão ≥ 90% (critério da 4.2): precisão de
+   94% e cobertura de 42%, contra 82% e 70% com 0,50. O grupo aprovou o valor.
 
-Antes do commit, conferir que nenhuma resposta gravada contém a chave (ela vai como parâmetro
-`api-key` na URL). A chave fica só no `.env`, fora do Git, e nos secrets. O CI continua sem depender
-dela (4.6).
+As respostas e o novo `LIMIAR` padrão estão no **PR #18**, com o CI verde, aguardando o merge do
+professor. A tabela completa e os limites da medição ficam em
+`modulos/identificacao/gabarito/respostas/README.md`. Falta só pôr a chave no `.env` da máquina da
+demo, quando ela for definida (0.1). O CI continua sem depender da chave (4.6).
 
 **0.4** (grupo) Os consumidores de E1 e E3 (captura, catálogo, mapa) podem receber um E1 atrasado
 depois do E3 do mesmo registro, porque a entrega não garante ordem. Proposta para o `CONTRATOS.md`:
