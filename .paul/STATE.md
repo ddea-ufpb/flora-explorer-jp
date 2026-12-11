@@ -11,7 +11,7 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; próxima: Phase 3 Catálogo + Mapa + PWA (fatia mínima)
+**Current focus:** v0.1 — Phase 2 completa; questionário da Fase 3 na main (PR #16), aguardando respostas
 
 ## Current Position
 
@@ -19,7 +19,7 @@ Milestone: v0.1 Initial Release
 Phase: 2 of 5 (Captura + Identificação) — Complete (4 of 4 plans)
 Plan: 02-04 complete (PR #15); next: Phase 3 (planejar 03-01)
 Status: Loop closed, phase complete, ready for next PLAN
-Last activity: 2026-12-10 — UNIFY 02-04 (.paul/phases/02-captura-identificacao/02-04-SUMMARY.md)
+Last activity: 2026-12-10 — QUESTIONARIO-FASE3.md mergeado (PR #16); sessão pausada
 
 Progress:
 - Milestone: [████░░░░░░] 40%
@@ -72,13 +72,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: UNIFY 02-04 complete, Phase 2 complete (PR #15 aguardando aprovação de merge)
-Next action: merge do PR #15 (com aprovação), depois /paul:plan para a Phase 3
-Resume file: .paul/phases/02-captura-identificacao/02-04-SUMMARY.md
+Stopped at: PR #15 e PR #16 (QUESTIONARIO-FASE3.md) mergeados; aguardando respostas dos alunos (prazo proposto 11/12, 12h)
+Next action: conferir respostas do QUESTIONARIO-FASE3.md na main, depois /paul:plan para a Phase 3 (03-01 catálogo)
+Resume file: .paul/HANDOFF-2026-12-10.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-02-04
-- Local: `docker compose up -d db s3 --wait`; `.env` com SESSAO_SEGREDO e S3_* gerados
+- Sem resposta até o prazo: planejar com as sugestões padrão do questionário
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores antes do pytest local
 Git strategy: branch + PR (main protegida)
