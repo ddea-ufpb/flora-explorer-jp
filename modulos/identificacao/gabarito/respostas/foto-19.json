@@ -1,0 +1,349 @@
+{
+ "id": "foto-19",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "eda8934aa699177d03aa68e302e35b03"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "eda8934aa699177d03aa68e302e35b03",
+    "filename": "foto-19.jpg",
+    "organ": "fruit",
+    "score": 0.64959
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Chrysobalanus icaco L.",
+  "results": [
+   {
+    "score": 0.04988,
+    "species": {
+     "scientificNameWithoutAuthor": "Chrysobalanus icaco",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Chrysobalanus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chrysobalanus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Chrysobalanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chrysobalanaceae"
+     },
+     "commonNames": [
+      "Coco plum",
+      "Cocoplum",
+      "Icaco"
+     ],
+     "scientificName": "Chrysobalanus icaco L."
+    },
+    "gbif": {
+     "id": "2985082"
+    },
+    "powo": {
+     "id": "722181-1"
+    },
+    "iucn": {
+     "id": "72231760",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0131,
+    "species": {
+     "scientificNameWithoutAuthor": "Carissa carandas",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Carissa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Carissa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Karanda",
+      "Bengal currants",
+      "Carandas plum"
+     ],
+     "scientificName": "Carissa carandas L."
+    },
+    "gbif": {
+     "id": "5414419"
+    },
+    "powo": {
+     "id": "77691-1"
+    },
+    "iucn": {
+     "id": "226776145",
+     "category": "DD"
+    }
+   },
+   {
+    "score": 0.01152,
+    "species": {
+     "scientificNameWithoutAuthor": "Syzygium baudouinii",
+     "scientificNameAuthorship": "(Brongn. & Gris) N.Snow, Byng & J.W.Dawson",
+     "genus": {
+      "scientificNameWithoutAuthor": "Syzygium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Syzygium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Myrtaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Myrtaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Syzygium baudouinii (Brongn. & Gris) N.Snow, Byng & J.W.Dawson"
+    },
+    "gbif": {
+     "id": "9261065"
+    },
+    "powo": {
+     "id": "77164636-1"
+    },
+    "iucn": {
+     "id": "181016015",
+     "category": "VU"
+    }
+   },
+   {
+    "score": 0.01116,
+    "species": {
+     "scientificNameWithoutAuthor": "Rhododendron ferrugineum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Rhododendron",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rhododendron"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Ericaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ericaceae"
+     },
+     "commonNames": [
+      "Alpine rose",
+      "Alpenrose",
+      "Rhododendron"
+     ],
+     "scientificName": "Rhododendron ferrugineum L."
+    },
+    "gbif": {
+     "id": "2883073"
+    },
+    "powo": {
+     "id": "332420-1"
+    },
+    "iucn": {
+     "id": "203007",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01102,
+    "species": {
+     "scientificNameWithoutAuthor": "Acokanthera oblongifolia",
+     "scientificNameAuthorship": "(Hochst.) Benth. & Hook.f. ex B.D.Jacks.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Acokanthera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Acokanthera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Wintersweet",
+      "Hottentot's poison",
+      "African wintersweet"
+     ],
+     "scientificName": "Acokanthera oblongifolia (Hochst.) Benth. & Hook.f. ex B.D.Jacks."
+    },
+    "gbif": {
+     "id": "7934175"
+    },
+    "powo": {
+     "id": "77164695-1"
+    },
+    "iucn": {
+     "id": "141549206",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00504,
+    "species": {
+     "scientificNameWithoutAuthor": "Lonicera periclymenum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Lonicera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lonicera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Caprifoliaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Caprifoliaceae"
+     },
+     "commonNames": [
+      "Honeysuckle",
+      "Woodbine",
+      "Common Honeysuckle"
+     ],
+     "scientificName": "Lonicera periclymenum L."
+    },
+    "gbif": {
+     "id": "5334277"
+    },
+    "powo": {
+     "id": "149006-1"
+    }
+   },
+   {
+    "score": 0.00457,
+    "species": {
+     "scientificNameWithoutAuthor": "Vaccinium macrocarpon",
+     "scientificNameAuthorship": "Aiton",
+     "genus": {
+      "scientificNameWithoutAuthor": "Vaccinium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vaccinium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Ericaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ericaceae"
+     },
+     "commonNames": [
+      "American cranberry",
+      "Cranberry",
+      "Large cranberry"
+     ],
+     "scientificName": "Vaccinium macrocarpon Aiton"
+    },
+    "gbif": {
+     "id": "2882841"
+    },
+    "powo": {
+     "id": "261912-2"
+    },
+    "iucn": {
+     "id": "64326218",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00391,
+    "species": {
+     "scientificNameWithoutAuthor": "Flacourtia indica",
+     "scientificNameAuthorship": "(Burm.f.) Merr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Flacourtia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Flacourtia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Salicaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Salicaceae"
+     },
+     "commonNames": [
+      "Governor's Plum",
+      "Madagascar plum",
+      "Batoko plum"
+     ],
+     "scientificName": "Flacourtia indica (Burm.f.) Merr."
+    },
+    "gbif": {
+     "id": "5331162"
+    },
+    "powo": {
+     "id": "365348-1"
+    },
+    "iucn": {
+     "id": "146188176",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0037,
+    "species": {
+     "scientificNameWithoutAuthor": "Malpighia emarginata",
+     "scientificNameAuthorship": "DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Malpighia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malpighia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malpighiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malpighiaceae"
+     },
+     "commonNames": [
+      "Barbados cherry",
+      "West Indian cherry",
+      "Acerola"
+     ],
+     "scientificName": "Malpighia emarginata DC."
+    },
+    "gbif": {
+     "id": "5421427"
+    },
+    "powo": {
+     "id": "323670-2"
+    },
+    "iucn": {
+     "id": "131036532",
+     "category": "DD"
+    }
+   },
+   {
+    "score": 0.00341,
+    "species": {
+     "scientificNameWithoutAuthor": "Psidium cattleyanum",
+     "scientificNameAuthorship": "Sabine",
+     "genus": {
+      "scientificNameWithoutAuthor": "Psidium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Psidium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Myrtaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Myrtaceae"
+     },
+     "commonNames": [
+      "Strawberry guava",
+      "Cherry guava",
+      "Red guava"
+     ],
+     "scientificName": "Psidium cattleyanum Sabine"
+    },
+    "gbif": null,
+    "powo": {
+     "id": "600760-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 483
+ }
+}

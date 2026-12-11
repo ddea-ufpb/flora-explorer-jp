@@ -1,0 +1,66 @@
+{
+ "id": "foto-17",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "c717364910c827f5467de3e4f6163671"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "c717364910c827f5467de3e4f6163671",
+    "filename": "foto-17.jpg",
+    "organ": "fruit",
+    "score": 0.94359
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Bixa orellana L.",
+  "results": [
+   {
+    "score": 0.99652,
+    "species": {
+     "scientificNameWithoutAuthor": "Bixa orellana",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bixa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bixa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Bixaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bixaceae"
+     },
+     "commonNames": [
+      "Lipsticktree",
+      "Annatto",
+      "Lipstick tree"
+     ],
+     "scientificName": "Bixa orellana L."
+    },
+    "gbif": {
+     "id": "2874863"
+    },
+    "powo": {
+     "id": "33335-2"
+    },
+    "iucn": {
+     "id": "61986316",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 483
+ }
+}

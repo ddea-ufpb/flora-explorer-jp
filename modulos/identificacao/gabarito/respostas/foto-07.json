@@ -1,0 +1,124 @@
+{
+ "id": "foto-07",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "d0725105d4f1cf1d6e210ce3e198fc92"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "d0725105d4f1cf1d6e210ce3e198fc92",
+    "filename": "foto-07.jpg",
+    "organ": "flower",
+    "score": 0.91644
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Turnera subulata Sm.",
+  "results": [
+   {
+    "score": 0.91731,
+    "species": {
+     "scientificNameWithoutAuthor": "Turnera subulata",
+     "scientificNameAuthorship": "Sm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Turnera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Turnera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Passifloraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Passifloraceae"
+     },
+     "commonNames": [
+      "White Alder",
+      "Politician's Flower",
+      "Cuban Buttercup"
+     ],
+     "scientificName": "Turnera subulata Sm."
+    },
+    "gbif": {
+     "id": "4161154"
+    },
+    "powo": {
+     "id": "836689-1"
+    }
+   },
+   {
+    "score": 0.00948,
+    "species": {
+     "scientificNameWithoutAuthor": "Turnera ulmifolia",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Turnera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Turnera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Passifloraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Passifloraceae"
+     },
+     "commonNames": [
+      "Ramgoat dashalong",
+      "Yellow alder",
+      "West Indian holly"
+     ],
+     "scientificName": "Turnera ulmifolia L."
+    },
+    "gbif": {
+     "id": "2874852"
+    },
+    "powo": {
+     "id": "836702-1"
+    },
+    "iucn": {
+     "id": "131292920",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00145,
+    "species": {
+     "scientificNameWithoutAuthor": "Hibiscus trionum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hibiscus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hibiscus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malvaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malvaceae"
+     },
+     "commonNames": [
+      "Flower of-an-hour",
+      "Venice mallow",
+      "Bladder ketmia"
+     ],
+     "scientificName": "Hibiscus trionum L."
+    },
+    "gbif": {
+     "id": "3152560"
+    },
+    "powo": {
+     "id": "122028-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 492
+ }
+}

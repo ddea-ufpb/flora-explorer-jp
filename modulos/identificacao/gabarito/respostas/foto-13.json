@@ -1,0 +1,253 @@
+{
+ "id": "foto-13",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "f4e02671a6057b94c10368e4e18444d4"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "f4e02671a6057b94c10368e4e18444d4",
+    "filename": "foto-13.jpg",
+    "organ": "flower",
+    "score": 0.88646
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Heliotropium indicum L.",
+  "results": [
+   {
+    "score": 0.74721,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium indicum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Indian heliotrope",
+      "Turnsole",
+      "Indian Turnsole"
+     ],
+     "scientificName": "Heliotropium indicum L."
+    },
+    "gbif": {
+     "id": "2925788"
+    },
+    "powo": {
+     "id": "116938-1"
+    }
+   },
+   {
+    "score": 0.13201,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium elongatum",
+     "scientificNameAuthorship": "(Lehm.) Gürke",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Heliotropium elongatum (Lehm.) Gürke"
+    },
+    "gbif": {
+     "id": "7295355"
+    },
+    "powo": {
+     "id": "1003225-1"
+    }
+   },
+   {
+    "score": 0.00998,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium amplexicaule",
+     "scientificNameAuthorship": "Vahl",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Clasping heliotrope",
+      "Summer heliotrope",
+      "Blue heliotrope"
+     ],
+     "scientificName": "Heliotropium amplexicaule Vahl"
+    },
+    "gbif": {
+     "id": "2925790"
+    },
+    "powo": {
+     "id": "116657-1"
+    }
+   },
+   {
+    "score": 0.0094,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium nicotianifolium",
+     "scientificNameAuthorship": "Poir.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Heliotropium nicotianifolium Poir."
+    },
+    "gbif": {
+     "id": "4063649"
+    },
+    "powo": {
+     "id": "117069-1"
+    }
+   },
+   {
+    "score": 0.00181,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium arborescens",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Garden heliotrope",
+      "Cherry pie",
+      "Heliotrope"
+     ],
+     "scientificName": "Heliotropium arborescens L."
+    },
+    "gbif": {
+     "id": "2925807"
+    },
+    "powo": {
+     "id": "116670-1"
+    }
+   },
+   {
+    "score": 0.00151,
+    "species": {
+     "scientificNameWithoutAuthor": "Lantana montevidensis",
+     "scientificNameAuthorship": "(Spreng.) Briq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Lantana",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lantana"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Verbenaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Verbenaceae"
+     },
+     "commonNames": [
+      "Trailing shrubverbena",
+      "Creeping lantana",
+      "Trailing lantana"
+     ],
+     "scientificName": "Lantana montevidensis (Spreng.) Briq."
+    },
+    "gbif": {
+     "id": "2925314"
+    },
+    "powo": {
+     "id": "135260-2"
+    }
+   },
+   {
+    "score": 0.00125,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium angiospermum",
+     "scientificNameAuthorship": "Murray",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Scorpion's Tail",
+      "Eye Bright",
+      "Scorpiontail String of-Stars"
+     ],
+     "scientificName": "Heliotropium angiospermum Murray"
+    },
+    "gbif": {
+     "id": "2925809"
+    },
+    "powo": {
+     "id": "116662-1"
+    }
+   },
+   {
+    "score": 0.00109,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium sinuatum",
+     "scientificNameAuthorship": "(Miers) I.M.Johnst.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Heliotropium sinuatum (Miers) I.M.Johnst."
+    },
+    "gbif": {
+     "id": "4061759"
+    },
+    "powo": {
+     "id": "119886-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 488
+ }
+}

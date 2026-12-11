@@ -1,0 +1,321 @@
+{
+ "id": "foto-20",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "f2466181fe2aa088e2c50d41d9319c0e"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "f2466181fe2aa088e2c50d41d9319c0e",
+    "filename": "foto-20.jpg",
+    "organ": "flower",
+    "score": 0.35872
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Commelina erecta L.",
+  "results": [
+   {
+    "score": 0.75846,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina erecta",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Blue Commelina",
+      "Whitemouth dayflower",
+      "Erect dayflower"
+     ],
+     "scientificName": "Commelina erecta L."
+    },
+    "gbif": {
+     "id": "2764389"
+    },
+    "powo": {
+     "id": "172048-1"
+    },
+    "iucn": {
+     "id": "176972",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.12165,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina diffusa",
+     "scientificNameAuthorship": "Burm.f.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Climbing dayflower",
+      "Spreading dayflower",
+      "French weed"
+     ],
+     "scientificName": "Commelina diffusa Burm.f."
+    },
+    "gbif": {
+     "id": "2764202"
+    },
+    "powo": {
+     "id": "172020-1"
+    },
+    "iucn": {
+     "id": "177028",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02302,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina benghalensis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Jio",
+      "Wandering Jew",
+      "Benghal dayflower"
+     ],
+     "scientificName": "Commelina benghalensis L."
+    },
+    "gbif": {
+     "id": "2763941"
+    },
+    "powo": {
+     "id": "332090-2"
+    },
+    "iucn": {
+     "id": "177240",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01763,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina communis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Dayflower",
+      "Asiatic dayflower",
+      "Common dayflower"
+     ],
+     "scientificName": "Commelina communis L."
+    },
+    "gbif": {
+     "id": "2764179"
+    },
+    "powo": {
+     "id": "319150-2"
+    }
+   },
+   {
+    "score": 0.00864,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina obliqua",
+     "scientificNameAuthorship": "Vahl",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Commelina obliqua Vahl"
+    },
+    "gbif": {
+     "id": "2764337"
+    },
+    "powo": {
+     "id": "63900-2"
+    }
+   },
+   {
+    "score": 0.00817,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina virginica",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Virginia Dayflower",
+      "Funchweed",
+      "Virginian dayflower"
+     ],
+     "scientificName": "Commelina virginica L."
+    },
+    "gbif": {
+     "id": "2764028"
+    },
+    "powo": {
+     "id": "172418-1"
+    }
+   },
+   {
+    "score": 0.00769,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina ensifolia",
+     "scientificNameAuthorship": "R.Br.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Commelina ensifolia R.Br."
+    },
+    "gbif": {
+     "id": "2764056"
+    },
+    "powo": {
+     "id": "172044-1"
+    }
+   },
+   {
+    "score": 0.00484,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina foliacea",
+     "scientificNameAuthorship": "Chiov.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Commelina foliacea Chiov."
+    },
+    "gbif": {
+     "id": "2764350"
+    },
+    "powo": {
+     "id": "172063-1"
+    }
+   },
+   {
+    "score": 0.00335,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina latifolia",
+     "scientificNameAuthorship": "Hochst. ex A.Rich.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Enkaiteteiyiai in Masai"
+     ],
+     "scientificName": "Commelina latifolia Hochst. ex A.Rich."
+    },
+    "gbif": {
+     "id": "2764087"
+    },
+    "powo": {
+     "id": "172152-1"
+    }
+   },
+   {
+    "score": 0.00214,
+    "species": {
+     "scientificNameWithoutAuthor": "Commelina forskaolii",
+     "scientificNameAuthorship": "Vahl",
+     "genus": {
+      "scientificNameWithoutAuthor": "Commelina",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelina"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Commelinaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Commelinaceae"
+     },
+     "commonNames": [
+      "Rat's ear",
+      "Blue wandering jew",
+      "Day flower"
+     ],
+     "scientificName": "Commelina forskaolii Vahl"
+    },
+    "gbif": {
+     "id": "4270425"
+    },
+    "powo": {
+     "id": "172066-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 483
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "id": "foto-29",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "263a0cd58d2ff0801d244eac2521d755"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "263a0cd58d2ff0801d244eac2521d755",
+    "filename": "foto-29.jpg",
+    "organ": "flower",
+    "score": 0.78486
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Momordica charantia L.",
+  "results": [
+   {
+    "score": 0.6541,
+    "species": {
+     "scientificNameWithoutAuthor": "Momordica charantia",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Momordica",
+      "scientificNameAuthorship": "",
+      "scientificName": "Momordica"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Bitter gourd",
+      "Bitter melon",
+      "Balsampear"
+     ],
+     "scientificName": "Momordica charantia L."
+    },
+    "gbif": {
+     "id": "2874581"
+    },
+    "powo": {
+     "id": "293413-1"
+    }
+   },
+   {
+    "score": 0.05288,
+    "species": {
+     "scientificNameWithoutAuthor": "Cucumis melo",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cucumis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucumis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Cantaloupe",
+      "Melon",
+      "Muskmelon"
+     ],
+     "scientificName": "Cucumis melo L."
+    },
+    "gbif": {
+     "id": "2874570"
+    },
+    "powo": {
+     "id": "292238-1"
+    }
+   },
+   {
+    "score": 0.01798,
+    "species": {
+     "scientificNameWithoutAuthor": "Momordica balsamina",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Momordica",
+      "scientificNameAuthorship": "",
+      "scientificName": "Momordica"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Southern balsampear",
+      "Balsam apple",
+      "African Cucumber"
+     ],
+     "scientificName": "Momordica balsamina L."
+    },
+    "gbif": {
+     "id": "2874582"
+    },
+    "powo": {
+     "id": "293397-1"
+    }
+   },
+   {
+    "score": 0.0148,
+    "species": {
+     "scientificNameWithoutAuthor": "Luffa aegyptiaca",
+     "scientificNameAuthorship": "Mill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Luffa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Luffa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Sponge gourd",
+      "Loofah",
+      "Plant sponge"
+     ],
+     "scientificName": "Luffa aegyptiaca Mill."
+    },
+    "gbif": {
+     "id": "2874599"
+    },
+    "powo": {
+     "id": "293060-1"
+    }
+   },
+   {
+    "score": 0.01172,
+    "species": {
+     "scientificNameWithoutAuthor": "Cucumis sativus",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cucumis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucumis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Cucumber",
+      "Garden cucumber",
+      "Gherkin"
+     ],
+     "scientificName": "Cucumis sativus L."
+    },
+    "gbif": {
+     "id": "2874569"
+    },
+    "powo": {
+     "id": "292296-1"
+    }
+   },
+   {
+    "score": 0.00813,
+    "species": {
+     "scientificNameWithoutAuthor": "Luffa operculata",
+     "scientificNameAuthorship": "(L.) Cogn.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Luffa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Luffa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Luffa",
+      "Ball Luffa",
+      "Sponge cucumber"
+     ],
+     "scientificName": "Luffa operculata (L.) Cogn."
+    },
+    "gbif": {
+     "id": "2874603"
+    },
+    "powo": {
+     "id": "293097-1"
+    }
+   },
+   {
+    "score": 0.0068,
+    "species": {
+     "scientificNameWithoutAuthor": "Papaver cambricum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Papaver",
+      "scientificNameAuthorship": "",
+      "scientificName": "Papaver"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Papaveraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Papaveraceae"
+     },
+     "commonNames": [
+      "Welsh Poppy",
+      "Poppy"
+     ],
+     "scientificName": "Papaver cambricum L."
+    },
+    "gbif": {
+     "id": "3602683"
+    },
+    "powo": {
+     "id": "673433-1"
+    }
+   },
+   {
+    "score": 0.00454,
+    "species": {
+     "scientificNameWithoutAuthor": "Luffa acutangula",
+     "scientificNameAuthorship": "(L.) Roxb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Luffa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Luffa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Sinkwa towelsponge",
+      "Chinese okra",
+      "Ridged gourd"
+     ],
+     "scientificName": "Luffa acutangula (L.) Roxb."
+    },
+    "gbif": {
+     "id": "2874601"
+    },
+    "powo": {
+     "id": "105280-3"
+    }
+   },
+   {
+    "score": 0.00418,
+    "species": {
+     "scientificNameWithoutAuthor": "Momordica dioica",
+     "scientificNameAuthorship": "Roxb. ex Willd.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Momordica",
+      "scientificNameAuthorship": "",
+      "scientificName": "Momordica"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cucurbitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cucurbitaceae"
+     },
+     "commonNames": [
+      "Spine gourd",
+      "Teasle Gourd",
+      "Balsampear"
+     ],
+     "scientificName": "Momordica dioica Roxb. ex Willd."
+    },
+    "gbif": {
+     "id": "2874579"
+    },
+    "powo": {
+     "id": "293438-1"
+    }
+   },
+   {
+    "score": 0.00357,
+    "species": {
+     "scientificNameWithoutAuthor": "Stylophorum diphyllum",
+     "scientificNameAuthorship": "(Michx.) Nutt.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Stylophorum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Stylophorum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Papaveraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Papaveraceae"
+     },
+     "commonNames": [
+      "Celandine poppy",
+      "Wood poppy",
+      "Mock poppy"
+     ],
+     "scientificName": "Stylophorum diphyllum (Michx.) Nutt."
+    },
+    "gbif": {
+     "id": "2888466"
+    },
+    "powo": {
+     "id": "674012-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 471
+ }
+}

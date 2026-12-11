@@ -1,0 +1,303 @@
+{
+ "id": "foto-37",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "b501d942ddf2fb1683cb6ed37ab50d14"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "b501d942ddf2fb1683cb6ed37ab50d14",
+    "filename": "foto-37.jpg",
+    "organ": "flower",
+    "score": 0.73073
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Palicourea colorata (Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr.",
+  "results": [
+   {
+    "score": 0.52022,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea colorata",
+     "scientificNameAuthorship": "(Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea colorata (Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr."
+    },
+    "gbif": {
+     "id": "10544040"
+    },
+    "powo": {
+     "id": "77161054-1"
+    }
+   },
+   {
+    "score": 0.03277,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea tonduzii",
+     "scientificNameAuthorship": "(K.Krause) A.C.Berger",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea tonduzii (K.Krause) A.C.Berger"
+    },
+    "gbif": {
+     "id": "9391884"
+    },
+    "powo": {
+     "id": "77162934-1"
+    }
+   },
+   {
+    "score": 0.01385,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea chiriquiensis",
+     "scientificNameAuthorship": "(Standl.) Borhidi",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea chiriquiensis (Standl.) Borhidi"
+    },
+    "gbif": {
+     "id": "11102693"
+    },
+    "powo": {
+     "id": "77161804-1"
+    }
+   },
+   {
+    "score": 0.00837,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea bracteocardia",
+     "scientificNameAuthorship": "(DC.) Delprete & J.H.Kirkbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea bracteocardia (DC.) Delprete & J.H.Kirkbr."
+    },
+    "gbif": {
+     "id": "9237911"
+    },
+    "powo": {
+     "id": "60473604-2"
+    }
+   },
+   {
+    "score": 0.00763,
+    "species": {
+     "scientificNameWithoutAuthor": "Hoffmannia congesta",
+     "scientificNameAuthorship": "(Oerst.) Dwyer",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hoffmannia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hoffmannia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Hoffmannia congesta (Oerst.) Dwyer"
+    },
+    "gbif": {
+     "id": "5335458"
+    },
+    "powo": {
+     "id": "975249-1"
+    }
+   },
+   {
+    "score": 0.00518,
+    "species": {
+     "scientificNameWithoutAuthor": "Elleanthus capitatus",
+     "scientificNameAuthorship": "(Poepp. & Endl.) Rchb.f.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elleanthus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elleanthus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Orchidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Orchidaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Elleanthus capitatus (Poepp. & Endl.) Rchb.f."
+    },
+    "gbif": {
+     "id": "2839376"
+    },
+    "powo": {
+     "id": "630717-1"
+    }
+   },
+   {
+    "score": 0.0023,
+    "species": {
+     "scientificNameWithoutAuthor": "Zingiber spectabile",
+     "scientificNameAuthorship": "Griff.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Zingiber",
+      "scientificNameAuthorship": "",
+      "scientificName": "Zingiber"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Zingiberaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Zingiberaceae"
+     },
+     "commonNames": [
+      "Beehive ginger",
+      "Pinecone ginger",
+      "Gingerwort"
+     ],
+     "scientificName": "Zingiber spectabile Griff."
+    },
+    "gbif": {
+     "id": "2757200"
+    },
+    "powo": {
+     "id": "798388-1"
+    },
+    "iucn": {
+     "id": "117469019",
+     "category": "DD"
+    }
+   },
+   {
+    "score": 0.00203,
+    "species": {
+     "scientificNameWithoutAuthor": "Paeonia officinalis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Paeonia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Paeonia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Paeoniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Paeoniaceae"
+     },
+     "commonNames": [
+      "Common peony",
+      "Garden peony",
+      "Cottage peony"
+     ],
+     "scientificName": "Paeonia officinalis L."
+    },
+    "gbif": {
+     "id": "3083488"
+    },
+    "powo": {
+     "id": "711836-1"
+    },
+    "iucn": {
+     "id": "162001",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00199,
+    "species": {
+     "scientificNameWithoutAuthor": "Phytolacca bogotensis",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Phytolacca",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phytolacca"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Phytolaccaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phytolaccaceae"
+     },
+     "commonNames": [
+      "Southern pokeweed",
+      "Andean Pokeweed",
+      "Pokeweed"
+     ],
+     "scientificName": "Phytolacca bogotensis Kunth"
+    },
+    "gbif": {
+     "id": "3084020"
+    },
+    "powo": {
+     "id": "323291-2"
+    }
+   },
+   {
+    "score": 0.00188,
+    "species": {
+     "scientificNameWithoutAuthor": "Trichodrymonia macrophylla",
+     "scientificNameAuthorship": "(Wiehler) M.M.Mora & J.L.Clark",
+     "genus": {
+      "scientificNameWithoutAuthor": "Trichodrymonia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Trichodrymonia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Gesneriaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Gesneriaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Trichodrymonia macrophylla (Wiehler) M.M.Mora & J.L.Clark"
+    },
+    "gbif": {
+     "id": "10685706"
+    },
+    "powo": {
+     "id": "77155064-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 465
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "id": "foto-38",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "dab781e4767c7a81112a3de515ab47f8"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "dab781e4767c7a81112a3de515ab47f8",
+    "filename": "foto-38.jpg",
+    "organ": "flower",
+    "score": 0.49003
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Palicourea colorata (Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr.",
+  "results": [
+   {
+    "score": 0.74229,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea colorata",
+     "scientificNameAuthorship": "(Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea colorata (Hoffmanns. ex Willd.) Delprete & J.H.Kirkbr."
+    },
+    "gbif": {
+     "id": "10544040"
+    },
+    "powo": {
+     "id": "77161054-1"
+    }
+   },
+   {
+    "score": 0.07045,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea bracteocardia",
+     "scientificNameAuthorship": "(DC.) Delprete & J.H.Kirkbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea bracteocardia (DC.) Delprete & J.H.Kirkbr."
+    },
+    "gbif": {
+     "id": "9237911"
+    },
+    "powo": {
+     "id": "60473604-2"
+    }
+   },
+   {
+    "score": 0.0141,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea tonduzii",
+     "scientificNameAuthorship": "(K.Krause) A.C.Berger",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea tonduzii (K.Krause) A.C.Berger"
+    },
+    "gbif": {
+     "id": "9391884"
+    },
+    "powo": {
+     "id": "77162934-1"
+    }
+   },
+   {
+    "score": 0.0056,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea ruelliifolia",
+     "scientificNameAuthorship": "(Cham. & Schltdl.) Borhidi",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea ruelliifolia (Cham. & Schltdl.) Borhidi"
+    },
+    "gbif": {
+     "id": "10968316"
+    },
+    "powo": {
+     "id": "77161940-1"
+    }
+   },
+   {
+    "score": 0.00235,
+    "species": {
+     "scientificNameWithoutAuthor": "Psychotria urbaniana",
+     "scientificNameAuthorship": "Steyerm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Psychotria",
+      "scientificNameAuthorship": "",
+      "scientificName": "Psychotria"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Psychotria urbaniana Steyerm."
+    },
+    "gbif": {
+     "id": "2923052"
+    },
+    "powo": {
+     "id": "296842-2"
+    },
+    "iucn": {
+     "id": "84940029",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00192,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea tomentosa",
+     "scientificNameAuthorship": "(Aubl.) Borhidi",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [
+      "Sore mouth bush",
+      "Hot lips",
+      "Girlfriends Lips"
+     ],
+     "scientificName": "Palicourea tomentosa (Aubl.) Borhidi"
+    },
+    "gbif": {
+     "id": "7866160"
+    },
+    "powo": {
+     "id": "77115635-1"
+    }
+   },
+   {
+    "score": 0.00161,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea pilosa",
+     "scientificNameAuthorship": "(Ruiz & Pav.) Borhidi",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea pilosa (Ruiz & Pav.) Borhidi"
+    },
+    "gbif": {
+     "id": "10958035"
+    },
+    "powo": {
+     "id": "77161826-1"
+    },
+    "iucn": {
+     "id": "151960853",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00103,
+    "species": {
+     "scientificNameWithoutAuthor": "Palicourea dichotoma",
+     "scientificNameAuthorship": "(Rudge) Delprete & J.H.Kirkbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Palicourea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Palicourea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Palicourea dichotoma (Rudge) Delprete & J.H.Kirkbr."
+    },
+    "gbif": {
+     "id": "9989240"
+    },
+    "powo": {
+     "id": "77161060-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 465
+ }
+}

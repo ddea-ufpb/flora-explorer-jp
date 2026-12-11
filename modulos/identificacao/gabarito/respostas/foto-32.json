@@ -1,0 +1,182 @@
+{
+ "id": "foto-32",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "3f67ed14b6cb0f75a25615c79023f273"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "3f67ed14b6cb0f75a25615c79023f273",
+    "filename": "foto-32.jpg",
+    "organ": "leaf",
+    "score": 0.78006
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Ricinus communis L.",
+  "results": [
+   {
+    "score": 0.89561,
+    "species": {
+     "scientificNameWithoutAuthor": "Ricinus communis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ricinus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ricinus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Euphorbiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Euphorbiaceae"
+     },
+     "commonNames": [
+      "Castor oil-plant",
+      "Castor bean",
+      "Castorbean"
+     ],
+     "scientificName": "Ricinus communis L."
+    },
+    "gbif": {
+     "id": "5380041"
+    },
+    "powo": {
+     "id": "355498-1"
+    }
+   },
+   {
+    "score": 0.0015,
+    "species": {
+     "scientificNameWithoutAuthor": "Tetrapanax papyrifer",
+     "scientificNameAuthorship": "(Hook.) K.Koch",
+     "genus": {
+      "scientificNameWithoutAuthor": "Tetrapanax",
+      "scientificNameAuthorship": "",
+      "scientificName": "Tetrapanax"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Araliaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Araliaceae"
+     },
+     "commonNames": [
+      "Rice paper plant",
+      "Rice Paper Tree",
+      "Chinese rice paper plant"
+     ],
+     "scientificName": "Tetrapanax papyrifer (Hook.) K.Koch"
+    },
+    "gbif": {
+     "id": "3035275"
+    },
+    "powo": {
+     "id": "86417-3"
+    },
+    "iucn": {
+     "id": "147626842",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0012,
+    "species": {
+     "scientificNameWithoutAuthor": "Macaranga triloba",
+     "scientificNameAuthorship": "(Thunb.) Müll.Arg.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Macaranga",
+      "scientificNameAuthorship": "",
+      "scientificName": "Macaranga"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Euphorbiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Euphorbiaceae"
+     },
+     "commonNames": [
+      "Common mahang"
+     ],
+     "scientificName": "Macaranga triloba (Thunb.) Müll.Arg."
+    },
+    "gbif": {
+     "id": "3074333"
+    },
+    "powo": {
+     "id": "351400-1"
+    },
+    "iucn": {
+     "id": "198208790",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00112,
+    "species": {
+     "scientificNameWithoutAuthor": "Cnidoscolus urens",
+     "scientificNameAuthorship": "(L.) Janti",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cnidoscolus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cnidoscolus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Euphorbiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Euphorbiaceae"
+     },
+     "commonNames": [
+      "Cnidoscolus",
+      "Spurge nettle",
+      "Tropical bull nettle"
+     ],
+     "scientificName": "Cnidoscolus urens (L.) Janti"
+    },
+    "gbif": null,
+    "powo": {
+     "id": "61899-2"
+    }
+   },
+   {
+    "score": 0.00109,
+    "species": {
+     "scientificNameWithoutAuthor": "Dombeya condensata",
+     "scientificNameAuthorship": "Hochr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Dombeya",
+      "scientificNameAuthorship": "",
+      "scientificName": "Dombeya"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malvaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malvaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Dombeya condensata Hochr."
+    },
+    "gbif": {
+     "id": "8286827"
+    },
+    "powo": {
+     "id": "822976-1"
+    },
+    "iucn": {
+     "id": "137609595",
+     "category": "DD"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 470
+ }
+}

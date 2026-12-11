@@ -1,0 +1,99 @@
+{
+ "id": "foto-33",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "48e3c079e9d819fa4123cc4a7dba4e83"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "48e3c079e9d819fa4123cc4a7dba4e83",
+    "filename": "foto-33.jpg",
+    "organ": "flower",
+    "score": 0.72556
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Spathodea campanulata P.Beauv.",
+  "results": [
+   {
+    "score": 0.9923,
+    "species": {
+     "scientificNameWithoutAuthor": "Spathodea campanulata",
+     "scientificNameAuthorship": "P.Beauv.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Spathodea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Spathodea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Bignoniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bignoniaceae"
+     },
+     "commonNames": [
+      "African Tulip Tree",
+      "Fountain tree",
+      "Fireball"
+     ],
+     "scientificName": "Spathodea campanulata P.Beauv."
+    },
+    "gbif": {
+     "id": "3172574"
+    },
+    "powo": {
+     "id": "110661-1"
+    },
+    "iucn": {
+     "id": "49196213",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00201,
+    "species": {
+     "scientificNameWithoutAuthor": "Kigelia africana",
+     "scientificNameAuthorship": "(Lam.) Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Kigelia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Kigelia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Bignoniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bignoniaceae"
+     },
+     "commonNames": [
+      "Sausage Tree",
+      "Sausagetree",
+      "German Sausage Tree"
+     ],
+     "scientificName": "Kigelia africana (Lam.) Benth."
+    },
+    "gbif": {
+     "id": "3172561"
+    },
+    "powo": {
+     "id": "109874-1"
+    },
+    "iucn": {
+     "id": "61986013",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 468
+ }
+}

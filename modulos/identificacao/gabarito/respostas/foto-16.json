@@ -1,0 +1,317 @@
+{
+ "id": "foto-16",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "8c78e12981242934ced5a71cee117210"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "8c78e12981242934ced5a71cee117210",
+    "filename": "foto-16.jpg",
+    "organ": "habit",
+    "score": 0.75984
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Bambusa vulgaris Schrad. ex J.C.Wendl.",
+  "results": [
+   {
+    "score": 0.56261,
+    "species": {
+     "scientificNameWithoutAuthor": "Bambusa vulgaris",
+     "scientificNameAuthorship": "Schrad. ex J.C.Wendl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bambusa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bambusa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Common bamboo",
+      "Golden bamboo",
+      "Wamin Bamboo"
+     ],
+     "scientificName": "Bambusa vulgaris Schrad. ex J.C.Wendl."
+    },
+    "gbif": {
+     "id": "7661971"
+    },
+    "powo": {
+     "id": "392574-1"
+    }
+   },
+   {
+    "score": 0.02404,
+    "species": {
+     "scientificNameWithoutAuthor": "Chusquea quila",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Chusquea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chusquea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Quila"
+     ],
+     "scientificName": "Chusquea quila Kunth"
+    },
+    "gbif": {
+     "id": "4130378"
+    },
+    "powo": {
+     "id": "316755-2"
+    }
+   },
+   {
+    "score": 0.02069,
+    "species": {
+     "scientificNameWithoutAuthor": "Bambusa spinosa",
+     "scientificNameAuthorship": "Roxb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bambusa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bambusa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Giant thorny bamboo",
+      "Indian thorny bamboo",
+      "Thorny bamboo"
+     ],
+     "scientificName": "Bambusa spinosa Roxb."
+    },
+    "gbif": {
+     "id": "7370875"
+    },
+    "powo": {
+     "id": "1043127-2"
+    }
+   },
+   {
+    "score": 0.01607,
+    "species": {
+     "scientificNameWithoutAuthor": "Bambusa multiplex",
+     "scientificNameAuthorship": "(Lour.) Raeusch. ex Schult.f.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bambusa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bambusa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Hedge Bamboo",
+      "Chinese goddess bamboo",
+      "Oriental hedge bamboo"
+     ],
+     "scientificName": "Bambusa multiplex (Lour.) Raeusch. ex Schult.f."
+    },
+    "gbif": {
+     "id": "2705757"
+    },
+    "powo": {
+     "id": "1097548-2"
+    }
+   },
+   {
+    "score": 0.01605,
+    "species": {
+     "scientificNameWithoutAuthor": "Guadua paniculata",
+     "scientificNameAuthorship": "Munro",
+     "genus": {
+      "scientificNameWithoutAuthor": "Guadua",
+      "scientificNameAuthorship": "",
+      "scientificName": "Guadua"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Guadua paniculata Munro"
+    },
+    "gbif": {
+     "id": "4154735"
+    },
+    "powo": {
+     "id": "113758-2"
+    },
+    "iucn": {
+     "id": "158457383",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01247,
+    "species": {
+     "scientificNameWithoutAuthor": "Thyrsostachys oliveri",
+     "scientificNameAuthorship": "Gamble",
+     "genus": {
+      "scientificNameWithoutAuthor": "Thyrsostachys",
+      "scientificNameAuthorship": "",
+      "scientificName": "Thyrsostachys"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Thyrsostachys oliveri Gamble"
+    },
+    "gbif": {
+     "id": "4124861"
+    },
+    "powo": {
+     "id": "424270-1"
+    }
+   },
+   {
+    "score": 0.01151,
+    "species": {
+     "scientificNameWithoutAuthor": "Dendrocalamus giganteus",
+     "scientificNameAuthorship": "Munro",
+     "genus": {
+      "scientificNameWithoutAuthor": "Dendrocalamus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Dendrocalamus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Giant bamboo"
+     ],
+     "scientificName": "Dendrocalamus giganteus Munro"
+    },
+    "gbif": {
+     "id": "4145704"
+    },
+    "powo": {
+     "id": "397880-1"
+    },
+    "iucn": {
+     "id": "44393532",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01121,
+    "species": {
+     "scientificNameWithoutAuthor": "Arundinaria gigantea",
+     "scientificNameAuthorship": "(Walter) Muhl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Arundinaria",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arundinaria"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Giant cane",
+      "River cane",
+      "Switch cane"
+     ],
+     "scientificName": "Arundinaria gigantea (Walter) Muhl."
+    },
+    "gbif": {
+     "id": "2705964"
+    },
+    "powo": {
+     "id": "1126471-2"
+    }
+   },
+   {
+    "score": 0.011,
+    "species": {
+     "scientificNameWithoutAuthor": "Oldeania alpina",
+     "scientificNameAuthorship": "(K.Schum.) Stapleton",
+     "genus": {
+      "scientificNameWithoutAuthor": "Oldeania",
+      "scientificNameAuthorship": "",
+      "scientificName": "Oldeania"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "African alpine bamboo"
+     ],
+     "scientificName": "Oldeania alpina (K.Schum.) Stapleton"
+    },
+    "gbif": {
+     "id": "9550588"
+    },
+    "powo": {
+     "id": "77131105-1"
+    }
+   },
+   {
+    "score": 0.01018,
+    "species": {
+     "scientificNameWithoutAuthor": "Guadua angustifolia",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Guadua",
+      "scientificNameAuthorship": "",
+      "scientificName": "Guadua"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Poaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Poaceae"
+     },
+     "commonNames": [
+      "Colombian giant thorny",
+      "Colombian timber bamboo",
+      "Colombian thorny bamboo"
+     ],
+     "scientificName": "Guadua angustifolia Kunth"
+    },
+    "gbif": {
+     "id": "4155017"
+    },
+    "powo": {
+     "id": "1074014-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 484
+ }
+}

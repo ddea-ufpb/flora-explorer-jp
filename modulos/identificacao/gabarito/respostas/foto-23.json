@@ -1,0 +1,153 @@
+{
+ "id": "foto-23",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "29ed9206a46f8d8e72a7a522a4d0111e"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "29ed9206a46f8d8e72a7a522a4d0111e",
+    "filename": "foto-23.jpg",
+    "organ": "flower",
+    "score": 0.69931
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Bowdichia virgilioides Kunth",
+  "results": [
+   {
+    "score": 0.76152,
+    "species": {
+     "scientificNameWithoutAuthor": "Bowdichia virgilioides",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bowdichia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bowdichia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Bowdichia virgilioides Kunth"
+    },
+    "gbif": {
+     "id": "2975476"
+    },
+    "powo": {
+     "id": "482144-1"
+    },
+    "iucn": {
+     "id": "62021373",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00322,
+    "species": {
+     "scientificNameWithoutAuthor": "Pulmonaria angustifolia",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pulmonaria",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pulmonaria"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Blue cowslip",
+      "Narrow leaved lungwort",
+      "Cowslip lungwort"
+     ],
+     "scientificName": "Pulmonaria angustifolia L."
+    },
+    "gbif": {
+     "id": "5660569"
+    },
+    "powo": {
+     "id": "120344-1"
+    }
+   },
+   {
+    "score": 0.00282,
+    "species": {
+     "scientificNameWithoutAuthor": "Ormosia coccinea",
+     "scientificNameAuthorship": "(Aubl.) Jacks.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ormosia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ormosia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ormosia coccinea (Aubl.) Jacks."
+    },
+    "gbif": {
+     "id": "5355587"
+    },
+    "powo": {
+     "id": "510682-1"
+    },
+    "iucn": {
+     "id": "62026741",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.001,
+    "species": {
+     "scientificNameWithoutAuthor": "Jacaranda mimosifolia",
+     "scientificNameAuthorship": "D.Don",
+     "genus": {
+      "scientificNameWithoutAuthor": "Jacaranda",
+      "scientificNameAuthorship": "",
+      "scientificName": "Jacaranda"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Bignoniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bignoniaceae"
+     },
+     "commonNames": [
+      "Jacaranda",
+      "Fern Tree",
+      "Green ebony"
+     ],
+     "scientificName": "Jacaranda mimosifolia D.Don"
+    },
+    "gbif": {
+     "id": "3172499"
+    },
+    "powo": {
+     "id": "130936-2"
+    },
+    "iucn": {
+     "id": "32027",
+     "category": "VU"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 477
+ }
+}

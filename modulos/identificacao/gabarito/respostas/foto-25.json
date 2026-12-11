@@ -1,0 +1,345 @@
+{
+ "id": "foto-25",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "58548cef8f5af1ab5a48df67d216c186"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "58548cef8f5af1ab5a48df67d216c186",
+    "filename": "foto-25.jpg",
+    "organ": "flower",
+    "score": 0.92584
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Tipuana tipu (Benth.) Kuntze",
+  "results": [
+   {
+    "score": 0.04791,
+    "species": {
+     "scientificNameWithoutAuthor": "Tipuana tipu",
+     "scientificNameAuthorship": "(Benth.) Kuntze",
+     "genus": {
+      "scientificNameWithoutAuthor": "Tipuana",
+      "scientificNameAuthorship": "",
+      "scientificName": "Tipuana"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Tiputree",
+      "Rosewood",
+      "Pride of Bolivia"
+     ],
+     "scientificName": "Tipuana tipu (Benth.) Kuntze"
+    },
+    "gbif": {
+     "id": "5352512"
+    },
+    "powo": {
+     "id": "254607-2"
+    },
+    "iucn": {
+     "id": "62028299",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02584,
+    "species": {
+     "scientificNameWithoutAuthor": "Sesbania punicea",
+     "scientificNameAuthorship": "(Cav.) Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Sesbania",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sesbania"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Rattlebox",
+      "Red sesbania",
+      "False Poinciana"
+     ],
+     "scientificName": "Sesbania punicea (Cav.) Benth."
+    },
+    "gbif": {
+     "id": "2970728"
+    },
+    "powo": {
+     "id": "518525-1"
+    },
+    "iucn": {
+     "id": "144292947",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01847,
+    "species": {
+     "scientificNameWithoutAuthor": "Colutea orientalis",
+     "scientificNameAuthorship": "Mill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Colutea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Colutea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Blood spotted Bladder Senna",
+      "Oriental bladder senna",
+      "Paupers shoes"
+     ],
+     "scientificName": "Colutea orientalis Mill."
+    },
+    "gbif": {
+     "id": "2956442"
+    },
+    "powo": {
+     "id": "60452621-2"
+    }
+   },
+   {
+    "score": 0.00498,
+    "species": {
+     "scientificNameWithoutAuthor": "Plectrocarpa arborea",
+     "scientificNameAuthorship": "(Jacq.) Christenh. & Byng",
+     "genus": {
+      "scientificNameWithoutAuthor": "Plectrocarpa",
+      "scientificNameAuthorship": "",
+      "scientificName": "Plectrocarpa"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Zygophyllaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Zygophyllaceae"
+     },
+     "commonNames": [
+      "Vera wood",
+      "Maracaibo lignum vitae",
+      "Bulnesia"
+     ],
+     "scientificName": "Plectrocarpa arborea (Jacq.) Christenh. & Byng"
+    },
+    "gbif": {
+     "id": "9772970"
+    },
+    "powo": {
+     "id": "77184861-1"
+    },
+    "iucn": {
+     "id": "61968113",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00476,
+    "species": {
+     "scientificNameWithoutAuthor": "Senna multiglandulosa",
+     "scientificNameAuthorship": "(Jacq.) H.S.Irwin & Barneby",
+     "genus": {
+      "scientificNameWithoutAuthor": "Senna",
+      "scientificNameAuthorship": "",
+      "scientificName": "Senna"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Glandular Senna",
+      "Buttercup Bush",
+      "Downy senna"
+     ],
+     "scientificName": "Senna multiglandulosa (Jacq.) H.S.Irwin & Barneby"
+    },
+    "gbif": {
+     "id": "2957656"
+    },
+    "powo": {
+     "id": "234543-2"
+    },
+    "iucn": {
+     "id": "144283749",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00348,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia quimilo",
+     "scientificNameAuthorship": "K.Schum.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Quimilo"
+     ],
+     "scientificName": "Opuntia quimilo K.Schum."
+    },
+    "gbif": {
+     "id": "5625297"
+    },
+    "powo": {
+     "id": "136960-1"
+    },
+    "iucn": {
+     "id": "152688",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00337,
+    "species": {
+     "scientificNameWithoutAuthor": "Impatiens capensis",
+     "scientificNameAuthorship": "Meerb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Impatiens",
+      "scientificNameAuthorship": "",
+      "scientificName": "Impatiens"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Balsaminaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Balsaminaceae"
+     },
+     "commonNames": [
+      "Jewelweed",
+      "Touch me-not",
+      "Orange balsam"
+     ],
+     "scientificName": "Impatiens capensis Meerb."
+    },
+    "gbif": {
+     "id": "2891774"
+    },
+    "powo": {
+     "id": "30008241-2"
+    },
+    "iucn": {
+     "id": "64314821",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00337,
+    "species": {
+     "scientificNameWithoutAuthor": "Smithia blanda",
+     "scientificNameAuthorship": "Wall. ex Wight & Arn.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Smithia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Smithia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Smithia blanda Wall. ex Wight & Arn."
+    },
+    "gbif": {
+     "id": "7414920"
+    },
+    "powo": {
+     "id": "518634-1"
+    },
+    "iucn": {
+     "id": "175219",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00313,
+    "species": {
+     "scientificNameWithoutAuthor": "Aeschynomene elaphroxylon",
+     "scientificNameAuthorship": "(Guill. & Perr.) Taub.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Aeschynomene",
+      "scientificNameAuthorship": "",
+      "scientificName": "Aeschynomene"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Ambatch",
+      "Ambach",
+      "Balsa wood tree"
+     ],
+     "scientificName": "Aeschynomene elaphroxylon (Guill. & Perr.) Taub."
+    },
+    "gbif": {
+     "id": "2949161"
+    },
+    "powo": {
+     "id": "472713-1"
+    },
+    "iucn": {
+     "id": "97043787",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00273,
+    "species": {
+     "scientificNameWithoutAuthor": "Chadsia coluteifolia",
+     "scientificNameAuthorship": "Baill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Chadsia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chadsia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Chadsia coluteifolia Baill."
+    },
+    "gbif": {
+     "id": "2939917"
+    },
+    "powo": {
+     "id": "485698-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 479
+ }
+}
