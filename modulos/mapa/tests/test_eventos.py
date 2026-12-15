@@ -31,6 +31,13 @@ def test_repetido_reidentificado_e_antigo(mapa) -> None:
     assert linhas(mapa, registro) == [("identificado", 414)]
 
 
+@pytest.mark.parametrize("data", ["1970-01-01T00:00:00+00:00", "0001-01-03T00:00:00+00:00"])
+def test_relogio_zerado_no_celular_nao_prende_o_evento(mapa, data) -> None:
+    registro = mapa.e1(mapa.celula(), capturado_em=data)
+    mapa.aplicar()
+    assert linhas(mapa, registro) == [("identificado", 1613)]
+
+
 def test_rejeitado_e_ignorado(mapa) -> None:
     registro = mapa.e1(mapa.celula(), especie=None, resultado="rejeitado", motivo="falha")
     mapa.aplicar()

@@ -49,6 +49,13 @@ def test_mesmo_evento_de_novo_nao_muda_nada(catalogo, autor) -> None:
     assert lista(catalogo.meu(autor)) == [(1613, 1)]
 
 
+@pytest.mark.parametrize("data", ["1970-01-01T00:00:00+00:00", "0001-01-03T00:00:00+00:00"])
+def test_relogio_zerado_no_celular_nao_prende_o_evento(catalogo, autor, data) -> None:
+    assert catalogo.e1(uuid.uuid4(), autor, capturado_em=quando(data)).status_code == 202
+    catalogo.processar()
+    assert quando(catalogo.meu(autor)["especies"][0]["primeira_descoberta_em"]) == quando(data)
+
+
 def test_reidentificacao_troca_a_especie(catalogo, autor) -> None:
     registro = uuid.uuid4()
     catalogo.e1(registro, autor, 1613, ocorrido_em=AGORA)

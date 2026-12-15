@@ -102,6 +102,17 @@ def test_filtro_muda_as_contagens_mas_nao_o_k(mapa, especies) -> None:
     assert mapa.ver(celula, especie_id=414) is None
 
 
+def test_aviso_de_sintetico_nao_depende_do_filtro(mapa, especies) -> None:
+    celula = mapa.celula()
+    mapa.e1(celula, especie=NATIVA)
+    mapa.e1(celula, especie=EXOTICA, sintetico=True)
+    mapa.e1(celula, especie=EXOTICA, sintetico=True)
+    mapa.aplicar()
+    corpo = mapa.cliente.get("/mapa/celulas", params={"origem": "nativa"}).json()
+    assert celula in {f["id"] for f in corpo["features"]}
+    assert corpo["inclui_sinteticos"] is True
+
+
 def test_especie_fora_da_copia_vai_para_sem_origem(mapa) -> None:
     celula = mapa.celula()
     for _ in range(3):

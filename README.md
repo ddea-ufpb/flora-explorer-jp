@@ -178,6 +178,19 @@ Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
 Para usar o Pl@ntNet real, defina `PLANTNET_URL=https://my-api.plantnet.org` e `PLANTNET_CHAVE`
 no `.env` (nunca em arquivo versionado). Cada foto gasta uma chamada da cota de 500 por dia.
 
+**Dados de demonstração.** O mapa só mostra células com 3 ou mais autores. Para a demo, um script
+manda registros sintéticos, marcados como tal, ao catálogo e ao mapa, e depois os apaga:
+
+```bash
+DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py
+DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py --apagar
+```
+
+Uma rodada apagada não volta: para carregar de novo, use outro `--rodada`.
+
+**Desempenho.** Primeira medição com Locust: [catálogo](modulos/catalogo/carga/BASELINE.md) e
+[mapa](modulos/mapa/carga/BASELINE.md).
+
 ### API da captura (Fase 2)
 
 Primeira API com regra de negócio. Contratos C1, C2, C3 e E1 de [`CONTRATOS.md`](CONTRATOS.md):

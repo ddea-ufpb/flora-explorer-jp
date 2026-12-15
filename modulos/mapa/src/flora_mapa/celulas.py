@@ -40,7 +40,7 @@ celula AS MATERIALIZED (
   FROM (SELECT DISTINCT celula_publica FROM linha) c
 )
 SELECT l.celula_publica, ST_AsGeoJSON(c.poligono, 6)::json AS geometria,
-  l.especie_id, l.nome, l.origem, l.sem_especie, l.registros, l.sintetico
+  l.especie_id, l.nome, l.origem, l.sem_especie, l.registros
 FROM linha l JOIN celula c USING (celula_publica)
 WHERE (%(bbox)s::float8[] IS NULL OR ST_Intersects(c.poligono, ST_MakeEnvelope(
   (%(bbox)s::float8[])[1], (%(bbox)s::float8[])[2],
@@ -56,7 +56,7 @@ AND (%(especie)s::int IS NULL OR {coluna} = %(especie)s)
 _SQL_EXPLORADORES = _SQL.format(
     linhas="""
 SELECT a.celula_publica, nullif(a.especie_id, 0) AS especie_id, e.nome_cientifico AS nome,
-  e.origem, a.especie_id = 0 AS sem_especie, a.registros, a.sintetico
+  e.origem, a.especie_id = 0 AS sem_especie, a.registros
 FROM agregado_celula a LEFT JOIN especie e ON e.id = a.especie_id
 WHERE """
     + _FILTRO.format(coluna="a.especie_id")
@@ -67,7 +67,7 @@ _SQL_REFERENCIA = _SQL.format(
     linhas="""
 SELECT o.celula_publica, o.especie_catalogo_id AS especie_id,
   coalesce(e.nome_cientifico, min(o.binomio)) AS nome, e.origem, false AS sem_especie,
-  count(*)::int AS registros, false AS sintetico
+  count(*)::int AS registros
 FROM ocorrencia_referencia o LEFT JOIN especie e ON e.id = o.especie_catalogo_id
 WHERE """
     + _FILTRO.format(coluna="o.especie_catalogo_id")
@@ -135,12 +135,18 @@ def _camada(sql: str, bbox: str | None, origem: str | None, especie_id: int | No
         _feicao(celula, list(grupo))
         for celula, grupo in groupby(linhas, key=lambda linha: linha["celula_publica"])
     ]
-    return feicoes, any(linha["sintetico"] for linha in linhas)
+    return feicoes
 
 
 @router.get("/celulas")
 def celulas(bbox: Bbox = None, origem: Origem = None, especie_id: EspecieId = None) -> JSONResponse:
-    feicoes, sintetico = _camada(_SQL_EXPLORADORES, bbox, origem, especie_id)
+    feicoes = _camada(_SQL_EXPLORADORES, bbox, origem, especie_id)
+    # Do agregado inteiro, e não do que o filtro deixou: um autor sintético escondido pelo filtro
+    # ainda pode ser o que fez a célula passar no k.
+    with banco.pool().connection() as conn:
+        sintetico = conn.execute(
+            "SELECT EXISTS (SELECT 1 FROM agregado_celula WHERE sintetico)"
+        ).fetchone()[0]
     return JSONResponse(
         {
             "type": "FeatureCollection",
@@ -156,7 +162,7 @@ def celulas(bbox: Bbox = None, origem: Origem = None, especie_id: EspecieId = No
 def referencia(
     bbox: Bbox = None, origem: Origem = None, especie_id: EspecieId = None
 ) -> JSONResponse:
-    feicoes, _ = _camada(_SQL_REFERENCIA, bbox, origem, especie_id)
+    feicoes = _camada(_SQL_REFERENCIA, bbox, origem, especie_id)
     return JSONResponse(
         {"type": "FeatureCollection", "atribuicao": ATRIBUICAO, "features": feicoes},
         headers={"Cache-Control": "public, max-age=3600"},
