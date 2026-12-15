@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
 
 import { useRascunho } from '../captura/rascunho'
 import { useAnunciar } from '../componentes/Anuncio'
 import { Faixa, Tela } from '../componentes/Tela'
 import { useUrlDaFoto } from '../componentes/useUrlDaFoto'
-import { ESPERA_GPS_MS, PRECISAO_AVISO_M } from '../config'
+import { ESPERA_GPS_MS, LEITURA_DEPOIS_MS, PRECISAO_AVISO_M } from '../config'
 import { FilaCheia, guardar } from '../fila/fila'
 import { enviarAgora } from '../fila/useFila'
 
@@ -20,6 +20,7 @@ export function Confirmacao() {
   const [erro, setErro] = useState<string>()
   const [busca, setBusca] = useState(0)
   const [demorou, setDemorou] = useState(false)
+  const [venceu, setVenceu] = useState(false)
   const { leitura, estadoGps, ultimaPrecisao, ligarGps } = r
 
   useEffect(() => {
@@ -27,6 +28,15 @@ export function Confirmacao() {
     const relogio = window.setTimeout(() => setDemorou(true), ESPERA_GPS_MS)
     return () => window.clearTimeout(relogio)
   }, [leitura, busca])
+
+  useEffect(() => {
+    if (leitura || r.disparo === undefined) return
+    const relogio = window.setTimeout(
+      () => setVenceu(true),
+      Math.max(0, r.disparo + LEITURA_DEPOIS_MS - Date.now()),
+    )
+    return () => window.clearTimeout(relogio)
+  }, [leitura, r.disparo])
 
   if (!r.foto || r.disparo === undefined) {
     return guardando ? null : <Navigate to="/camera" replace />
@@ -114,7 +124,7 @@ export function Confirmacao() {
           <p>Posição aproximada. Se puder, fique ao lado da planta antes de confirmar.</p>
         </Faixa>
       )}
-      {!leitura && estadoGps === 'negado' && (
+      {!leitura && !venceu && estadoGps === 'negado' && (
         <Faixa>
           <p>
             O app está sem acesso à localização, e ela é necessária para registrar onde a planta vive.
@@ -126,7 +136,15 @@ export function Confirmacao() {
           </button>
         </Faixa>
       )}
-      {!leitura && estadoGps !== 'negado' && (demorou || estadoGps === 'falhou') && (
+      {!leitura && venceu && (
+        <Faixa>
+          <p>Já faz tempo que você tirou a foto, e a posição de agora pode ser de outro lugar.</p>
+          <Link className="botao discreto" to="/camera" onClick={r.descartar}>
+            Tirar outra foto
+          </Link>
+        </Faixa>
+      )}
+      {!leitura && !venceu && estadoGps !== 'negado' && (demorou || estadoGps === 'falhou') && (
         <Faixa>
           <p>Não achamos sinal de GPS. Tente perto de uma área aberta.</p>
           <button type="button" className="botao discreto" onClick={buscarDeNovo}>

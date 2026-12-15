@@ -87,6 +87,8 @@ def conferir_proxy(base: str, foto_url: str, registro_id: str, sessao: dict[str,
         ("GET", alvo[:-4] + ("0000" if alvo[-4:] != "0000" else "1111")),  # assinatura alterada
         ("GET", f"/{bucket}/brutas/{registro_id}?{query}"),
         ("GET", f"/{bucket}/?{query}"),
+        # O nginx valida o caminho resolvido, mas repassa o original: quem barra é a assinatura.
+        ("GET", f"/{bucket}/brutas/x/../..{caminho.removeprefix(f'/{bucket}')}?{query}"),
         ("PUT", alvo),
         ("DELETE", alvo),
         ("GET", f"/api/captura/{interna}"),

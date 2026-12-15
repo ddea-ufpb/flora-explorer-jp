@@ -46,7 +46,7 @@ export function useRede(): boolean {
 export function useEnvioAutomatico(): void {
   const relogio = useRef<number>(undefined)
 
-  const tentar = useCallback(async function tentar(forcar = false) {
+  const tentar = useCallback(async function tentar(forcar: boolean | 'rede' = false) {
     window.clearTimeout(relogio.current)
     if (!navigator.onLine) return
     const proxima = await enviarFila({ forcar }).catch(() => Date.now() + 30_000)
@@ -57,18 +57,19 @@ export function useEnvioAutomatico(): void {
   }, [])
 
   useEffect(() => {
-    const naRede = () => void tentar(true)
+    const naRede = () => void tentar('rede')
+    const pedido = () => void tentar(true)
     const aoVoltar = () => {
       if (!document.hidden) void tentar()
     }
     void tentar()
     window.addEventListener('online', naRede)
-    window.addEventListener('flora:enviar', naRede)
+    window.addEventListener('flora:enviar', pedido)
     document.addEventListener('visibilitychange', aoVoltar)
     return () => {
       window.clearTimeout(relogio.current)
       window.removeEventListener('online', naRede)
-      window.removeEventListener('flora:enviar', naRede)
+      window.removeEventListener('flora:enviar', pedido)
       document.removeEventListener('visibilitychange', aoVoltar)
     }
   }, [tentar])

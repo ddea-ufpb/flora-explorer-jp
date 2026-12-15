@@ -18,7 +18,8 @@ export default defineConfig({
     hasTouch: true,
     locale: 'pt-BR',
     timezoneId: 'America/Fortaleza',
-    geolocation: { latitude: -7.1195, longitude: -34.8631, accuracy: 12 },
+    // Longe do ponto do infra/e2e/fluxo.py, que conta os autores da célula dele no mapa.
+    geolocation: { latitude: -7.137, longitude: -34.846, accuracy: 12 },
     permissions: ['camera', 'geolocation'],
     // O Chromium completo: o headless-shell não tem a tela de permissão, e a câmera sempre falha nele.
     channel: 'chromium',

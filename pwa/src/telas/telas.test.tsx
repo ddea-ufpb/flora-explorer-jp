@@ -161,6 +161,60 @@ test('apagar pede confirmação, chama o DELETE e tira da lista', async () => {
   expect(await (await banco()).getAll('capturas')).toHaveLength(0)
 })
 
+test.each([
+  ['vencida', { expira_em: '2020-01-01T00:00:00Z' }],
+  ['de outro autor', { autor_id: 'outro' }],
+])('sessão %s não apaga o resultado guardado nem diz que o registro sumiu', async (_, mudanca) => {
+  await comEnviada({
+    autor_id: sessao().autor_id,
+    resumo: { resultado: 'identificado', nome_popular: 'ipê-roxo', nome_cientifico: 'H. i.' },
+  })
+  await (await banco()).put('chaves', { ...sessao(), ...mudanca }, 'sessao')
+  abrir(`/registros/${ID}`)
+  expect(await screen.findByText(/venceu, depois de 30 dias/)).toBeVisible()
+  expect(screen.getByRole('heading', { name: 'Ipê-roxo' })).toBeVisible()
+  expect(screen.queryByRole('button', { name: /Apagar|Tirar/ })).toBeNull()
+  expect((await (await banco()).get('capturas', ID))?.resumo?.nome_popular).toBe('ipê-roxo')
+})
+
+test('a foto não é trocada a cada consulta', async () => {
+  await comEnviada()
+  let consultas = 0
+  servidor.use(
+    http.get(`${API}/captura/registros/r-1`, () => {
+      consultas += 1
+      return HttpResponse.json({
+        registro_id: 'r-1',
+        status: 'processando',
+        identificacao: null,
+        foto_url: `http://127.0.0.1:8080/foto.jpg?X-Amz-Signature=${consultas}`,
+      })
+    }),
+  )
+  abrir(`/registros/${ID}`)
+  await waitFor(() => expect(consultas).toBeGreaterThanOrEqual(2), { timeout: 5000 })
+  expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringMatching(/Signature=1$/))
+})
+
+test('a lista aberta mostra o resultado quando ele fica pronto', async () => {
+  await comEnviada()
+  let pronta = false
+  servidor.use(
+    http.get(`${API}/captura/registros/r-1`, () =>
+      HttpResponse.json({
+        registro_id: 'r-1',
+        status: pronta ? 'processado' : 'processando',
+        identificacao: pronta ? { resultado: 'nao_identificado' } : null,
+        foto_url: null,
+      }),
+    ),
+  )
+  abrir()
+  expect(await screen.findByText('Enviada, identificando')).toBeVisible()
+  pronta = true
+  expect(await screen.findByText('Planta sem espécie', {}, { timeout: 8000 })).toBeVisible()
+}, 12_000)
+
 test('falha ao apagar não tira da lista', async () => {
   await comEnviada({ resumo: { resultado: 'rejeitado' } })
   servidor.use(

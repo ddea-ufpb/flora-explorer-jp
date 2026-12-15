@@ -1,8 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 
 import type { Captura } from '../armazem/banco'
-import { FOTOS_MAX } from '../config'
+import { ATUALIZAR_LISTA_MAX_MS, ATUALIZAR_LISTA_MIN_MS, FOTOS_MAX } from '../config'
 import { capitular, dataHora } from '../componentes/textos'
 import { Icone, type NomeIcone } from '../componentes/Icone'
 import { Faixa, Tela } from '../componentes/Tela'
@@ -75,23 +75,34 @@ export function Envios() {
   const cheia = (capturas?.filter(ocupaEspaco).length ?? 0) >= FOTOS_MAX
   const temLista = !!capturas?.length
 
-  // Atualiza, ao abrir a lista, as enviadas que ainda não tinham resultado.
+  // Enquanto houver enviada sem resultado e a lista estiver à vista, pergunta de novo: em 5 s, e cada
+  // vez mais devagar, até 1 min (a identificação pode esperar a cota do dia seguinte).
+  const pendentes = capturas?.filter((c) => c.estado === 'enviada' && !final(c.resumo)) ?? []
+  const chave = pendentes.map((c) => c.client_uuid).join()
+  const atuais = useRef(pendentes)
   useEffect(() => {
-    if (!rede || !temLista) return
+    atuais.current = pendentes
+  })
+  useEffect(() => {
+    if (!rede || !chave) return
     let ativo = true
+    let relogio: number | undefined
+    let espera = ATUALIZAR_LISTA_MIN_MS
     const atualizar = async () => {
-      for (const c of capturas ?? []) {
+      for (const c of document.hidden ? [] : atuais.current) {
         if (!ativo) return
-        if (c.estado === 'enviada' && !final(c.resumo)) await conferir(c).catch(() => undefined)
+        await conferir(c).catch(() => undefined)
       }
+      if (!ativo) return
+      relogio = window.setTimeout(() => void atualizar(), espera)
+      espera = Math.min(espera * 1.5, ATUALIZAR_LISTA_MAX_MS)
     }
     void atualizar()
     return () => {
       ativo = false
+      window.clearTimeout(relogio)
     }
-    // Só ao abrir e quando a rede volta: cada conferência já atualiza a lista.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rede, temLista])
+  }, [rede, chave])
 
   return (
     <Tela

@@ -14,7 +14,7 @@ interface SyncEvent extends ExtendableEvent {
 
 precacheAndRoute(self.__WB_MANIFEST)
 registerRoute(
-  new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /X-Amz-/] }),
+  new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//, /^\/saude$/, /X-Amz-/] }),
 )
 
 self.addEventListener('install', () => void self.skipWaiting())
@@ -26,7 +26,7 @@ self.addEventListener('sync' as 'message', (evento: unknown) => {
   const sync = evento as SyncEvent
   if (sync.tag !== ETIQUETA_SYNC) return
   sync.waitUntil(
-    enviarFila({ forcar: true }).then((proxima) => {
+    enviarFila({ forcar: 'rede' }).then((proxima) => {
       if (proxima !== undefined) throw new Error('ainda há fotos na fila')
     }),
   )

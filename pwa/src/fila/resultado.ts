@@ -4,6 +4,22 @@ import { avisarMudanca } from './mudancas'
 import { remover } from './fila'
 import { sessaoAtual } from './sessao'
 
+/**
+ * A sessão que enviou o registro venceu (30 dias, sem renovação). Ele continua no servidor, mas este
+ * aparelho não consegue mais lê-lo nem apagá-lo: o resumo guardado não pode ser trocado por "não
+ * encontrado".
+ */
+export class SessaoVencida extends Error {}
+
+async function tokenDe(c: Captura): Promise<string> {
+  const sessao = await sessaoAtual()
+  if (!sessao || (c.autor_id && c.autor_id !== sessao.autor_id)) throw new SessaoVencida()
+  return sessao.token
+}
+
+const se401 = (erro: unknown) =>
+  erro instanceof ErroApi && erro.status === 401 ? new SessaoVencida() : erro
+
 export interface Conferencia {
   resumo: Resumo
   registro?: Registro
@@ -36,21 +52,17 @@ function resumir(registro: Registro, especie: Especie | undefined): Resumo {
 /** Pergunta ao servidor como está um registro já enviado e guarda o resumo na fila. */
 export async function conferir(c: Captura): Promise<Conferencia> {
   if (!c.registro_id) return { resumo: { resultado: 'pendente' } }
-  const sessao = await sessaoAtual()
+  const token = await tokenDe(c)
   let conferencia: Conferencia
-  if (!sessao) {
+  try {
+    const registro = await lerRegistro(token, c.registro_id)
+    const id = registro.identificacao?.especie_id
+    // O nome popular vem do catálogo; sem ele, a tela usa o nome que veio na identificação.
+    const especie = id ? await lerEspecie(token, id).catch(() => undefined) : undefined
+    conferencia = { registro, especie, resumo: resumir(registro, especie) }
+  } catch (erro) {
+    if (!(erro instanceof ErroApi && erro.status === 404)) throw se401(erro)
     conferencia = { resumo: { resultado: 'nao_encontrado' } }
-  } else {
-    try {
-      const registro = await lerRegistro(sessao.token, c.registro_id)
-      const id = registro.identificacao?.especie_id
-      // O nome popular vem do catálogo; sem ele, a tela usa o nome que veio na identificação.
-      const especie = id ? await lerEspecie(sessao.token, id).catch(() => undefined) : undefined
-      conferencia = { registro, especie, resumo: resumir(registro, especie) }
-    } catch (erro) {
-      if (!(erro instanceof ErroApi && (erro.status === 404 || erro.status === 401))) throw erro
-      conferencia = { resumo: { resultado: 'nao_encontrado' } }
-    }
   }
   await guardarResumo(c.client_uuid, conferencia.resumo)
   return conferencia
@@ -59,11 +71,9 @@ export async function conferir(c: Captura): Promise<Conferencia> {
 /** Apaga no servidor (foto, localização e resultado) e tira da lista. 404 já é o que se quer. */
 export async function apagar(c: Captura): Promise<void> {
   if (c.registro_id && c.resumo?.resultado !== 'nao_encontrado') {
-    const sessao = await sessaoAtual()
-    // Sem sessão não dá para apagar no servidor: a tela não pode dizer que apagou.
-    if (!sessao) throw new Error('sem sessão')
-    await apagarRegistro(sessao.token, c.registro_id).catch((erro: unknown) => {
-      if (!(erro instanceof ErroApi && erro.status === 404)) throw erro
+    // Sem a sessão não dá para apagar no servidor: a tela não pode dizer que apagou.
+    await apagarRegistro(await tokenDe(c), c.registro_id).catch((erro: unknown) => {
+      if (!(erro instanceof ErroApi && erro.status === 404)) throw se401(erro)
     })
   }
   await remover(c.client_uuid)

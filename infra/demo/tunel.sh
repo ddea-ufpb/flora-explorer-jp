@@ -24,24 +24,29 @@ pwa=$("${compose[@]}" ps -q pwa)
 [ -n "$pwa" ] || { echo "A PWA não está no ar. Rode antes infra/e2e/subir.sh" >&2; exit 1; }
 rede=$(docker inspect -f '{{range $n, $_ := .NetworkSettings.Networks}}{{$n}}{{end}}' "$pwa")
 
+# Se a janela do terminal foi fechada, qualquer echo falha: nada aqui pode depender dele, e o túnel sai
+# antes de tudo.
 fechar() {
-  trap - EXIT INT TERM
-  echo "Fechando o túnel..."
-  docker rm -f "$nome" >/dev/null 2>&1 || true
+  set +e
+  trap - EXIT
+  trap '' INT TERM HUP PIPE
+  docker rm -f "$nome" >/dev/null 2>&1
+  echo "Túnel fechado. Voltando as fotos ao endereço local..." 2>/dev/null
   unset S3_ENDPOINT_PUBLICO
-  recriar_captura
-  echo "Túnel fechado; fotos de volta ao endereço local."
+  recriar_captura 2>/dev/null
+  echo "Pronto." 2>/dev/null
 }
 trap fechar EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT TERM HUP
 
-docker run -d --rm --name "$nome" --network "$rede" cloudflare/cloudflared:2026.11.1 \
+docker run -d --name "$nome" --network "$rede" cloudflare/cloudflared:2026.12.0 \
   tunnel --no-autoupdate --url http://pwa:8000 >/dev/null
 
 endereco=""
 for _ in $(seq 1 60); do
-  endereco=$(docker logs "$nome" 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | head -1 || true)
+  endereco=$(docker logs "$nome" 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | grep -v '//api\.' | head -1 || true)
   [ -n "$endereco" ] && break
+  [ "$(docker inspect -f '{{.State.Running}}' "$nome")" = true ] || break
   sleep 1
 done
 [ -n "$endereco" ] || { docker logs "$nome" 2>&1 | tail -20 >&2; exit 1; }
@@ -52,7 +57,10 @@ recriar_captura
 echo
 echo "  $endereco"
 echo
-uv run --with segno python -c 'import sys, segno; segno.make(sys.argv[1]).terminal(compact=True)' \
-  "$endereco"
+# O QR code é só comodidade: sem ele, vale o endereço acima.
+(cd / && uv run --no-project --with segno python -c \
+  'import sys, segno; segno.make(sys.argv[1]).terminal(compact=True)' "$endereco") || true
 echo "Aberto. Ctrl+C fecha."
-docker wait "$nome" >/dev/null
+# Em segundo plano: com ele em primeiro, o bash só trataria o sinal depois que o container parasse.
+docker wait "$nome" >/dev/null &
+wait $!

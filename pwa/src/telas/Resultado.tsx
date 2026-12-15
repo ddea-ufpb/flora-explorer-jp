@@ -17,7 +17,7 @@ import {
   PRIMEIRA_CONSULTA_MS,
 } from '../config'
 import { descartar } from '../fila/fila'
-import { apagar, type Conferencia, conferir, final } from '../fila/resultado'
+import { apagar, type Conferencia, conferir, final, SessaoVencida } from '../fila/resultado'
 import { enviarAgora, useCapturas, useRede } from '../fila/useFila'
 
 const ORIGENS: Record<Especie['origem'], { nome: string; explica: string }> = {
@@ -126,7 +126,9 @@ function useConferencia(captura: Captura) {
     gcTime: 0,
     refetchOnWindowFocus: (q) => !final(q.state.data?.resumo),
     refetchInterval: (q) =>
-      final(q.state.data?.resumo) || consultas.current >= CONSULTAS_MAX
+      final(q.state.data?.resumo) ||
+      q.state.error instanceof SessaoVencida ||
+      consultas.current >= CONSULTAS_MAX
         ? false
         : INTERVALO_CONSULTA_MS,
   })
@@ -148,7 +150,11 @@ function Enviada({ captura }: { captura: Captura }) {
   const { consulta, esgotada, conferirDeNovo } = useConferencia(captura)
   const [erroApagar, setErroApagar] = useState(false)
   const [trocas, setTrocas] = useState(0)
+  const [fotoUrl, setFotoUrl] = useState<string>()
+  const vencida = consulta.error instanceof SessaoVencida
   const { registro, especie } = consulta.data ?? {}
+  // Cada consulta traz outra assinatura para a mesma foto: trocar a URL baixaria tudo de novo.
+  if (!fotoUrl && registro?.foto_url) setFotoUrl(registro.foto_url)
   const resumo = consulta.data?.resumo ?? captura.resumo ?? { resultado: 'pendente' as const }
   const nome = resumo.nome_popular ?? resumo.nome_cientifico ?? 'planta identificada'
 
@@ -176,17 +182,20 @@ function Enviada({ captura }: { captura: Captura }) {
   return (
     <Tela titulo="Sua planta" voltarPara="/" acoes={<FotografarOutra />}>
       <Prancha
-        url={registro?.foto_url ?? undefined}
+        url={fotoUrl}
         alt={alt}
         revelada={revelar}
         aoFalhar={() => {
           // A URL vale 5 minutos. Uma troca só, para não insistir numa foto que não abre.
           if (trocas > 0) return
           setTrocas(1)
-          void consulta.refetch()
+          void consulta
+            .refetch()
+            .then(({ data }) => setFotoUrl(data?.registro?.foto_url ?? undefined))
         }}
       >
-        {resumo.resultado === 'pendente' && (
+        {resumo.resultado === 'pendente' && vencida && <h2>Resultado indisponível</h2>}
+        {resumo.resultado === 'pendente' && !vencida && (
           <>
             <h2>{esgotada ? 'Ainda identificando' : 'Identificando…'}</h2>
             {esgotada ? (
@@ -261,12 +270,20 @@ function Enviada({ captura }: { captura: Captura }) {
         )}
         <p className="suave">{dataHora(captura.capturado_em)}</p>
       </Prancha>
+      {vencida && (
+        <Faixa>
+          <p>
+            O acesso deste aparelho a este registro venceu, depois de 30 dias. Ele continua guardado,
+            mas a foto não abre mais e não dá para apagá-lo por aqui.
+          </p>
+        </Faixa>
+      )}
       {!rede && (
         <Faixa>
           <p>Sem conexão. Vamos conferir quando a rede voltar.</p>
         </Faixa>
       )}
-      {resumo.resultado === 'pendente' && esgotada && rede && (
+      {resumo.resultado === 'pendente' && esgotada && !vencida && rede && (
         <button type="button" className="botao" onClick={conferirDeNovo}>
           Conferir de novo
         </button>
@@ -278,24 +295,28 @@ function Enviada({ captura }: { captura: Captura }) {
           </Faixa>
         </div>
       )}
-      <Confirmar
-        rotulo={resumo.resultado === 'nao_encontrado' ? 'Tirar da lista' : 'Apagar registro'}
-        pergunta={
-          resumo.resultado === 'nao_encontrado'
-            ? 'O registro sai da lista deste aparelho.'
-            : 'A foto, o local e o resultado são apagados do servidor. Não dá para desfazer.'
-        }
-        aoConfirmar={async () => {
-          setErroApagar(false)
-          try {
-            await apagar({ ...captura, resumo })
-            anunciar('Registro apagado.')
-            await navegar('/', { replace: true })
-          } catch {
-            setErroApagar(true)
+      {!vencida && (
+        <Confirmar
+          rotulo={resumo.resultado === 'nao_encontrado' ? 'Tirar da lista' : 'Apagar registro'}
+          pergunta={
+            resumo.resultado === 'nao_encontrado'
+              ? 'O registro sai da lista deste aparelho.'
+              : 'A foto, o local e o resultado são apagados do servidor. Não dá para desfazer.'
           }
-        }}
-      />
+          aoConfirmar={async () => {
+            setErroApagar(false)
+            try {
+              await apagar({ ...captura, resumo })
+              anunciar(
+                resumo.resultado === 'nao_encontrado' ? 'Item tirado da lista.' : 'Registro apagado.',
+              )
+              await navegar('/', { replace: true })
+            } catch {
+              setErroApagar(true)
+            }
+          }}
+        />
+      )}
     </Tela>
   )
 }

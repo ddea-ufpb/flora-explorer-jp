@@ -27,8 +27,12 @@ export interface Captura {
   tentativas: number
   /** Antes deste instante (epoch, ms), o envio automático não tenta de novo. */
   proxima_em: number
+  /** A última falha veio do servidor: a volta da rede não encurta a espera que ele pediu. */
+  falha_servidor?: boolean
   motivo?: string
   registro_id?: string
+  /** Sessão que enviou. Com outra, o servidor responde 404 mesmo que o registro exista. */
+  autor_id?: string
   resumo?: Resumo
 }
 

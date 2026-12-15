@@ -12,9 +12,14 @@ test('vale a leitura mais precisa perto do disparo, não a mais precisa de todas
   expect(melhorLeitura([longe, ruim, boa], 100_000)).toBe(boa)
 })
 
-test('sem leitura perto, vale a mais próxima no tempo', () => {
-  const perto = leitura(60, 130_000)
-  expect(melhorLeitura([leitura(5, 10_000), perto], 100_000)).toBe(perto)
+test('leitura antiga não serve, mesmo precisa: pode ser de outro lugar', () => {
+  expect(melhorLeitura([leitura(5, 10_000)], 100_000)).toBeUndefined()
+})
+
+test('sem leitura perto do disparo, vale a primeira depois dele, por até 5 min', () => {
+  const depois = leitura(60, 130_000)
+  expect(melhorLeitura([leitura(5, 10_000), depois, leitura(5, 200_000)], 100_000)).toBe(depois)
+  expect(melhorLeitura([leitura(5, 100_000 + 5 * 60_000 + 1)], 100_000)).toBeUndefined()
 })
 
 test('precisão acima de 100 m nunca serve', () => {

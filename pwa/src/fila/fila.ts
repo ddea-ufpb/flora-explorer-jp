@@ -81,22 +81,24 @@ function corpoDe(c: Captura): FormData {
   return corpo
 }
 
-async function enviarComSessao(c: Captura): Promise<string> {
+async function enviarComSessao(c: Captura): Promise<{ registro_id: string; autor_id: string }> {
   const sessao = await obterSessao()
   try {
-    return (await enviarRegistro(sessao.token, corpoDe(c))).registro_id
+    const { registro_id } = await enviarRegistro(sessao.token, corpoDe(c))
+    return { registro_id, autor_id: sessao.autor_id }
   } catch (erro) {
     if (!(erro instanceof ErroApi && erro.status === 401)) throw erro
     const nova = await obterSessao(sessao.token)
-    return (await enviarRegistro(nova.token, corpoDe(c))).registro_id
+    const { registro_id } = await enviarRegistro(nova.token, corpoDe(c))
+    return { registro_id, autor_id: nova.autor_id }
   }
 }
 
-/** Envia uma captura. Devolve false se a falha é passageira. */
-async function enviarUma(c: Captura): Promise<boolean> {
+/** Envia uma captura. Se a falha é passageira, devolve a espera que vale para a fila toda. */
+async function enviarUma(c: Captura): Promise<Pick<Captura, 'proxima_em' | 'falha_servidor'> | undefined> {
   await gravar({ ...c, estado: 'enviando' })
   try {
-    const registro_id = await enviarComSessao(c)
+    const { registro_id, autor_id } = await enviarComSessao(c)
     // Foto e localização saem do aparelho só agora, com o recebimento confirmado.
     await gravar({
       client_uuid: c.client_uuid,
@@ -105,24 +107,24 @@ async function enviarUma(c: Captura): Promise<boolean> {
       tentativas: c.tentativas,
       proxima_em: 0,
       registro_id,
+      autor_id,
       resumo: { resultado: 'pendente' },
     })
-    return true
+    return undefined
   } catch (erro) {
     if (erro instanceof ErroApi && DEFINITIVOS.has(erro.status)) {
       const motivo = erro.detalhe ?? MOTIVOS[erro.status] ?? 'O servidor não aceitou esta foto.'
       await gravar({ ...c, estado: 'recusada', motivo })
-      return true
+      return undefined
     }
     const tentativas = c.tentativas + 1
     const repetir = erro instanceof ErroApi ? erro.repetirEmS : undefined
-    await gravar({
-      ...c,
-      estado: 'guardada',
-      tentativas,
+    const falha = {
       proxima_em: Date.now() + espera(tentativas, repetir),
-    })
-    return false
+      falha_servidor: erro instanceof ErroApi,
+    }
+    await gravar({ ...c, ...falha, estado: 'guardada', tentativas })
+    return falha
   }
 }
 
@@ -136,21 +138,46 @@ function comTrava<T>(tarefa: () => Promise<T>): Promise<T> {
   return vez
 }
 
+/** Adia as outras guardadas junto: a espera é do servidor ou da rede, não de uma foto. */
+async function adiar(falha: Pick<Captura, 'proxima_em' | 'falha_servidor'>): Promise<void> {
+  const tx = (await banco()).transaction('capturas', 'readwrite')
+  for (const c of await tx.store.getAll()) {
+    if (c.estado === 'guardada' && c.proxima_em < falha.proxima_em) {
+      await tx.store.put({ ...c, ...falha })
+    }
+  }
+  await tx.done
+  avisarMudanca()
+}
+
 /**
- * Envia as guardadas, da mais antiga para a mais nova, e para na primeira falha passageira.
- * Devolve quando tentar de novo (epoch, ms), ou undefined se não sobrou nada.
+ * Envia as guardadas, da mais antiga para a mais nova, e para na primeira falha passageira. Quem já
+ * falhou vai depois, para uma foto problemática não prender as outras.
+ *
+ * `forcar` ignora a espera: `'rede'`, só a de falhas de rede (a rede voltou); `true`, qualquer uma
+ * (a pessoa pediu). Devolve quando tentar de novo (epoch, ms), ou undefined se não sobrou nada.
  */
-export function enviarFila({ forcar = false } = {}): Promise<number | undefined> {
+export function enviarFila({
+  forcar = false,
+}: { forcar?: boolean | 'rede' } = {}): Promise<number | undefined> {
   return comTrava(async () => {
     const db = await banco()
     // Com a trava na mão, "enviando" é sobra de um app fechado no meio do envio.
     const naFila = (c: Captura) => c.estado === 'guardada' || c.estado === 'enviando'
-    const pendentes = (await listar()).filter(naFila).reverse()
+    const pendentes = (await listar())
+      .filter(naFila)
+      .reverse()
+      .sort((a, b) => a.tentativas - b.tentativas)
     for (const { client_uuid } of pendentes) {
       const c = await db.get('capturas', client_uuid)
       if (!c || !naFila(c)) continue
-      if (!forcar && c.proxima_em > Date.now()) continue
-      if (!(await enviarUma(c))) break
+      const ignorarEspera = forcar === true || (forcar === 'rede' && !c.falha_servidor)
+      if (!ignorarEspera && c.proxima_em > Date.now()) continue
+      const falha = await enviarUma(c)
+      if (falha) {
+        await adiar(falha)
+        break
+      }
     }
     const restantes = (await listar()).filter(naFila).map((c) => c.proxima_em)
     return restantes.length ? Math.min(...restantes) : undefined

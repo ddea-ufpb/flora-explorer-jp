@@ -108,6 +108,48 @@ test.each([500, 503, 429, 404])('%i mantém a foto guardada e espera para repeti
   servidor.events.removeAllListeners()
 })
 
+test('a espera vale para a fila toda: uma falha não dispara as outras fotos', async () => {
+  let pedidos = 0
+  servidor.use(
+    http.post(`${API}/captura/registros`, () => {
+      pedidos += 1
+      return problema(429, 'calma', { 'Retry-After': '90' })
+    }),
+  )
+  for (let i = 0; i < 3; i++) await guardar(nova(i))
+  expect(await enviarFila()).toBeGreaterThan(Date.now() + 80_000)
+  await enviarFila()
+  // A volta da rede (página ou service worker) também respeita a espera pedida pelo servidor.
+  await enviarFila({ forcar: 'rede' })
+  expect(pedidos).toBe(1)
+  await enviarFila({ forcar: true })
+  expect(pedidos).toBe(2)
+})
+
+test('a volta da rede não espera o recuo de uma falha de rede', async () => {
+  const { registros } = capturaReal({ perderRespostas: 1 })
+  await guardar(nova(1))
+  await guardar(nova(2))
+  await enviarFila()
+  expect(await enviarFila({ forcar: 'rede' })).toBeUndefined()
+  expect(registros.size).toBe(2)
+})
+
+test('uma foto que sempre falha não prende as outras', async () => {
+  servidor.use(
+    http.post(`${API}/captura/registros`, async ({ request }) =>
+      (await request.formData()).get('capturado_em') === nova(1).capturado_em
+        ? problema(500, 'erro')
+        : HttpResponse.json({ registro_id: 'r-2' }, { status: 202 }),
+    ),
+  )
+  await guardar(nova(1))
+  await guardar(nova(2))
+  await enviarFila()
+  await enviarFila({ forcar: true })
+  expect((await listar()).map((c) => c.estado)).toEqual(['enviada', 'guardada'])
+})
+
 test('Retry-After vale quando é maior que o recuo', async () => {
   servidor.use(
     http.post(`${API}/captura/registros`, () => problema(429, 'calma', { 'Retry-After': '90' })),

@@ -90,20 +90,38 @@ test('sem rede guarda, abre de novo e envia sozinho quando a rede volta', async 
   await expect(outra.getByText('Guardada no aparelho')).toHaveCount(0)
 })
 
-test('Background Sync envia com o app fechado', async ({ page, context }) => {
+test('Background Sync envia com o app fechado', async ({ page, context, baseURL }) => {
   await aceitarAviso(page)
   await esperarServiceWorker(page)
   await context.setOffline(true)
   await fotografar(page)
   await expect(page.getByRole('heading', { name: 'Guardada no aparelho' })).toBeVisible()
 
-  // /saude é da mesma origem, mas não carrega o app: só o service worker pode enviar. Quem o acorda
-  // é o próprio Chromium, ao ver a rede de volta.
+  // /saude é da mesma origem, mas não carrega o app: só o service worker pode enviar.
   await page.goto('about:blank')
   await context.setOffline(false)
   await page.goto('/saude')
+  await expect(page.locator('#raiz')).toHaveCount(0)
+  expect((await lerFila(page)).map((c) => c.estado)).toEqual(['guardada'])
+
+  // A falta de rede do Playwright é simulada por página, e o Chromium não vê a rede "voltar". O evento
+  // vai pelo DevTools: prova o nosso tratamento; o despertar do navegador fica sem teste aqui.
+  const cdp = await context.newCDPSession(page)
+  const registro = new Promise<string>((ok) => {
+    cdp.on('ServiceWorker.workerRegistrationUpdated', ({ registrations }) => {
+      const meu = registrations.find((r) => baseURL && r.scopeURL.startsWith(baseURL))
+      if (meu) ok(meu.registrationId)
+    })
+  })
+  await cdp.send('ServiceWorker.enable')
+  await cdp.send('ServiceWorker.dispatchSyncEvent', {
+    origin: baseURL ?? '',
+    registrationId: await registro,
+    tag: 'enviar-fila',
+    lastChance: false,
+  })
   await expect
-    .poll(async () => (await lerFila(page)).map((c) => c.estado), { timeout: 60_000 })
+    .poll(async () => (await lerFila(page)).map((c) => c.estado), { timeout: 30_000 })
     .toEqual(['enviada'])
 })
 
@@ -124,7 +142,7 @@ test.describe('fora de João Pessoa', () => {
 })
 
 test.describe('GPS ruim', () => {
-  test.use({ geolocation: { latitude: -7.1195, longitude: -34.8631, accuracy: 180 } })
+  test.use({ geolocation: { latitude: -7.137, longitude: -34.846, accuracy: 180 } })
 
   test('acima de 100 m não confirma; entre 51 e 100 m avisa', async ({ page, context }) => {
     await aceitarAviso(page)
@@ -133,7 +151,7 @@ test.describe('GPS ruim', () => {
     await expect(page.getByText(/Aguardando um sinal melhor/)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Confirmar e guardar' })).toBeDisabled()
     await conferirTela(page, '13-gps-ruim')
-    await context.setGeolocation({ latitude: -7.1195, longitude: -34.8631, accuracy: 70 })
+    await context.setGeolocation({ latitude: -7.137, longitude: -34.846, accuracy: 70 })
     await expect(page.getByText(/Posição aproximada/)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Confirmar e guardar' })).toBeEnabled()
     await conferirTela(page, '14-gps-aproximado')
