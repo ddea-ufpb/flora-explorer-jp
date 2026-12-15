@@ -1,0 +1,219 @@
+{
+ "id": "foto-36",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "4da29f20e259dfe861fba49f9eb052fd"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "4da29f20e259dfe861fba49f9eb052fd",
+    "filename": "foto-36.jpg",
+    "organ": "leaf",
+    "score": 0.35098
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Terminalia catappa L.",
+  "results": [
+   {
+    "score": 0.96519,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia catappa",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [
+      "Tropical almond",
+      "Indian almond",
+      "Sea almond"
+     ],
+     "scientificName": "Terminalia catappa L."
+    },
+    "gbif": {
+     "id": "3189394"
+    },
+    "powo": {
+     "id": "171034-1"
+    },
+    "iucn": {
+     "id": "61989853",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00398,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia superba",
+     "scientificNameAuthorship": "Engl. & Diels",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [
+      "Shinglewood",
+      "White afara",
+      "White mukonja"
+     ],
+     "scientificName": "Terminalia superba Engl. & Diels"
+    },
+    "gbif": {
+     "id": "3189393"
+    },
+    "powo": {
+     "id": "171417-1"
+    },
+    "iucn": {
+     "id": "61990313",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00333,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia mantaly",
+     "scientificNameAuthorship": "H.Perrier",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [
+      "Satellite Tree.",
+      "Madagascar almond",
+      "Ketapang Kencana"
+     ],
+     "scientificName": "Terminalia mantaly H.Perrier"
+    },
+    "gbif": {
+     "id": "3699873"
+    },
+    "powo": {
+     "id": "171229-1"
+    },
+    "iucn": {
+     "id": "128091369",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.002,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia muelleri",
+     "scientificNameAuthorship": "Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [
+      "Australian almond",
+      "Mueller's Damson",
+      "Queensland blue almond"
+     ],
+     "scientificName": "Terminalia muelleri Benth."
+    },
+    "gbif": {
+     "id": "3189395"
+    },
+    "powo": {
+     "id": "171262-1"
+    }
+   },
+   {
+    "score": 0.00164,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia rubricarpa",
+     "scientificNameAuthorship": "Baker f.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Terminalia rubricarpa Baker f."
+    },
+    "gbif": {
+     "id": "3699919"
+    },
+    "powo": {
+     "id": "171369-1"
+    }
+   },
+   {
+    "score": 0.00131,
+    "species": {
+     "scientificNameWithoutAuthor": "Terminalia bellirica",
+     "scientificNameAuthorship": "(Gaertn.) Roxb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Terminalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Terminalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Combretaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Combretaceae"
+     },
+     "commonNames": [
+      "Beach almond",
+      "Beleric myrobalan",
+      "Bedda Nut Tree"
+     ],
+     "scientificName": "Terminalia bellirica (Gaertn.) Roxb."
+    },
+    "gbif": {
+     "id": "3189390"
+    },
+    "powo": {
+     "id": "170982-1"
+    },
+    "iucn": {
+     "id": "61989645",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 465
+ }
+}

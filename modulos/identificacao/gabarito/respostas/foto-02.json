@@ -1,0 +1,345 @@
+{
+ "id": "foto-02",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "714af967d7258e2cea12135ec9279a7e"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "714af967d7258e2cea12135ec9279a7e",
+    "filename": "foto-02.jpg",
+    "organ": "leaf",
+    "score": 0.46902
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Opuntia stricta (Haw.) Haw.",
+  "results": [
+   {
+    "score": 0.70913,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia stricta",
+     "scientificNameAuthorship": "(Haw.) Haw.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Erect prickly pear",
+      "Erect Pricklypear",
+      "Coastal prickly pear"
+     ],
+     "scientificName": "Opuntia stricta (Haw.) Haw."
+    },
+    "gbif": {
+     "id": "5384075"
+    },
+    "powo": {
+     "id": "137078-1"
+    },
+    "iucn": {
+     "id": "152773",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.10573,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia tuna",
+     "scientificNameAuthorship": "(L.) Mill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Elephantear pricklypear",
+      "Tuna",
+      "Indian fig"
+     ],
+     "scientificName": "Opuntia tuna (L.) Mill."
+    },
+    "gbif": {
+     "id": "5384105"
+    },
+    "powo": {
+     "id": "137125-1"
+    }
+   },
+   {
+    "score": 0.0385,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia ficus-indica",
+     "scientificNameAuthorship": "(L.) Mill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Indian fig",
+      "Barbary fig",
+      "Prickly Pear Cactus"
+     ],
+     "scientificName": "Opuntia ficus-indica (L.) Mill."
+    },
+    "gbif": {
+     "id": "5384064"
+    },
+    "powo": {
+     "id": "1151735-2"
+    },
+    "iucn": {
+     "id": "151706",
+     "category": "DD"
+    }
+   },
+   {
+    "score": 0.01573,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia engelmannii",
+     "scientificNameAuthorship": "Salm-Dyck ex Engelm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Cactus apple",
+      "Engelmann's prickly pear",
+      "Discus prickly pear"
+     ],
+     "scientificName": "Opuntia engelmannii Salm-Dyck ex Engelm."
+    },
+    "gbif": {
+     "id": "8014872"
+    },
+    "powo": {
+     "id": "60447905-2"
+    },
+    "iucn": {
+     "id": "152531",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01367,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia littoralis",
+     "scientificNameAuthorship": "(Engelm.) Cockerell",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Coastal Prickly pear",
+      "Coastal pricklypear",
+      "Coastal Prickly pear Cactus"
+     ],
+     "scientificName": "Opuntia littoralis (Engelm.) Cockerell"
+    },
+    "gbif": {
+     "id": "5384134"
+    },
+    "powo": {
+     "id": "175247-2"
+    },
+    "iucn": {
+     "id": "152203",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00701,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia humifusa",
+     "scientificNameAuthorship": "(Raf.) Raf.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Eastern prickly pear",
+      "Devil's Tongue",
+      "Creeping prickly pear"
+     ],
+     "scientificName": "Opuntia humifusa (Raf.) Raf."
+    },
+    "gbif": {
+     "id": "5384047"
+    },
+    "powo": {
+     "id": "136679-1"
+    },
+    "iucn": {
+     "id": "152374",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00612,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia phaeacantha",
+     "scientificNameAuthorship": "Engelm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "New Mexico prickly pear",
+      "Tulip Pricklypear",
+      "Dense spine prickly-pear"
+     ],
+     "scientificName": "Opuntia phaeacantha Engelm."
+    },
+    "gbif": {
+     "id": "5384038"
+    },
+    "powo": {
+     "id": "175409-2"
+    },
+    "iucn": {
+     "id": "152851",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00206,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia rastrera",
+     "scientificNameAuthorship": "F.A.C.Weber",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Opuntia rastrera F.A.C.Weber"
+    },
+    "gbif": {
+     "id": "5625224"
+    },
+    "powo": {
+     "id": "175487-2"
+    }
+   },
+   {
+    "score": 0.00124,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia caracassana",
+     "scientificNameAuthorship": "Salm-Dyck",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [
+      "Common Prickly Pear"
+     ],
+     "scientificName": "Opuntia caracassana Salm-Dyck"
+    },
+    "gbif": {
+     "id": "5620895"
+    },
+    "powo": {
+     "id": "136428-1"
+    },
+    "iucn": {
+     "id": "152471",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00118,
+    "species": {
+     "scientificNameWithoutAuthor": "Opuntia tehuacana",
+     "scientificNameAuthorship": "S.Arias & U.Guzmán",
+     "genus": {
+      "scientificNameWithoutAuthor": "Opuntia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Opuntia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cactaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cactaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Opuntia tehuacana S.Arias & U.Guzmán"
+    },
+    "gbif": {
+     "id": "5624478"
+    },
+    "powo": {
+     "id": "1008336-1"
+    },
+    "iucn": {
+     "id": "152761",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 499
+ }
+}

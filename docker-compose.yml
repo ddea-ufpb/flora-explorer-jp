@@ -100,7 +100,7 @@ services:
       # .env (a chave nunca vai para arquivo versionado). O falso aceita qualquer chave não vazia.
       PLANTNET_URL: ${PLANTNET_URL:-http://plantnet-falso:8000}
       PLANTNET_CHAVE: ${PLANTNET_CHAVE:-chave-do-plantnet-falso}
-      LIMIAR: ${LIMIAR:-0.50}
+      LIMIAR: ${LIMIAR:-0.75}
       ORCAMENTO_DIA: ${ORCAMENTO_DIA:-450}
       SIMULTANEAS: ${SIMULTANEAS:-10}
     depends_on:

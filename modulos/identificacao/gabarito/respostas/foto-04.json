@@ -1,0 +1,124 @@
+{
+ "id": "foto-04",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "782b25f6ec2656e073ef0879a4416612"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "782b25f6ec2656e073ef0879a4416612",
+    "filename": "foto-04.jpg",
+    "organ": "flower",
+    "score": 0.67141
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Ipomoea imperati (Vahl) Griseb.",
+  "results": [
+   {
+    "score": 0.98305,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea imperati",
+     "scientificNameAuthorship": "(Vahl) Griseb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Beach morning glory",
+      "Fiddle leaf morning-glory",
+      "White flower beach"
+     ],
+     "scientificName": "Ipomoea imperati (Vahl) Griseb."
+    },
+    "gbif": {
+     "id": "2928596"
+    },
+    "powo": {
+     "id": "60442184-2"
+    }
+   },
+   {
+    "score": 0.00165,
+    "species": {
+     "scientificNameWithoutAuthor": "Calystegia sepium",
+     "scientificNameAuthorship": "(L.) R.Br.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calystegia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calystegia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Wild Morning glory",
+      "Hedge Bindweed",
+      "Greater Bindweed"
+     ],
+     "scientificName": "Calystegia sepium (L.) R.Br."
+    },
+    "gbif": {
+     "id": "2928441"
+    },
+    "powo": {
+     "id": "30033025-2"
+    },
+    "iucn": {
+     "id": "19224959",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00102,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea obscura",
+     "scientificNameAuthorship": "(L.) Ker Gawl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Obscure morning glory",
+      "Lesser Glory",
+      "Small white morning glory"
+     ],
+     "scientificName": "Ipomoea obscura (L.) Ker Gawl."
+    },
+    "gbif": {
+     "id": "2928565"
+    },
+    "powo": {
+     "id": "269406-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 499
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "id": "foto-11",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "68ded9c04e4b5b41cbe1fc023f6eed5f"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "68ded9c04e4b5b41cbe1fc023f6eed5f",
+    "filename": "foto-11.jpg",
+    "organ": "fruit",
+    "score": 0.82324
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Eschweilera ovata (Cambess.) Mart. ex Miers",
+  "results": [
+   {
+    "score": 0.46176,
+    "species": {
+     "scientificNameWithoutAuthor": "Eschweilera ovata",
+     "scientificNameAuthorship": "(Cambess.) Mart. ex Miers",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eschweilera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eschweilera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Lecythidaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lecythidaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Eschweilera ovata (Cambess.) Mart. ex Miers"
+    },
+    "gbif": {
+     "id": "3083384"
+    },
+    "powo": {
+     "id": "592619-1"
+    },
+    "iucn": {
+     "id": "149193762",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.05819,
+    "species": {
+     "scientificNameWithoutAuthor": "Hakea sericea",
+     "scientificNameAuthorship": "Schrad. & J.C.Wendl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hakea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hakea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Proteaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Proteaceae"
+     },
+     "commonNames": [
+      "Silky hakea",
+      "Needle Bush",
+      "Bushy needlewood"
+     ],
+     "scientificName": "Hakea sericea Schrad. & J.C.Wendl."
+    },
+    "gbif": {
+     "id": "7287606"
+    },
+    "powo": {
+     "id": "704327-1"
+    },
+    "iucn": {
+     "id": "113089212",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.03945,
+    "species": {
+     "scientificNameWithoutAuthor": "Eucalyptus globulus",
+     "scientificNameAuthorship": "Labill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eucalyptus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eucalyptus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Myrtaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Myrtaceae"
+     },
+     "commonNames": [
+      "Southern blue gum",
+      "Tasmanian bluegum",
+      "Tasmanian blue gum"
+     ],
+     "scientificName": "Eucalyptus globulus Labill."
+    },
+    "gbif": {
+     "id": "3176787"
+    },
+    "powo": {
+     "id": "592965-1"
+    },
+    "iucn": {
+     "id": "61912929",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0381,
+    "species": {
+     "scientificNameWithoutAuthor": "Carya glabra",
+     "scientificNameAuthorship": "(Mill.) Sweet",
+     "genus": {
+      "scientificNameWithoutAuthor": "Carya",
+      "scientificNameAuthorship": "",
+      "scientificName": "Carya"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Juglandaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Juglandaceae"
+     },
+     "commonNames": [
+      "Pignut hickory",
+      "Sweet pignut",
+      "False shagbark hickory"
+     ],
+     "scientificName": "Carya glabra (Mill.) Sweet"
+    },
+    "gbif": {
+     "id": "3054325"
+    },
+    "powo": {
+     "id": "30055752-2"
+    },
+    "iucn": {
+     "id": "62019607",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02607,
+    "species": {
+     "scientificNameWithoutAuthor": "Annona muricata",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Annona",
+      "scientificNameAuthorship": "",
+      "scientificName": "Annona"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Annonaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Annonaceae"
+     },
+     "commonNames": [
+      "Soursop",
+      "Guanabana",
+      "Prickly custard apple"
+     ],
+     "scientificName": "Annona muricata L."
+    },
+    "gbif": {
+     "id": "5407273"
+    },
+    "powo": {
+     "id": "14308-2"
+    },
+    "iucn": {
+     "id": "143323191",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02478,
+    "species": {
+     "scientificNameWithoutAuthor": "Jacaranda mimosifolia",
+     "scientificNameAuthorship": "D.Don",
+     "genus": {
+      "scientificNameWithoutAuthor": "Jacaranda",
+      "scientificNameAuthorship": "",
+      "scientificName": "Jacaranda"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Bignoniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bignoniaceae"
+     },
+     "commonNames": [
+      "Jacaranda",
+      "Fern Tree",
+      "Green ebony"
+     ],
+     "scientificName": "Jacaranda mimosifolia D.Don"
+    },
+    "gbif": {
+     "id": "3172499"
+    },
+    "powo": {
+     "id": "130936-2"
+    },
+    "iucn": {
+     "id": "32027",
+     "category": "VU"
+    }
+   },
+   {
+    "score": 0.01799,
+    "species": {
+     "scientificNameWithoutAuthor": "Joannesia princeps",
+     "scientificNameAuthorship": "Vell.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Joannesia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Joannesia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Euphorbiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Euphorbiaceae"
+     },
+     "commonNames": [
+      "Arara nut tree"
+     ],
+     "scientificName": "Joannesia princeps Vell."
+    },
+    "gbif": {
+     "id": "3075087"
+    },
+    "powo": {
+     "id": "350527-1"
+    },
+    "iucn": {
+     "id": "32981",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00857,
+    "species": {
+     "scientificNameWithoutAuthor": "Angophora costata",
+     "scientificNameAuthorship": "(Gaertn.) Britten",
+     "genus": {
+      "scientificNameWithoutAuthor": "Angophora",
+      "scientificNameAuthorship": "",
+      "scientificName": "Angophora"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Myrtaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Myrtaceae"
+     },
+     "commonNames": [
+      "Rusty Gum",
+      "Smooth bark-apple",
+      "Smooth barked apple"
+     ],
+     "scientificName": "Angophora costata (Gaertn.) Britten"
+    },
+    "gbif": {
+     "id": "3177431"
+    },
+    "powo": {
+     "id": "590640-1"
+    },
+    "iucn": {
+     "id": "133376611",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00812,
+    "species": {
+     "scientificNameWithoutAuthor": "Paulownia tomentosa",
+     "scientificNameAuthorship": "(Thunb.) Steud.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Paulownia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Paulownia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Paulowniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Paulowniaceae"
+     },
+     "commonNames": [
+      "Foxglovetree",
+      "Foxglove Tree",
+      "Princess tree"
+     ],
+     "scientificName": "Paulownia tomentosa (Thunb.) Steud."
+    },
+    "gbif": {
+     "id": "3170823"
+    },
+    "powo": {
+     "id": "185784-2"
+    },
+    "iucn": {
+     "id": "61954083",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00791,
+    "species": {
+     "scientificNameWithoutAuthor": "Luehea candida",
+     "scientificNameAuthorship": "(Moc. & Sessé ex DC.) Mart.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Luehea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Luehea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Malvaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Malvaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Luehea candida (Moc. & Sessé ex DC.) Mart."
+    },
+    "gbif": {
+     "id": "5706146"
+    },
+    "powo": {
+     "id": "834727-1"
+    },
+    "iucn": {
+     "id": "176100452",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 490
+ }
+}

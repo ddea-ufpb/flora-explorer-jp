@@ -1,0 +1,89 @@
+{
+ "id": "foto-09",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "0a9c88efa492a510a4a2ad0207c7e86a"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "0a9c88efa492a510a4a2ad0207c7e86a",
+    "filename": "foto-09.jpg",
+    "organ": "leaf",
+    "score": 0.44057
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "useful",
+  "bestMatch": "Calotropis procera (Aiton) Dryand.",
+  "results": [
+   {
+    "score": 0.47622,
+    "species": {
+     "scientificNameWithoutAuthor": "Calotropis procera",
+     "scientificNameAuthorship": "(Aiton) Dryand.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calotropis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calotropis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Apple of Sodom",
+      "Giant milkweed",
+      "Sodom Apple"
+     ],
+     "scientificName": "Calotropis procera (Aiton) Dryand."
+    },
+    "gbif": {
+     "id": "8377456"
+    },
+    "iucn": {
+     "id": "19181123",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.14777,
+    "species": {
+     "scientificNameWithoutAuthor": "Calotropis gigantea",
+     "scientificNameAuthorship": "(L.) Dryand.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calotropis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calotropis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Giant milkweed",
+      "Madar",
+      "Milkweed"
+     ],
+     "scientificName": "Calotropis gigantea (L.) Dryand."
+    },
+    "gbif": {
+     "id": "8159169"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 494
+ }
+}

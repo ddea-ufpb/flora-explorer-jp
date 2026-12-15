@@ -1,0 +1,336 @@
+{
+ "id": "foto-22",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "361c80daa7521aa25149a39c636bfbaf"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "361c80daa7521aa25149a39c636bfbaf",
+    "filename": "foto-22.jpg",
+    "organ": "leaf",
+    "score": 0.47227
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Morisonia flexuosa L.",
+  "results": [
+   {
+    "score": 0.56501,
+    "species": {
+     "scientificNameWithoutAuthor": "Morisonia flexuosa",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Morisonia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Morisonia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Capparaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Capparaceae"
+     },
+     "commonNames": [
+      "Bottlecodroot",
+      "Dog caper"
+     ],
+     "scientificName": "Morisonia flexuosa L."
+    },
+    "gbif": {
+     "id": "3873082"
+    },
+    "powo": {
+     "id": "316361-2"
+    }
+   },
+   {
+    "score": 0.01691,
+    "species": {
+     "scientificNameWithoutAuthor": "Bobgunnia madagascariensis",
+     "scientificNameAuthorship": "(Desv.) J.H.Kirkbr. & Wiersema",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bobgunnia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bobgunnia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Snake Bean",
+      "Snake Bean Plant",
+      "Ironheart"
+     ],
+     "scientificName": "Bobgunnia madagascariensis (Desv.) J.H.Kirkbr. & Wiersema"
+    },
+    "gbif": {
+     "id": "2981738"
+    },
+    "powo": {
+     "id": "995543-1"
+    },
+    "iucn": {
+     "id": "62021198",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0099,
+    "species": {
+     "scientificNameWithoutAuthor": "Capparis tomentosa",
+     "scientificNameAuthorship": "Lam.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Capparis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Capparis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Capparaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Capparaceae"
+     },
+     "commonNames": [
+      "Woolly caper bush",
+      "African caper",
+      "Cape Bush"
+     ],
+     "scientificName": "Capparis tomentosa Lam."
+    },
+    "gbif": {
+     "id": "5602023"
+    },
+    "powo": {
+     "id": "146824-1"
+    }
+   },
+   {
+    "score": 0.0076,
+    "species": {
+     "scientificNameWithoutAuthor": "Copaifera langsdorffii",
+     "scientificNameAuthorship": "Desf.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Copaifera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Copaifera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Langsdorf's copaifera",
+      "Copaiba",
+      "Brazilian diesel tree"
+     ],
+     "scientificName": "Copaifera langsdorffii Desf."
+    },
+    "gbif": {
+     "id": "2978171"
+    },
+    "powo": {
+     "id": "64920-2"
+    },
+    "iucn": {
+     "id": "19892010",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00316,
+    "species": {
+     "scientificNameWithoutAuthor": "Eugenia pitanga",
+     "scientificNameAuthorship": "(O.Berg) Nied.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Eugenia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Eugenia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Myrtaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Myrtaceae"
+     },
+     "commonNames": [
+      "Pitanga"
+     ],
+     "scientificName": "Eugenia pitanga (O.Berg) Nied."
+    },
+    "gbif": {
+     "id": "5417304"
+    },
+    "powo": {
+     "id": "595536-1"
+    }
+   },
+   {
+    "score": 0.00293,
+    "species": {
+     "scientificNameWithoutAuthor": "Polycardia lateralis",
+     "scientificNameAuthorship": "O.Hoffm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Polycardia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Polycardia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Celastraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Celastraceae"
+     },
+     "commonNames": [],
+     "scientificName": "Polycardia lateralis O.Hoffm."
+    },
+    "gbif": {
+     "id": "3792158"
+    },
+    "powo": {
+     "id": "162391-1"
+    }
+   },
+   {
+    "score": 0.00268,
+    "species": {
+     "scientificNameWithoutAuthor": "Phyllanthus reticulatus",
+     "scientificNameAuthorship": "Poir.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Phyllanthus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phyllanthus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Phyllanthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phyllanthaceae"
+     },
+     "commonNames": [
+      "Potato bush",
+      "Black berried featherfoil",
+      "Black honey shrub"
+     ],
+     "scientificName": "Phyllanthus reticulatus Poir."
+    },
+    "gbif": {
+     "id": "5382478"
+    },
+    "powo": {
+     "id": "354573-1"
+    },
+    "iucn": {
+     "id": "168985",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00253,
+    "species": {
+     "scientificNameWithoutAuthor": "Chrysobalanus icaco",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Chrysobalanus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chrysobalanus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Chrysobalanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Chrysobalanaceae"
+     },
+     "commonNames": [
+      "Coco plum",
+      "Cocoplum",
+      "Icaco"
+     ],
+     "scientificName": "Chrysobalanus icaco L."
+    },
+    "gbif": {
+     "id": "2985082"
+    },
+    "powo": {
+     "id": "722181-1"
+    },
+    "iucn": {
+     "id": "72231760",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00251,
+    "species": {
+     "scientificNameWithoutAuthor": "Senna siamea",
+     "scientificNameAuthorship": "(Lam.) H.S.Irwin & Barneby",
+     "genus": {
+      "scientificNameWithoutAuthor": "Senna",
+      "scientificNameAuthorship": "",
+      "scientificName": "Senna"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Siamese cassia",
+      "Yellow cassia",
+      "Kassod Tree"
+     ],
+     "scientificName": "Senna siamea (Lam.) H.S.Irwin & Barneby"
+    },
+    "gbif": {
+     "id": "2956905"
+    },
+    "powo": {
+     "id": "911410-1"
+    },
+    "iucn": {
+     "id": "62027907",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00231,
+    "species": {
+     "scientificNameWithoutAuthor": "Olax psittacorum",
+     "scientificNameAuthorship": "(Lam.) Vahl",
+     "genus": {
+      "scientificNameWithoutAuthor": "Olax",
+      "scientificNameAuthorship": "",
+      "scientificName": "Olax"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Olacaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Olacaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Olax psittacorum (Lam.) Vahl"
+    },
+    "gbif": {
+     "id": "3686148"
+    },
+    "powo": {
+     "id": "608138-1"
+    },
+    "iucn": {
+     "id": "30558",
+     "category": "CR"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 479
+ }
+}

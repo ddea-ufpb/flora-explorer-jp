@@ -1,0 +1,310 @@
+{
+ "id": "foto-21",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "ee0f8843fb4f55a462a803cb19a5813d"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "ee0f8843fb4f55a462a803cb19a5813d",
+    "filename": "foto-21.jpg",
+    "organ": "fruit",
+    "score": 0.90137
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Cordia nodosa Lam.",
+  "results": [
+   {
+    "score": 0.83385,
+    "species": {
+     "scientificNameWithoutAuthor": "Cordia nodosa",
+     "scientificNameAuthorship": "Lam.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cordia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cordia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Cordia nodosa Lam."
+    },
+    "gbif": {
+     "id": "7295069"
+    },
+    "powo": {
+     "id": "114394-1"
+    },
+    "iucn": {
+     "id": "145499891",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02615,
+    "species": {
+     "scientificNameWithoutAuthor": "Lycianthes sanctaeclarae",
+     "scientificNameAuthorship": "(Greenm.) D'Arcy",
+     "genus": {
+      "scientificNameWithoutAuthor": "Lycianthes",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lycianthes"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Solanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Lycianthes sanctaeclarae (Greenm.) D'Arcy"
+    },
+    "gbif": {
+     "id": "3798946"
+    },
+    "powo": {
+     "id": "816272-1"
+    }
+   },
+   {
+    "score": 0.01427,
+    "species": {
+     "scientificNameWithoutAuthor": "Davilla rugosa",
+     "scientificNameAuthorship": "Poir.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Davilla",
+      "scientificNameAuthorship": "",
+      "scientificName": "Davilla"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Dilleniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Dilleniaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Davilla rugosa Poir."
+    },
+    "gbif": {
+     "id": "7303996"
+    },
+    "powo": {
+     "id": "328431-2"
+    }
+   },
+   {
+    "score": 0.01295,
+    "species": {
+     "scientificNameWithoutAuthor": "Rubus ellipticus",
+     "scientificNameAuthorship": "Sm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Rubus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rosaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rosaceae"
+     },
+     "commonNames": [
+      "Yellow Himalayan raspberry",
+      "Cheeseberry",
+      "Yellow raspberry"
+     ],
+     "scientificName": "Rubus ellipticus Sm."
+    },
+    "gbif": {
+     "id": "2991314"
+    },
+    "powo": {
+     "id": "736506-1"
+    },
+    "iucn": {
+     "id": "49484707",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00829,
+    "species": {
+     "scientificNameWithoutAuthor": "Antidesma laciniatum",
+     "scientificNameAuthorship": "Müll.Arg.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Antidesma",
+      "scientificNameAuthorship": "",
+      "scientificName": "Antidesma"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Phyllanthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phyllanthaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Antidesma laciniatum Müll.Arg."
+    },
+    "gbif": {
+     "id": "3076773"
+    },
+    "powo": {
+     "id": "338959-1"
+    },
+    "iucn": {
+     "id": "156093345",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00693,
+    "species": {
+     "scientificNameWithoutAuthor": "Miconia matthaei",
+     "scientificNameAuthorship": "Naudin",
+     "genus": {
+      "scientificNameWithoutAuthor": "Miconia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Miconia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Melastomataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Melastomataceae"
+     },
+     "commonNames": [],
+     "scientificName": "Miconia matthaei Naudin"
+    },
+    "gbif": {
+     "id": "3861216"
+    },
+    "powo": {
+     "id": "159332-2"
+    },
+    "iucn": {
+     "id": "205185595",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00651,
+    "species": {
+     "scientificNameWithoutAuthor": "Henriettea cuneata",
+     "scientificNameAuthorship": "(Standl.) L.O.Williams",
+     "genus": {
+      "scientificNameWithoutAuthor": "Henriettea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Henriettea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Melastomataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Melastomataceae"
+     },
+     "commonNames": [],
+     "scientificName": "Henriettea cuneata (Standl.) L.O.Williams"
+    },
+    "gbif": {
+     "id": "3861062"
+    },
+    "powo": {
+     "id": "120327-2"
+    },
+    "iucn": {
+     "id": "119868525",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00552,
+    "species": {
+     "scientificNameWithoutAuthor": "Witheringia maculata",
+     "scientificNameAuthorship": "(Standl. & C.V.Morton) Hunz.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Witheringia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Witheringia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Solanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Witheringia maculata (Standl. & C.V.Morton) Hunz."
+    },
+    "gbif": {
+     "id": "5581111"
+    },
+    "powo": {
+     "id": "269023-2"
+    }
+   },
+   {
+    "score": 0.003,
+    "species": {
+     "scientificNameWithoutAuthor": "Solanum candidum",
+     "scientificNameAuthorship": "Lindl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Solanum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Solanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanaceae"
+     },
+     "commonNames": [
+      "Fuzzyfruit nightshade",
+      "Fuzzy fruit nightshade"
+     ],
+     "scientificName": "Solanum candidum Lindl."
+    },
+    "gbif": {
+     "id": "2931041"
+    },
+    "powo": {
+     "id": "818589-1"
+    }
+   },
+   {
+    "score": 0.00278,
+    "species": {
+     "scientificNameWithoutAuthor": "Solanum leucopogon",
+     "scientificNameAuthorship": "Huber",
+     "genus": {
+      "scientificNameWithoutAuthor": "Solanum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Solanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Solanum leucopogon Huber"
+    },
+    "gbif": {
+     "id": "2930322"
+    },
+    "powo": {
+     "id": "239141-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 479
+ }
+}

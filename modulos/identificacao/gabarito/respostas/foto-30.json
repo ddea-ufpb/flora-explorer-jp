@@ -1,0 +1,312 @@
+{
+ "id": "foto-30",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "c5c16339bb354b104b8b7e5da82b2fa0"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "c5c16339bb354b104b8b7e5da82b2fa0",
+    "filename": "foto-30.jpg",
+    "organ": "leaf",
+    "score": 0.45576
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Gymnosphaera podophylla (Hook.) Copel.",
+  "results": [
+   {
+    "score": 0.08632,
+    "species": {
+     "scientificNameWithoutAuthor": "Gymnosphaera podophylla",
+     "scientificNameAuthorship": "(Hook.) Copel.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Gymnosphaera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Gymnosphaera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cyatheaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cyatheaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Gymnosphaera podophylla (Hook.) Copel."
+    },
+    "gbif": {
+     "id": "5530066"
+    },
+    "powo": {
+     "id": "17397240-1"
+    }
+   },
+   {
+    "score": 0.04311,
+    "species": {
+     "scientificNameWithoutAuthor": "Angiopteris evecta",
+     "scientificNameAuthorship": "(G.Forst.) Hoffm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Angiopteris",
+      "scientificNameAuthorship": "",
+      "scientificName": "Angiopteris"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Marattiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Marattiaceae"
+     },
+     "commonNames": [
+      "Madagascar Tree Fern",
+      "Mule's foot fern",
+      "Giant fern"
+     ],
+     "scientificName": "Angiopteris evecta (G.Forst.) Hoffm."
+    },
+    "gbif": {
+     "id": "5274878"
+    },
+    "powo": {
+     "id": "17021890-1"
+    }
+   },
+   {
+    "score": 0.0331,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis guineensis",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "African oil palm",
+      "Oil palm",
+      "Macaw fat"
+     ],
+     "scientificName": "Elaeis guineensis Jacq."
+    },
+    "gbif": {
+     "id": "2731882"
+    },
+    "powo": {
+     "id": "666802-1"
+    },
+    "iucn": {
+     "id": "13416970",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02353,
+    "species": {
+     "scientificNameWithoutAuthor": "Angiopteris smithii",
+     "scientificNameAuthorship": "Racib.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Angiopteris",
+      "scientificNameAuthorship": "",
+      "scientificName": "Angiopteris"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Marattiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Marattiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Angiopteris smithii Racib."
+    },
+    "gbif": {
+     "id": "5615607"
+    },
+    "powo": {
+     "id": "17022210-1"
+    }
+   },
+   {
+    "score": 0.01901,
+    "species": {
+     "scientificNameWithoutAuthor": "Cyathea atrovirens",
+     "scientificNameAuthorship": "(Langsd. & Fisch.) Domin",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cyathea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cyathea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Cyatheaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cyatheaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Cyathea atrovirens (Langsd. & Fisch.) Domin"
+    },
+    "gbif": {
+     "id": "7314524"
+    },
+    "powo": {
+     "id": "73118-2"
+    }
+   },
+   {
+    "score": 0.01657,
+    "species": {
+     "scientificNameWithoutAuthor": "Diplazium esculentum",
+     "scientificNameAuthorship": "(Retz.) Sw.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Diplazium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Diplazium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Aspleniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Aspleniaceae"
+     },
+     "commonNames": [
+      "Vegetable fern",
+      "Pahko^",
+      "Pohole"
+     ],
+     "scientificName": "Diplazium esculentum (Retz.) Sw."
+    },
+    "gbif": {
+     "id": "2650858"
+    },
+    "powo": {
+     "id": "17086810-1"
+    },
+    "iucn": {
+     "id": "194150",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01287,
+    "species": {
+     "scientificNameWithoutAuthor": "Thelypteris reticulata",
+     "scientificNameAuthorship": "(L.) Proctor",
+     "genus": {
+      "scientificNameWithoutAuthor": "Thelypteris",
+      "scientificNameAuthorship": "",
+      "scientificName": "Thelypteris"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Aspleniaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Aspleniaceae"
+     },
+     "commonNames": [
+      "Latticevein fern",
+      "Lattice Vein Fern"
+     ],
+     "scientificName": "Thelypteris reticulata (L.) Proctor"
+    },
+    "gbif": {
+     "id": "5275271"
+    },
+    "powo": {
+     "id": "252295-2"
+    }
+   },
+   {
+    "score": 0.00949,
+    "species": {
+     "scientificNameWithoutAuthor": "Nephrolepis biserrata",
+     "scientificNameAuthorship": "(Sw.) Schott",
+     "genus": {
+      "scientificNameWithoutAuthor": "Nephrolepis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Nephrolepis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Polypodiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Polypodiaceae"
+     },
+     "commonNames": [
+      "Giant swordfern",
+      "Giant sword fern",
+      "Large Sword Fern"
+     ],
+     "scientificName": "Nephrolepis biserrata (Sw.) Schott"
+    },
+    "gbif": {
+     "id": "2650936"
+    },
+    "powo": {
+     "id": "17160710-1"
+    }
+   },
+   {
+    "score": 0.0094,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis oleifera",
+     "scientificNameAuthorship": "(Kunth) Cortés",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "American oil palm"
+     ],
+     "scientificName": "Elaeis oleifera (Kunth) Cortés"
+    },
+    "gbif": {
+     "id": "8791596"
+    },
+    "powo": {
+     "id": "88982-2"
+    }
+   },
+   {
+    "score": 0.00909,
+    "species": {
+     "scientificNameWithoutAuthor": "Tmesipteris sigmatifolia",
+     "scientificNameAuthorship": "Chinnock",
+     "genus": {
+      "scientificNameWithoutAuthor": "Tmesipteris",
+      "scientificNameAuthorship": "",
+      "scientificName": "Tmesipteris"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Psilotaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Psilotaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Tmesipteris sigmatifolia Chinnock"
+    },
+    "gbif": {
+     "id": "3992372"
+    },
+    "powo": {
+     "id": "17462770-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 470
+ }
+}

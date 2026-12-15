@@ -24,7 +24,7 @@ TIMEOUT_HTTP_S = 5.0
 ESPERA_SAIDA_MAX_S = 600
 DESTINOS_EVENTO = ("captura", "catalogo", "mapa")
 
-LIMIAR_PADRAO = Decimal("0.50")
+LIMIAR_PADRAO = Decimal("0.75")  # calibrado com o gabarito (gabarito/respostas/README.md)
 ORCAMENTO_DIA_PADRAO = 450
 SIMULTANEAS_PADRAO = 10
 SIMULTANEAS_MAX = 20  # limite do Pl@ntNet por cliente

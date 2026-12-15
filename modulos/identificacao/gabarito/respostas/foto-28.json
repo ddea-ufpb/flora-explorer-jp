@@ -1,0 +1,96 @@
+{
+ "id": "foto-28",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "a6584149dfd0351b482aaf05246169b1"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "a6584149dfd0351b482aaf05246169b1",
+    "filename": "foto-28.jpg",
+    "organ": "flower",
+    "score": 0.74011
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "useful",
+  "bestMatch": "Ipomoea pes-caprae (L.) R. Br.",
+  "results": [
+   {
+    "score": 0.61182,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea pes-caprae",
+     "scientificNameAuthorship": "(L.) R. Br.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Beach morning glory",
+      "Bayhops",
+      "Goat's foot"
+     ],
+     "scientificName": "Ipomoea pes-caprae (L.) R. Br."
+    },
+    "gbif": {
+     "id": "7999386"
+    },
+    "iucn": {
+     "id": "68149961",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00197,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea batatas",
+     "scientificNameAuthorship": "(L.) Lam.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Sweetpotato",
+      "Sweet Potato",
+      "`Uala"
+     ],
+     "scientificName": "Ipomoea batatas (L.) Lam."
+    },
+    "gbif": {
+     "id": "2928551"
+    },
+    "powo": {
+     "id": "1101088-2"
+    },
+    "iucn": {
+     "id": "71775024",
+     "category": "DD"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 472
+ }
+}

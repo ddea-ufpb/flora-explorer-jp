@@ -47,7 +47,7 @@ def test_confianca_alta_com_especie_no_catalogo_identifica(processar, duplos) ->
         identificacoes(t["registro_id"])
     )
     assert (resultado, especie, nome) == ("identificado", 101, "Opuntia dillenii")
-    assert (confianca, limiar, provedor) == (Decimal("0.8700"), Decimal("0.5000"), "plantnet")
+    assert (confianca, limiar, provedor) == (Decimal("0.8700"), Decimal("0.7500"), "plantnet")
     assert tarefa_id == t["id"]
     assert tarefa(t["id"])[0] == "concluida"
     # Evidência: resposta bruta sem as imagens de referência (QUESTIONARIO 4.4).
@@ -76,7 +76,7 @@ def test_e1_vai_para_os_tres_destinos_com_os_campos_do_contrato(processar, duplo
         "especie_id": 101,
         "nome_sugerido": "Opuntia dillenii",
         "confianca": 0.87,
-        "limiar": 0.5,
+        "limiar": 0.75,
         "motivo": None,
     }
 
@@ -206,7 +206,7 @@ def test_falha_do_provedor_tres_vezes_rejeita_com_e1(processar, duplos, cenario)
         None,
         MOTIVO_FALHA,
     )
-    assert dados["limiar"] == 0.5
+    assert dados["limiar"] == 0.75
     assert len(eventos_na_saida(t["registro_id"])) == 3
 
 

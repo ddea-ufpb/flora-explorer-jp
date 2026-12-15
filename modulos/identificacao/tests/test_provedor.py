@@ -143,7 +143,7 @@ def test_padroes_do_questionario(monkeypatch) -> None:
     for nome in ("LIMIAR", "ORCAMENTO_DIA", "SIMULTANEAS"):
         monkeypatch.delenv(nome, raising=False)
     assert (config.limiar(), config.orcamento_dia(), config.simultaneas()) == (
-        Decimal("0.5000"),
+        Decimal("0.7500"),
         450,
         10,
     )

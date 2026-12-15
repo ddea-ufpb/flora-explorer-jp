@@ -1,0 +1,339 @@
+{
+ "id": "foto-24",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "c693e0d43e9740c9b0b1a7af36b2cd98"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "c693e0d43e9740c9b0b1a7af36b2cd98",
+    "filename": "foto-24.jpg",
+    "organ": "flower",
+    "score": 0.53071
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Calliandra parvifolia (Hook. & Arn.) Speg.",
+  "results": [
+   {
+    "score": 0.42239,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra parvifolia",
+     "scientificNameAuthorship": "(Hook. & Arn.) Speg.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Calliandra parvifolia (Hook. & Arn.) Speg."
+    },
+    "gbif": {
+     "id": "2981824"
+    },
+    "powo": {
+     "id": "42250-2"
+    },
+    "iucn": {
+     "id": "163032804",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.1625,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra surinamensis",
+     "scientificNameAuthorship": "Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Surinamese stickpea",
+      "Pink powder puff",
+      "Suriname stickpea"
+     ],
+     "scientificName": "Calliandra surinamensis Benth."
+    },
+    "gbif": {
+     "id": "2982188"
+    },
+    "powo": {
+     "id": "316281-2"
+    },
+    "iucn": {
+     "id": "170268073",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.07754,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra eriophylla",
+     "scientificNameAuthorship": "Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Fairyduster",
+      "Fairy duster",
+      "Mock mesquite"
+     ],
+     "scientificName": "Calliandra eriophylla Benth."
+    },
+    "gbif": {
+     "id": "2982181"
+    },
+    "powo": {
+     "id": "42149-2"
+    }
+   },
+   {
+    "score": 0.01967,
+    "species": {
+     "scientificNameWithoutAuthor": "Albizia julibrissin",
+     "scientificNameAuthorship": "Durazz.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Albizia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Albizia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Mimosa",
+      "Silktree",
+      "Mimosa tree"
+     ],
+     "scientificName": "Albizia julibrissin Durazz."
+    },
+    "gbif": {
+     "id": "2972983"
+    },
+    "powo": {
+     "id": "473275-1"
+    }
+   },
+   {
+    "score": 0.01489,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra pittieri",
+     "scientificNameAuthorship": "Standl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Carbonero de Avenidas"
+     ],
+     "scientificName": "Calliandra pittieri Standl."
+    },
+    "gbif": {
+     "id": "2981948"
+    },
+    "powo": {
+     "id": "42259-2"
+    },
+    "iucn": {
+     "id": "129738968",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01193,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra selloi",
+     "scientificNameAuthorship": "(Spreng.) J.F.Macbr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Pink Powderpuff"
+     ],
+     "scientificName": "Calliandra selloi (Spreng.) J.F.Macbr."
+    },
+    "gbif": {
+     "id": "2981788"
+    },
+    "powo": {
+     "id": "42298-2"
+    }
+   },
+   {
+    "score": 0.01084,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra houstoniana",
+     "scientificNameAuthorship": "(Mill.) Standl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Tree calliandra",
+      "Stickpea",
+      "Calliandra"
+     ],
+     "scientificName": "Calliandra houstoniana (Mill.) Standl."
+    },
+    "gbif": {
+     "id": "2982067"
+    },
+    "powo": {
+     "id": "42191-2"
+    },
+    "iucn": {
+     "id": "130103720",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00858,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra tweediei",
+     "scientificNameAuthorship": "Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Mexican flamebush"
+     ],
+     "scientificName": "Calliandra tweediei Benth."
+    },
+    "gbif": {
+     "id": "2982058"
+    },
+    "powo": {
+     "id": "42335-2"
+    },
+    "iucn": {
+     "id": "163032727",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00696,
+    "species": {
+     "scientificNameWithoutAuthor": "Calliandra riparia",
+     "scientificNameAuthorship": "Pittier",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calliandra",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calliandra"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Pink powder puff"
+     ],
+     "scientificName": "Calliandra riparia Pittier"
+    },
+    "gbif": {
+     "id": "2982275"
+    },
+    "powo": {
+     "id": "483259-1"
+    },
+    "iucn": {
+     "id": "151952191",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00417,
+    "species": {
+     "scientificNameWithoutAuthor": "Samanea saman",
+     "scientificNameAuthorship": "(Jacq.) Merr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Samanea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Samanea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Raintree",
+      "Monkey pod",
+      "French tamarind"
+     ],
+     "scientificName": "Samanea saman (Jacq.) Merr."
+    },
+    "gbif": {
+     "id": "2972960"
+    },
+    "powo": {
+     "id": "227126-2"
+    },
+    "iucn": {
+     "id": "144255307",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 477
+ }
+}
