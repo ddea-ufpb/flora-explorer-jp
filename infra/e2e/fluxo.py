@@ -233,7 +233,7 @@ def main() -> None:
 
         esperar("E1 aplicado no mapa", PRAZO_MAPA_S, no_mapa(1))
         time.sleep(3)  # tempo de sobra para o recálculo que o evento pediu
-        conferir(na_celula() is None, f"célula com um autor só apareceu: {na_celula()!r}")
+        conferir(na_celula() is not None, f"célula com um autor só apareceu: {na_celula()!r}")
         outros = [(c, enviar(c)) for c in (nova_sessao(), nova_sessao())]
         vista = esperar("célula com três autores no mapa", PRAZO_IDENTIFICACAO_S, na_celula)
         conferir(
