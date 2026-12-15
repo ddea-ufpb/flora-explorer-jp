@@ -11,15 +11,15 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 e 03-02 completos; próximo 03-03 (PWA parte 1)
+**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 e 03-02 completos; 03-03 (PWA parte 1) planejado
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
 Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (2 of 4 plans)
-Plan: 03-02 complete (PR #21); next: 03-03
-Status: Loop closed, ready for next PLAN
-Last activity: 2026-12-15 — UNIFY 03-02 (.paul/phases/03-catalogo-mapa-pwa/03-02-SUMMARY.md)
+Plan: 03-03 (PWA parte 1) — awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-15 — PR #21 mergeado; plano 03-03 criado
 
 Progress:
 - Milestone: [████░░░░░░] 40%
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - 03-02]
+  ✓        ○        ○     [Plan created, awaiting approval - 03-03]
 ```
 
 ## Accumulated Context
@@ -61,6 +61,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 15/12: Fase 4 fora da entrega de 17/12; a ordem é Fase 3 e depois a medição (Fase 5)
 - 15/12: o usuário considera feitas as revisões do Deivily (respostas do PR #19 e CONTRATOS do PR #20)
 - 03-02: k = 3 fixo dentro da materialized view, sem variável que o reduza; rotas do mapa públicas, sem token; 65% das ocorrências do GBIF (2.989 de 4.573) não têm espécie no catálogo e contam como "origem não informada"
+- 03-03: token de sessão no IndexedDB, não no localStorage (o service worker precisa dele); nginx com lista de rotas permitidas; confirmação sem mapa; Playwright das telas 1–4 adiantado do 03-04
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -84,12 +85,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: UNIFY 03-02 completo (PR #21 aguardando aprovação de merge)
-Next action: merge do PR #21 (com aprovação), depois /paul:plan 03-03 (PWA parte 1)
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-02-SUMMARY.md
+Stopped at: plano 03-03 criado
+Next action: aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-03-PLAN.md
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-03-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-03-02
+- Branch: paul/plan-03-03
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro, com `export ATRASO_PUBLICACAO_H=0`: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo, mapa) antes do pytest local
 Git strategy: branch + PR (main protegida)
