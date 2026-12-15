@@ -11,27 +11,27 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 e 03-02 completos; 03-03 (PWA parte 1) planejado
+**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 a 03-03 completos; falta o 03-04 (PWA parte 2)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (2 of 4 plans)
-Plan: 03-03 (PWA parte 1) — approved, APPLY in progress
-Status: APPLY in progress
-Last activity: 2026-12-15 — PR #21 mergeado; plano 03-03 criado
+Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (3 of 4 plans)
+Plan: 03-03 (PWA parte 1) — completo, loop fechado
+Status: Ready for next PLAN (03-04)
+Last activity: 2026-12-15 — plano 03-03 executado e fechado (PR #22)
 
 Progress:
 - Milestone: [████░░░░░░] 40%
 - Phase 2: [██████████] 100%
-- Phase 3: [█████░░░░░] 50%
+- Phase 3: [████████░░] 75%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan approved, applying - 03-03]
+  ✓        ✓        ✓     [Loop complete - 03-03]
 ```
 
 ## Accumulated Context
@@ -62,6 +62,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 15/12: o usuário considera feitas as revisões do Deivily (respostas do PR #19 e CONTRATOS do PR #20)
 - 03-02: k = 3 fixo dentro da materialized view, sem variável que o reduza; rotas do mapa públicas, sem token; 65% das ocorrências do GBIF (2.989 de 4.573) não têm espécie no catálogo e contam como "origem não informada"
 - 03-03: token de sessão no IndexedDB, não no localStorage (o service worker precisa dele); nginx com lista de rotas permitidas; confirmação sem mapa; Playwright das telas 1–4 adiantado do 03-04
+- 03-03: visual aprovado pelo usuário pelas imagens; teste no celular (AC-8) não feito, seguimos sem ele por decisão dele em 15/12
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -75,19 +76,21 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - `test_concorrencia` do catálogo: 1 falha não explicada em 15/12, seguida de 122 rodadas limpas; guardar a saída se voltar
 - Mapa: consulta contínua estima a hora de uma captura anônima; lotes diários resolveriam (decisão do grupo, /security-review 03-02)
 - Mapa: leituras isoladas de cerca de 2 s no baseline, causa não investigada (Fase 5)
+- PWA nunca aberta num celular real (AC-8 do 03-03): testar antes da defesa, pelo túnel ou por USB com `adb reverse`
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os planos 03-03 e 03-04 e a Fase 5
+- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para o plano 03-04 e a Fase 5
+- Túnel da Cloudflare: em 15/12 os endereços não entraram no DNS (erro 1016); ter o USB como plano B na demo
 - Máquina da demo: resolvida pelo usuário em 15/12 (casas dos alunos e laboratório). Hospedagem: a definir depois
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: plano 03-03 criado
-Next action: aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-03-PLAN.md
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-03-PLAN.md
+Stopped at: loop do 03-03 fechado; PR #22 aguardando merge
+Next action: merge do PR #22 (com aprovação do usuário) e /paul:plan do 03-04
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-03-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-03-03
