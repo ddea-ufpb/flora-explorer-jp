@@ -11,27 +11,27 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3 em planejamento (03-01 catálogo)
+**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 completo; próximo 03-02 (mapa)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 3 of 5 (Catálogo + Mapa + PWA) — Planning (0 of 4 plans)
-Plan: 03-01 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-15 — respostas da Fase 3 processadas (PR #19); criado .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
+Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (1 of 4 plans)
+Plan: 03-01 complete (PR #20); next: 03-02
+Status: Loop closed, ready for next PLAN
+Last activity: 2026-12-15 — UNIFY 03-01 (.paul/phases/03-catalogo-mapa-pwa/03-01-SUMMARY.md)
 
 Progress:
 - Milestone: [████░░░░░░] 40%
 - Phase 2: [██████████] 100%
-- Phase 3: [░░░░░░░░░░] 0%
+- Phase 3: [███░░░░░░░] 25%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [03-01 criado, aguardando aprovação]
+  ✓        ✓        ✓     [Loop complete - 03-01]
 ```
 
 ## Accumulated Context
@@ -57,6 +57,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Fase 3 (QUESTIONARIO-FASE3, PR #19): catálogo, telas 5–6, esqueleto da PWA e Playwright = Lucas; mapa, telas 1–4 e 7 = Deivily; foto na mesma origem do app (nginx repassa `/<bucket>/` ao S3 com o `Host` original), sem domínio próprio; mapa da demo por carga sintética via E1/E3 (`dados.sintetico`), sem coleta de campo; k contado na célula inteira antes dos filtros; invasora só aparece na tela quando houver alguma; lápide do E3 sem prazo
 - Fase 3 (PR #18): LIMIAR calibrado em 0,75 (precisão 94%, 16/17; cobertura 42%); resultado do calibrar.py reproduzido em 15/12
 - 03-01: eventos do catálogo entram por fila própria e workers os aplicam; totais por consulta, sem contador; carga sintética e Locust ficam no 03-02
+- 03-01 (revisão): falha passageira de evento tenta sem limite (E3 nunca é descartado); travar os pares antes de mudar a contribuição; datas de evento limitadas a 2000–2099. Repetir no mapa
+- 15/12: Fase 4 fora da entrega de 17/12; a ordem é Fase 3 e depois a medição (Fase 5)
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -67,10 +69,11 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - LIMIAR 0,75: amostra pequena e fotos talvez vistas no treino; rever com registros reais (PR #18)
 - Pool de captura e identificação não fecha quando o banco está fora (corrigido só em catálogo/mapa) (/code-review 02-04)
 - Pytest local divide o banco com os workers do Compose: banco de teste separado se incomodar (02-04)
+- `test_concorrencia` do catálogo: 1 falha não explicada em 15/12, seguida de 122 rodadas limpas; guardar a saída se voltar
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os 4 planos da Fase 3, a Fase 4 e a Fase 5
+- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os planos 03-02 a 03-04 e a Fase 5
 - Máquina da demo: o prazo de 12/12 (resposta 0.1) passou sem registro; sem confirmação do professor vale o plano B (notebook do Deivily)
 - PR #19 ainda sem a revisão do Deivily, embora traga respostas das seções dele (0.1, 3.x)
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
@@ -78,15 +81,14 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: Plan 03-01 created
-Next action: merge dos PRs #18 e #19 (com aprovação), aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
+Stopped at: UNIFY 03-01 completo (PR #20 aguardando aprovação de merge)
+Next action: merge do PR #20 (com aprovação), depois /paul:plan 03-02 (mapa)
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-01-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-03-01
-- Em 15/12 o docker não respondia no WSL: ligar o Docker Desktop (integração WSL) antes do APPLY
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
-- Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores antes do pytest local
+- Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo) antes do pytest local
 Git strategy: branch + PR (main protegida)
 
 ---
