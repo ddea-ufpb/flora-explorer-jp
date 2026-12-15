@@ -108,13 +108,43 @@ jobs:
           uv run ruff check infra
           uv run ruff format --check infra
 
+  pwa:
+    name: pwa
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pwa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pwa/package-lock.json
+
+      - name: Instalar dependências (lock obrigatório)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos
+        run: npm run tipos
+
+      - name: Testes
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
   imagem:
     name: imagem (${{ matrix.modulo }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        modulo: [captura, identificacao, catalogo, mapa]
+        modulo: [captura, identificacao, catalogo, mapa, pwa]
     steps:
       - uses: actions/checkout@v4
 
@@ -123,8 +153,9 @@ jobs:
       - name: Construir imagem
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: infra/docker/Dockerfile
+          # A PWA tem Dockerfile e contexto próprios; os módulos dividem um só.
+          context: ${{ matrix.modulo == 'pwa' && 'pwa' || '.' }}
+          file: ${{ matrix.modulo == 'pwa' && 'pwa/Dockerfile' || 'infra/docker/Dockerfile' }}
           build-args: MODULO=${{ matrix.modulo }}
           tags: flora-${{ matrix.modulo }}:ci
           load: true
@@ -199,6 +230,34 @@ jobs:
       - name: Fluxo ponta a ponta
         run: uv run --package flora-captura python infra/e2e/fluxo.py
 
+      # A PWA no Chromium, contra o mesmo stack: câmera falsa, fila offline, foto assinada e axe-core.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pwa/package-lock.json
+
+      - name: Instalar o Playwright
+        working-directory: pwa
+        run: |
+          npm ci
+          npx playwright install --with-deps --no-shell chromium
+
+      - name: PWA no navegador
+        working-directory: pwa
+        run: npm run e2e
+
+      - name: Guardar o trace da falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: |
+            pwa/playwright-report
+            pwa/test-results
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Logs em caso de falha
         if: failure()
         run: docker compose -f docker-compose.yml -f docker-compose.local.yml --profile apps logs --tail 200
@@ -206,14 +265,15 @@ jobs:
   ci-ok:
     name: ci-ok
     runs-on: ubuntu-latest
-    needs: [modulo, infra, imagem, e2e]
+    needs: [modulo, infra, pwa, imagem, e2e]
     if: always()
     steps:
-      - name: Exigir sucesso de módulos, infra, imagens e e2e
+      - name: Exigir sucesso de módulos, infra, PWA, imagens e e2e
         run: |
-          echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }} / imagem: ${{ needs.imagem.result }} / e2e: ${{ needs.e2e.result }}"
+          echo "modulo: ${{ needs.modulo.result }} / infra: ${{ needs.infra.result }} / pwa: ${{ needs.pwa.result }} / imagem: ${{ needs.imagem.result }} / e2e: ${{ needs.e2e.result }}"
           [ "${{ needs.modulo.result }}" = "success" ]
           [ "${{ needs.infra.result }}" = "success" ]
+          [ "${{ needs.pwa.result }}" = "success" ]
           [ "${{ needs.imagem.result }}" = "success" ]
           [ "${{ needs.e2e.result }}" = "success" ]
 
@@ -233,7 +293,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modulo: [captura, identificacao, catalogo, mapa]
+        modulo: [captura, identificacao, catalogo, mapa, pwa]
     env:
       MODULO: ${{ matrix.modulo }}
       DESTINO: ghcr.io/ddea-ufpb/flora-${{ matrix.modulo }}

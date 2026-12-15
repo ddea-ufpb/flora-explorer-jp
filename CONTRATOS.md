@@ -77,7 +77,23 @@ assinada por 5 min (3.4). A PWA consulta essa rota até o status ficar final.
 
 `DELETE /registros/{id}` (só o autor) → `204` e publica E3 (2.6).
 
-**Duplo para a PWA:** um servidor falso (MSW, no navegador) com as respostas acima.
+**Duplo para a PWA:** um servidor falso (MSW, nos testes) com as respostas acima.
+
+### Caminhos da PWA
+
+A PWA fala com as APIs e com as fotos pelo próprio endereço. O nginx dela repassa só isto, e qualquer
+outra rota de `/api/` dá `404`:
+
+| Caminho público | Destino |
+|---|---|
+| `POST /api/captura/sessao` | C1 |
+| `/api/captura/registros`, `/api/captura/registros/{id}` | C2 |
+| `/api/catalogo/{meu,coletivo,especies/{id}}` | C10 |
+| `/api/mapa/{celulas,referencia}` | C11 |
+| `GET /<FOTOS_BUCKET>/registros/*` | S3, com o `Host` original, que entra na assinatura |
+
+Uma rota nova para a PWA precisa entrar em `pwa/nginx/default.conf.template`. O token de sessão fica no
+IndexedDB do aparelho: o service worker também envia registros e não lê o `localStorage`.
 
 ### C3 · Foto para identificação (dono: `captura`; consumidor: `identificacao`)
 

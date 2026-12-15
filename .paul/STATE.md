@@ -17,8 +17,8 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 
 Milestone: v0.1 Initial Release
 Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (2 of 4 plans)
-Plan: 03-03 (PWA parte 1) — awaiting approval
-Status: PLAN created, ready for APPLY
+Plan: 03-03 (PWA parte 1) — approved, APPLY in progress
+Status: APPLY in progress
 Last activity: 2026-12-15 — PR #21 mergeado; plano 03-03 criado
 
 Progress:
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval - 03-03]
+  ✓        ○        ○     [Plan approved, applying - 03-03]
 ```
 
 ## Accumulated Context
@@ -79,7 +79,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
 - Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os planos 03-03 e 03-04 e a Fase 5
-- Máquina da demo: o prazo de 12/12 (resposta 0.1) passou sem registro; sem confirmação do professor vale o plano B (notebook do Deivily)
+- Máquina da demo: resolvida pelo usuário em 15/12 (casas dos alunos e laboratório). Hospedagem: a definir depois
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity

@@ -48,3 +48,8 @@ services:
   mapa-trabalhadores:
     image: flora-mapa:local
     pull_policy: never
+  pwa:
+    image: flora-pwa:local
+    pull_policy: build
+    build:
+      context: pwa

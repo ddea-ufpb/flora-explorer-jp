@@ -55,8 +55,9 @@ services:
       SESSAO_SEGREDO: ${SESSAO_SEGREDO:?defina no .env}
       INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
       S3_ENDPOINT: http://s3:8333
-      # A PWA (e o teste ponta a ponta) baixam a foto pelo host; o C3 continua assinando com s3:8333.
-      S3_ENDPOINT_PUBLICO: http://127.0.0.1:${S3_PORTA:-8333}
+      # A foto sai pelo mesmo endereço da PWA, e o nginx dela a repassa ao S3. Com túnel, é o endereço
+      # HTTPS dele (infra/demo/tunel.sh). O C3 continua assinando com s3:8333.
+      S3_ENDPOINT_PUBLICO: ${S3_ENDPOINT_PUBLICO:-http://127.0.0.1:${PORTA_PWA:-8080}}
       S3_ACESSO_CAPTURA: ${S3_ACESSO_CAPTURA:?defina no .env}
       S3_SEGREDO_CAPTURA: ${S3_SEGREDO_CAPTURA:?defina no .env}
       FOTOS_BUCKET: ${FOTOS_BUCKET:-flora-fotos}
@@ -201,6 +202,23 @@ services:
         condition: service_healthy
       catalogo:
         condition: service_healthy
+
+  # PWA: nginx com o app, as APIs e as fotos no mesmo endereço. É o único serviço que o túnel expõe.
+  pwa:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-pwa:${TAG:-latest}
+    pull_policy: always
+    environment:
+      FOTOS_BUCKET: ${FOTOS_BUCKET:-flora-fotos}
+    depends_on:
+      captura:
+        condition: service_healthy
+      catalogo:
+        condition: service_healthy
+      mapa:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORTA_PWA:-8080}:8000"
 
 volumes:
   dados_db:

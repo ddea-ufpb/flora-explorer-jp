@@ -9,6 +9,8 @@
 /modulos/identificacao/   @LucasGabrielFontes
 /modulos/catalogo/        @LucasGabrielFontes
 
+/pwa/                     @LucasGabrielFontes @dbreno
+
 /infra/                   @dbreno @LucasGabrielFontes
 /.github/                 @dbreno @LucasGabrielFontes
 /docker-compose.yml       @dbreno @LucasGabrielFontes

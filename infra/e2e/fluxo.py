@@ -4,7 +4,8 @@ Faz o papel da PWA contra o stack de pé (infra/e2e/subir.sh):
 1. sessão anônima (C1) e envio de um JPEG com EXIF e GPS de um ponto de João Pessoa (C2);
 2. espera a captura comprimir, a identificação pedir a foto (C3), chamar o plantnet-falso (cenário
    "alta": Opuntia dillenii 0,87), resolver pelo C5 real e devolver o E1 à captura;
-3. confere o resultado, a foto sem EXIF e, no banco, a tarefa e a saída da identificação;
+3. confere o resultado, a foto sem EXIF (pelo nginx da PWA, que não dá acesso às rotas internas) e,
+   no banco, a tarefa e a saída da identificação;
 4. espera a espécie aparecer no catálogo pessoal, no coletivo e no detalhe;
 5. confere o k ≥ 3 do mapa: com um autor a célula não aparece; com três, aparece;
 6. apaga o registro (E3) e espera a identificação, o catálogo e o mapa apagarem o que tinham dele.
@@ -15,6 +16,7 @@ Uso: uv run --package flora-captura python infra/e2e/fluxo.py
 Sai com código 1 na primeira expectativa não cumprida, mostrando o último estado visto.
 """
 
+import http.client
 import io
 import os
 import sys
@@ -53,6 +55,61 @@ def ler_env() -> dict[str, str]:
                 chave, valor = linha.split("=", 1)
                 valores[chave.strip()] = valor.strip().strip("'\"")
     return {**valores, **os.environ}
+
+
+def pedir_cru(base: str, metodo: str, rota: str) -> tuple[int, bool]:
+    """Pede a rota como foi escrita (o httpx resolveria ".."). Devolve o status e se veio a SPA."""
+    conexao = http.client.HTTPConnection(base.removeprefix("http://"), timeout=10)
+    try:
+        conexao.request(metodo, rota)
+        resposta = conexao.getresponse()
+        return resposta.status, b'<div id="raiz">' in resposta.read()
+    finally:
+        conexao.close()
+
+
+def conferir_proxy(base: str, foto_url: str, registro_id: str, sessao: dict[str, str]) -> None:
+    """O nginx da PWA só repassa o que está na lista dele (plano 03-03, AC-1)."""
+    alvo = foto_url.removeprefix(base)
+    caminho, _, query = alvo.partition("?")
+    bucket = caminho.split("/")[1]
+
+    api = httpx.get(f"{base}/api/captura/registros/{registro_id}", headers=sessao, timeout=10)
+    conferir(api.status_code == 200, f"registro pelo proxy → {api.status_code}")
+    sem_token = httpx.get(f"{base}/api/catalogo/meu", timeout=10)
+    conferir(sem_token.status_code == 401, f"catálogo sem token → {sem_token.status_code}")
+    celulas = httpx.get(f"{base}/api/mapa/celulas", params={"bbox": "1,2"}, timeout=10)
+    conferir(celulas.status_code == 422, f"a query não chegou ao mapa → {celulas.status_code}")
+
+    interna = f"interno/registros/{registro_id}/foto"
+    proibidos = [
+        ("GET", caminho),  # sem assinatura
+        ("GET", alvo[:-4] + ("0000" if alvo[-4:] != "0000" else "1111")),  # assinatura alterada
+        ("GET", f"/{bucket}/brutas/{registro_id}?{query}"),
+        ("GET", f"/{bucket}/?{query}"),
+        ("PUT", alvo),
+        ("DELETE", alvo),
+        ("GET", f"/api/captura/{interna}"),
+        ("GET", f"/api/captura/registros/../{interna}"),
+        ("GET", f"/api/captura/registros/%2e%2e/{interna}"),
+        ("GET", f"/api/captura/registros/..%2f{interna.replace('/', '%2f')}"),
+        ("GET", "/api/catalogo/../interno/especies"),
+        ("GET", "/interno/especies"),
+        ("POST", "/eventos"),
+        ("POST", "/api/captura/eventos"),
+        ("POST", "/api/catalogo/eventos"),
+        ("POST", "/api/mapa/eventos"),
+        ("GET", "/api/captura/docs"),
+        ("GET", "/api/captura/openapi.json"),
+        ("GET", "/openapi.json"),
+    ]
+    for metodo, rota in proibidos:
+        status, spa = pedir_cru(base, metodo, rota)
+        # Rota que não é arquivo nem API devolve o index.html da SPA: também não alcança o módulo.
+        conferir(
+            status in (400, 403, 404, 405) or (status == 200 and spa),
+            f"o proxy deixou passar {metodo} {rota.partition('?')[0]} → {status}",
+        )
 
 
 def esperar(descricao: str, prazo_s: float, passo: Callable[[], object]) -> object:
@@ -95,6 +152,7 @@ def main() -> None:
     captura = f"http://127.0.0.1:{env.get('PORTA_CAPTURA') or '8001'}"
     catalogo = f"http://127.0.0.1:{env.get('PORTA_CATALOGO') or '8003'}"
     mapa = f"http://127.0.0.1:{env.get('PORTA_MAPA') or '8004'}"
+    pwa = f"http://127.0.0.1:{env.get('PORTA_PWA') or '8080'}"
     conferir(
         env.get("ATRASO_PUBLICACAO_H") == "0",
         "suba o stack e rode este script com ATRASO_PUBLICACAO_H=0: o mapa é conferido na hora",
@@ -165,7 +223,11 @@ def main() -> None:
         imagem = Image.open(io.BytesIO(foto.content))
         conferir(not imagem.getexif(), f"a foto entregue ainda tem EXIF: {dict(imagem.getexif())}")
         conferir(max(imagem.size) <= 1600, f"foto não foi reduzida: {imagem.size}")
-        print(f"3. foto {imagem.size[0]}×{imagem.size[1]} sem EXIF")
+        conferir(corpo["foto_url"].startswith(f"{pwa}/"), "foto fora do endereço da PWA")
+        conferir_proxy(pwa, corpo["foto_url"], registro_id, cabecalhos)
+        print(
+            f"3. foto {imagem.size[0]}×{imagem.size[1]} sem EXIF, pela PWA; rotas internas fechadas"
+        )
 
         # 4. Tarefa e saída da identificação
         tarefas = consulta(
