@@ -1,0 +1,339 @@
+{
+ "id": "foto-39",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "f4aa3f50b65395e51cea495b4aeef863"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "f4aa3f50b65395e51cea495b4aeef863",
+    "filename": "foto-39.jpg",
+    "organ": "habit",
+    "score": 0.90444
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Elaeis guineensis Jacq.",
+  "results": [
+   {
+    "score": 0.22959,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis guineensis",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "African oil palm",
+      "Oil palm",
+      "Macaw fat"
+     ],
+     "scientificName": "Elaeis guineensis Jacq."
+    },
+    "gbif": {
+     "id": "2731882"
+    },
+    "powo": {
+     "id": "666802-1"
+    },
+    "iucn": {
+     "id": "13416970",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.14276,
+    "species": {
+     "scientificNameWithoutAuthor": "Welfia regia",
+     "scientificNameAuthorship": "H.Wendl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Welfia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Welfia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Amargo Palm"
+     ],
+     "scientificName": "Welfia regia H.Wendl."
+    },
+    "gbif": {
+     "id": "2738927"
+    },
+    "powo": {
+     "id": "670285-1"
+    }
+   },
+   {
+    "score": 0.10394,
+    "species": {
+     "scientificNameWithoutAuthor": "Attalea dubia",
+     "scientificNameAuthorship": "(Mart.) Burret",
+     "genus": {
+      "scientificNameWithoutAuthor": "Attalea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Attalea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Attalea dubia (Mart.) Burret"
+    },
+    "gbif": {
+     "id": "2732744"
+    },
+    "powo": {
+     "id": "26562-2"
+    }
+   },
+   {
+    "score": 0.05521,
+    "species": {
+     "scientificNameWithoutAuthor": "Ravenea robustior",
+     "scientificNameAuthorship": "Jum. & H.Perrier",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ravenea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ravenea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Ravenea robustior Jum. & H.Perrier"
+    },
+    "gbif": {
+     "id": "2739041"
+    },
+    "powo": {
+     "id": "669551-1"
+    },
+    "iucn": {
+     "id": "38678",
+     "category": "NT"
+    }
+   },
+   {
+    "score": 0.05018,
+    "species": {
+     "scientificNameWithoutAuthor": "Elaeis oleifera",
+     "scientificNameAuthorship": "(Kunth) Cortés",
+     "genus": {
+      "scientificNameWithoutAuthor": "Elaeis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Elaeis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "American oil palm"
+     ],
+     "scientificName": "Elaeis oleifera (Kunth) Cortés"
+    },
+    "gbif": {
+     "id": "8791596"
+    },
+    "powo": {
+     "id": "88982-2"
+    }
+   },
+   {
+    "score": 0.02204,
+    "species": {
+     "scientificNameWithoutAuthor": "Attalea cohune",
+     "scientificNameAuthorship": "Mart.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Attalea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Attalea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Cohune palm",
+      "American oil palm",
+      "Cohune nut"
+     ],
+     "scientificName": "Attalea cohune Mart."
+    },
+    "gbif": {
+     "id": "2732676"
+    },
+    "powo": {
+     "id": "26558-2"
+    },
+    "iucn": {
+     "id": "39065",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01941,
+    "species": {
+     "scientificNameWithoutAuthor": "Phytelephas aequatorialis",
+     "scientificNameAuthorship": "Spruce",
+     "genus": {
+      "scientificNameWithoutAuthor": "Phytelephas",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phytelephas"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Ivory palm",
+      "Ecuadorian Ivory Palm",
+      "Ecuadorian Tagua Palm"
+     ],
+     "scientificName": "Phytelephas aequatorialis Spruce"
+    },
+    "gbif": {
+     "id": "2736296"
+    },
+    "powo": {
+     "id": "668982-1"
+    },
+    "iucn": {
+     "id": "43981",
+     "category": "NT"
+    }
+   },
+   {
+    "score": 0.01803,
+    "species": {
+     "scientificNameWithoutAuthor": "Encephalartos hildebrandtii",
+     "scientificNameAuthorship": "A.Braun & C.D.Bouché",
+     "genus": {
+      "scientificNameWithoutAuthor": "Encephalartos",
+      "scientificNameAuthorship": "",
+      "scientificName": "Encephalartos"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Zamiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Zamiaceae"
+     },
+     "commonNames": [
+      "Mombasa Cycad",
+      "Mombasa cycadGiryama: Kisapo",
+      "Hildebrandt's Bread Tree"
+     ],
+     "scientificName": "Encephalartos hildebrandtii A.Braun & C.D.Bouché"
+    },
+    "gbif": {
+     "id": "2683713"
+    },
+    "powo": {
+     "id": "297092-1"
+    },
+    "iucn": {
+     "id": "41931",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01549,
+    "species": {
+     "scientificNameWithoutAuthor": "Raphia farinifera",
+     "scientificNameAuthorship": "(Gaertn.) Hyl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Raphia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Raphia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Raffia palm",
+      "Raphia Palm",
+      "Madagascar raffia palm"
+     ],
+     "scientificName": "Raphia farinifera (Gaertn.) Hyl."
+    },
+    "gbif": {
+     "id": "5293210"
+    },
+    "powo": {
+     "id": "669503-1"
+    },
+    "iucn": {
+     "id": "95366641",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01266,
+    "species": {
+     "scientificNameWithoutAuthor": "Oenocarpus bataua",
+     "scientificNameAuthorship": "Mart.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Oenocarpus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Oenocarpus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Arecaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Arecaceae"
+     },
+     "commonNames": [
+      "Bataua palm",
+      "Kumbu",
+      "Seje palm"
+     ],
+     "scientificName": "Oenocarpus bataua Mart."
+    },
+    "gbif": {
+     "id": "2735462"
+    },
+    "powo": {
+     "id": "668510-1"
+    },
+    "iucn": {
+     "id": "61985278",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 461
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "id": "foto-35",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "cee547fcda528060a1292b132001c4e3"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "cee547fcda528060a1292b132001c4e3",
+    "filename": "foto-35.jpg",
+    "organ": "fruit",
+    "score": 0.94088
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Loranthus europaeus Jacq.",
+  "results": [
+   {
+    "score": 0.06193,
+    "species": {
+     "scientificNameWithoutAuthor": "Loranthus europaeus",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Loranthus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Loranthus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Loranthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Loranthaceae"
+     },
+     "commonNames": [
+      "Yellow berried Mistletoe",
+      "European loranthus",
+      "Twisted willow"
+     ],
+     "scientificName": "Loranthus europaeus Jacq."
+    },
+    "gbif": {
+     "id": "5639535"
+    },
+    "powo": {
+     "id": "549404-1"
+    }
+   },
+   {
+    "score": 0.05149,
+    "species": {
+     "scientificNameWithoutAuthor": "Spondias mombin",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Spondias",
+      "scientificNameAuthorship": "",
+      "scientificName": "Spondias"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Anacardiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Anacardiaceae"
+     },
+     "commonNames": [
+      "Hog plum",
+      "Yellow mombin",
+      "Hogplum"
+     ],
+     "scientificName": "Spondias mombin L."
+    },
+    "gbif": {
+     "id": "3190593"
+    },
+    "powo": {
+     "id": "71480-1"
+    },
+    "iucn": {
+     "id": "61984209",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.03548,
+    "species": {
+     "scientificNameWithoutAuthor": "Manilkara huberi",
+     "scientificNameAuthorship": "(Ducke) Standl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Manilkara",
+      "scientificNameAuthorship": "",
+      "scientificName": "Manilkara"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Sapotaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sapotaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Manilkara huberi (Ducke) Standl."
+    },
+    "gbif": {
+     "id": "2885087"
+    },
+    "powo": {
+     "id": "152609-2"
+    }
+   },
+   {
+    "score": 0.03295,
+    "species": {
+     "scientificNameWithoutAuthor": "Karpatiosorbus latifolia",
+     "scientificNameAuthorship": "(Lam.) Sennikov & Kurtto",
+     "genus": {
+      "scientificNameWithoutAuthor": "Karpatiosorbus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Karpatiosorbus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rosaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rosaceae"
+     },
+     "commonNames": [
+      "Broad leaved Whitebeam",
+      "Fontainebleau service tree",
+      "French hales"
+     ],
+     "scientificName": "Karpatiosorbus latifolia (Lam.) Sennikov & Kurtto"
+    },
+    "gbif": {
+     "id": "9306058"
+    },
+    "powo": {
+     "id": "77164952-1"
+    }
+   },
+   {
+    "score": 0.02164,
+    "species": {
+     "scientificNameWithoutAuthor": "Irvingia gabonensis",
+     "scientificNameAuthorship": "(Aubry-Lecomte ex O'Rorke) Baill.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Irvingia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Irvingia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Irvingiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Irvingiaceae"
+     },
+     "commonNames": [
+      "Dikabread tree",
+      "Dikanut",
+      "Dikanut tree"
+     ],
+     "scientificName": "Irvingia gabonensis (Aubry-Lecomte ex O'Rorke) Baill."
+    },
+    "gbif": {
+     "id": "5380976"
+    },
+    "powo": {
+     "id": "813766-1"
+    },
+    "iucn": {
+     "id": "33055",
+     "category": "LR/nt"
+    }
+   },
+   {
+    "score": 0.01754,
+    "species": {
+     "scientificNameWithoutAuthor": "Peteniodendron durlandii",
+     "scientificNameAuthorship": "(Standl.) Lundell",
+     "genus": {
+      "scientificNameWithoutAuthor": "Peteniodendron",
+      "scientificNameAuthorship": "",
+      "scientificName": "Peteniodendron"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Sapotaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sapotaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Peteniodendron durlandii (Standl.) Lundell"
+    },
+    "gbif": {
+     "id": "2884859"
+    },
+    "powo": {
+     "id": "191152-2"
+    }
+   },
+   {
+    "score": 0.01603,
+    "species": {
+     "scientificNameWithoutAuthor": "Geophila repens",
+     "scientificNameAuthorship": "(L.) I.M.Johnst.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Geophila",
+      "scientificNameAuthorship": "",
+      "scientificName": "Geophila"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [
+      "Corrida Yerba De Guava"
+     ],
+     "scientificName": "Geophila repens (L.) I.M.Johnst."
+    },
+    "gbif": {
+     "id": "5340379"
+    },
+    "powo": {
+     "id": "109024-2"
+    }
+   },
+   {
+    "score": 0.01242,
+    "species": {
+     "scientificNameWithoutAuthor": "Casearia pitumba",
+     "scientificNameAuthorship": "Sleumer",
+     "genus": {
+      "scientificNameWithoutAuthor": "Casearia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Casearia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Salicaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Salicaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Casearia pitumba Sleumer"
+    },
+    "gbif": {
+     "id": "7499281"
+    },
+    "powo": {
+     "id": "297979-2"
+    },
+    "iucn": {
+     "id": "179289252",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01194,
+    "species": {
+     "scientificNameWithoutAuthor": "Sacoglottis cydonioides",
+     "scientificNameAuthorship": "Cuatrec.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Sacoglottis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sacoglottis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Humiriaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Humiriaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Sacoglottis cydonioides Cuatrec."
+    },
+    "gbif": {
+     "id": "3649046"
+    },
+    "powo": {
+     "id": "225096-2"
+    },
+    "iucn": {
+     "id": "62019043",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0116,
+    "species": {
+     "scientificNameWithoutAuthor": "Lacmellea panamensis",
+     "scientificNameAuthorship": "(Woodson) Markgr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Lacmellea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lacmellea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Lacmellea panamensis (Woodson) Markgr."
+    },
+    "gbif": {
+     "id": "3617831"
+    },
+    "powo": {
+     "id": "134499-2"
+    },
+    "iucn": {
+     "id": "176102112",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 465
+ }
+}

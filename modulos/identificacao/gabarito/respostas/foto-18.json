@@ -1,0 +1,341 @@
+{
+ "id": "foto-18",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "95f79a4f9c2e0ece0c117cb638c9efab"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "95f79a4f9c2e0ece0c117cb638c9efab",
+    "filename": "foto-18.jpg",
+    "organ": "bark",
+    "score": 0.87978
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Cecropia pachystachya Trécul",
+  "results": [
+   {
+    "score": 0.04577,
+    "species": {
+     "scientificNameWithoutAuthor": "Cecropia pachystachya",
+     "scientificNameAuthorship": "Trécul",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cecropia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cecropia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Urticaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Urticaceae"
+     },
+     "commonNames": [
+      "Ambay pumpwood",
+      "Cecropia",
+      "Pumpwood"
+     ],
+     "scientificName": "Cecropia pachystachya Trécul"
+    },
+    "gbif": {
+     "id": "4013385"
+    },
+    "powo": {
+     "id": "50908-2"
+    },
+    "iucn": {
+     "id": "211565090",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.03997,
+    "species": {
+     "scientificNameWithoutAuthor": "Bowdichia virgilioides",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Bowdichia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Bowdichia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Bowdichia virgilioides Kunth"
+    },
+    "gbif": {
+     "id": "2975476"
+    },
+    "powo": {
+     "id": "482144-1"
+    },
+    "iucn": {
+     "id": "62021373",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.03197,
+    "species": {
+     "scientificNameWithoutAuthor": "Pandanus sylvestris",
+     "scientificNameAuthorship": "Bory",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pandanus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pandanus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Pandanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pandanaceae"
+     },
+     "commonNames": [
+      "Locusa"
+     ],
+     "scientificName": "Pandanus sylvestris Bory"
+    },
+    "gbif": {
+     "id": "5327675"
+    },
+    "powo": {
+     "id": "671542-1"
+    }
+   },
+   {
+    "score": 0.02942,
+    "species": {
+     "scientificNameWithoutAuthor": "Psydrax odoratus",
+     "scientificNameAuthorship": "(G.Forst.) A.C.Sm. & S.P.Darwin",
+     "genus": {
+      "scientificNameWithoutAuthor": "Psydrax",
+      "scientificNameAuthorship": "",
+      "scientificName": "Psydrax"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [
+      "Alahe'E",
+      "Lamboto",
+      "Shiny leaved Canthium"
+     ],
+     "scientificName": "Psydrax odoratus (G.Forst.) A.C.Sm. & S.P.Darwin"
+    },
+    "gbif": {
+     "id": "2893185"
+    },
+    "powo": {
+     "id": "945364-1"
+    }
+   },
+   {
+    "score": 0.01334,
+    "species": {
+     "scientificNameWithoutAuthor": "Cecropia obtusifolia",
+     "scientificNameAuthorship": "Bertol.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cecropia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cecropia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Urticaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Urticaceae"
+     },
+     "commonNames": [
+      "Trumpet tree",
+      "Trumpet",
+      "Blunt leaved trumpet tree"
+     ],
+     "scientificName": "Cecropia obtusifolia Bertol."
+    },
+    "gbif": {
+     "id": "2984473"
+    },
+    "powo": {
+     "id": "850947-1"
+    },
+    "iucn": {
+     "id": "219964819",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01271,
+    "species": {
+     "scientificNameWithoutAuthor": "Flindersia schottiana",
+     "scientificNameAuthorship": "F.Muell.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Flindersia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Flindersia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rutaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rutaceae"
+     },
+     "commonNames": [
+      "Silver Ash",
+      "Bumpy Ash",
+      "Cudgerie"
+     ],
+     "scientificName": "Flindersia schottiana F.Muell."
+    },
+    "gbif": {
+     "id": "7374217"
+    },
+    "powo": {
+     "id": "578496-1"
+    },
+    "iucn": {
+     "id": "38150",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0122,
+    "species": {
+     "scientificNameWithoutAuthor": "Populus × canescens",
+     "scientificNameAuthorship": "(Aiton) Sm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Populus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Populus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Salicaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Salicaceae"
+     },
+     "commonNames": [
+      "Gray poplar",
+      "Grey poplar",
+      "Matchwood poplar"
+     ],
+     "scientificName": "Populus × canescens (Aiton) Sm."
+    },
+    "gbif": {
+     "id": "3040185"
+    },
+    "powo": {
+     "id": "776626-1"
+    }
+   },
+   {
+    "score": 0.01012,
+    "species": {
+     "scientificNameWithoutAuthor": "Vochysia haenkeana",
+     "scientificNameAuthorship": "Mart.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Vochysia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vochysia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Vochysiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vochysiaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Vochysia haenkeana Mart."
+    },
+    "gbif": {
+     "id": "7288369"
+    },
+    "powo": {
+     "id": "871083-1"
+    },
+    "iucn": {
+     "id": "193975819",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00957,
+    "species": {
+     "scientificNameWithoutAuthor": "Gyrocarpus americanus",
+     "scientificNameAuthorship": "Jacq.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Gyrocarpus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Gyrocarpus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Hernandiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hernandiaceae"
+     },
+     "commonNames": [
+      "Helicopter tree",
+      "Coolamon tree",
+      "Gyro damson"
+     ],
+     "scientificName": "Gyrocarpus americanus Jacq."
+    },
+    "gbif": {
+     "id": "7326414"
+    },
+    "powo": {
+     "id": "170637-1"
+    },
+    "iucn": {
+     "id": "145824684",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00946,
+    "species": {
+     "scientificNameWithoutAuthor": "Cananga odorata",
+     "scientificNameAuthorship": "(Lam.) Hook.f. & Thomson",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cananga",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cananga"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Annonaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Annonaceae"
+     },
+     "commonNames": [
+      "Ylang Ylang",
+      "Perfume tree",
+      "Cananga tree"
+     ],
+     "scientificName": "Cananga odorata (Lam.) Hook.f. & Thomson"
+    },
+    "gbif": {
+     "id": "5407583"
+    },
+    "powo": {
+     "id": "72580-1"
+    },
+    "iucn": {
+     "id": "61984545",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 482
+ }
+}

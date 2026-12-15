@@ -1,0 +1,344 @@
+{
+ "id": "foto-26",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "884d786c45d555b1a2b0e3cc2a3763ee"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "884d786c45d555b1a2b0e3cc2a3763ee",
+    "filename": "foto-26.jpg",
+    "organ": "flower",
+    "score": 0.61791
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Hydrocleys nymphoides (Humb. & Bonpl. ex Willd.) Buchenau",
+  "results": [
+   {
+    "score": 0.76485,
+    "species": {
+     "scientificNameWithoutAuthor": "Hydrocleys nymphoides",
+     "scientificNameAuthorship": "(Humb. & Bonpl. ex Willd.) Buchenau",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hydrocleys",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocleys"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Alismataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Alismataceae"
+     },
+     "commonNames": [
+      "Water poppy",
+      "Waterpoppy"
+     ],
+     "scientificName": "Hydrocleys nymphoides (Humb. & Bonpl. ex Willd.) Buchenau"
+    },
+    "gbif": {
+     "id": "2864584"
+    },
+    "powo": {
+     "id": "58399-1"
+    }
+   },
+   {
+    "score": 0.03018,
+    "species": {
+     "scientificNameWithoutAuthor": "Hydrocharis morsus-ranae",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hydrocharis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocharis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Hydrocharitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocharitaceae"
+     },
+     "commonNames": [
+      "Frogbit",
+      "Common Frogbit",
+      "European Frogbit"
+     ],
+     "scientificName": "Hydrocharis morsus-ranae L."
+    },
+    "gbif": {
+     "id": "5329266"
+    },
+    "powo": {
+     "id": "431799-1"
+    },
+    "iucn": {
+     "id": "164128",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02117,
+    "species": {
+     "scientificNameWithoutAuthor": "Sagittaria guayanensis",
+     "scientificNameAuthorship": "Kunth",
+     "genus": {
+      "scientificNameWithoutAuthor": "Sagittaria",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sagittaria"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Alismataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Alismataceae"
+     },
+     "commonNames": [
+      "Guyanese Arrowhead",
+      "Swamp potato",
+      "Arrowhead lily"
+     ],
+     "scientificName": "Sagittaria guayanensis Kunth"
+    },
+    "gbif": {
+     "id": "5329055"
+    },
+    "powo": {
+     "id": "58497-1"
+    },
+    "iucn": {
+     "id": "168736",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.02102,
+    "species": {
+     "scientificNameWithoutAuthor": "Hydrocleys martii",
+     "scientificNameAuthorship": "Seub.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Hydrocleys",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocleys"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Alismataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Alismataceae"
+     },
+     "commonNames": [],
+     "scientificName": "Hydrocleys martii Seub."
+    },
+    "gbif": {
+     "id": "2864577"
+    },
+    "powo": {
+     "id": "278481-2"
+    }
+   },
+   {
+    "score": 0.00918,
+    "species": {
+     "scientificNameWithoutAuthor": "Limnocharis flava",
+     "scientificNameAuthorship": "(L.) Buchenau",
+     "genus": {
+      "scientificNameWithoutAuthor": "Limnocharis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Limnocharis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Alismataceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Alismataceae"
+     },
+     "commonNames": [
+      "Sawah lettuce",
+      "Yellow Velvetleaf",
+      "Sawah flower-rush"
+     ],
+     "scientificName": "Limnocharis flava (L.) Buchenau"
+    },
+    "gbif": {
+     "id": "5328736"
+    },
+    "powo": {
+     "id": "58404-1"
+    }
+   },
+   {
+    "score": 0.00539,
+    "species": {
+     "scientificNameWithoutAuthor": "Stratiotes aloides",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Stratiotes",
+      "scientificNameAuthorship": "",
+      "scientificName": "Stratiotes"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Hydrocharitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocharitaceae"
+     },
+     "commonNames": [
+      "Water soldier",
+      "Water pineapple",
+      "Water aloe"
+     ],
+     "scientificName": "Stratiotes aloides L."
+    },
+    "gbif": {
+     "id": "5329192"
+    },
+    "powo": {
+     "id": "431936-1"
+    },
+    "iucn": {
+     "id": "167872",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00459,
+    "species": {
+     "scientificNameWithoutAuthor": "Ottelia ulvifolia",
+     "scientificNameAuthorship": "(Planch.) Walp.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ottelia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ottelia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Hydrocharitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocharitaceae"
+     },
+     "commonNames": [
+      "Water Lettuce",
+      "Yellow Waterpistol"
+     ],
+     "scientificName": "Ottelia ulvifolia (Planch.) Walp."
+    },
+    "gbif": {
+     "id": "5329480"
+    },
+    "powo": {
+     "id": "431904-1"
+    },
+    "iucn": {
+     "id": "185699",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00229,
+    "species": {
+     "scientificNameWithoutAuthor": "Ottelia alismoides",
+     "scientificNameAuthorship": "(L.) Pers.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ottelia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ottelia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Hydrocharitaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Hydrocharitaceae"
+     },
+     "commonNames": [
+      "Duck lettuce",
+      "Ducklettuce",
+      "Waterplantain Ottelia"
+     ],
+     "scientificName": "Ottelia alismoides (L.) Pers."
+    },
+    "gbif": {
+     "id": "5329515"
+    },
+    "powo": {
+     "id": "1080475-2"
+    },
+    "iucn": {
+     "id": "164482",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00228,
+    "species": {
+     "scientificNameWithoutAuthor": "Nymphoides indica",
+     "scientificNameAuthorship": "(L.) Kuntze",
+     "genus": {
+      "scientificNameWithoutAuthor": "Nymphoides",
+      "scientificNameAuthorship": "",
+      "scientificName": "Nymphoides"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Menyanthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Menyanthaceae"
+     },
+     "commonNames": [
+      "Water snowflake",
+      "Banana plant",
+      "Robust marshwort"
+     ],
+     "scientificName": "Nymphoides indica (L.) Kuntze"
+    },
+    "gbif": {
+     "id": "5341503"
+    },
+    "powo": {
+     "id": "1182548-2"
+    },
+    "iucn": {
+     "id": "168916",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00226,
+    "species": {
+     "scientificNameWithoutAuthor": "Utricularia aurea",
+     "scientificNameAuthorship": "Lour.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Utricularia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Utricularia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Lentibulariaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lentibulariaceae"
+     },
+     "commonNames": [
+      "Asian golden bladderwort",
+      "Leafy bladderwort"
+     ],
+     "scientificName": "Utricularia aurea Lour."
+    },
+    "gbif": {
+     "id": "8001590"
+    },
+    "powo": {
+     "id": "526598-1"
+    },
+    "iucn": {
+     "id": "168719",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 474
+ }
+}

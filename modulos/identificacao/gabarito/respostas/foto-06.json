@@ -1,0 +1,344 @@
+{
+ "id": "foto-06",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "137482d3a90196bc584c24813bdf47ea"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "137482d3a90196bc584c24813bdf47ea",
+    "filename": "foto-06.jpg",
+    "organ": "flower",
+    "score": 0.69258
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Canavalia rosea (Sw.) DC.",
+  "results": [
+   {
+    "score": 0.71976,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia rosea",
+     "scientificNameAuthorship": "(Sw.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Baybean",
+      "Bay bean",
+      "Beach bean"
+     ],
+     "scientificName": "Canavalia rosea (Sw.) DC."
+    },
+    "gbif": {
+     "id": "2962021"
+    },
+    "powo": {
+     "id": "30187778-2"
+    },
+    "iucn": {
+     "id": "65899681",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01387,
+    "species": {
+     "scientificNameWithoutAuthor": "Dendrolobium umbellatum",
+     "scientificNameAuthorship": "(L.) Benth.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Dendrolobium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Dendrolobium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Horsebush",
+      "Horse Bush"
+     ],
+     "scientificName": "Dendrolobium umbellatum (L.) Benth."
+    },
+    "gbif": {
+     "id": "2946798"
+    },
+    "powo": {
+     "id": "491250-1"
+    },
+    "iucn": {
+     "id": "66287136",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.01187,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia gladiata",
+     "scientificNameAuthorship": "(Jacq.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Sword bean",
+      "Sword jackbean",
+      "Scimitar bean"
+     ],
+     "scientificName": "Canavalia gladiata (Jacq.) DC."
+    },
+    "gbif": {
+     "id": "2962057"
+    },
+    "powo": {
+     "id": "483647-1"
+    }
+   },
+   {
+    "score": 0.01142,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia lineata",
+     "scientificNameAuthorship": "(Thunb.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Asian beach jackbean"
+     ],
+     "scientificName": "Canavalia lineata (Thunb.) DC."
+    },
+    "gbif": {
+     "id": "2962029"
+    },
+    "powo": {
+     "id": "483666-1"
+    }
+   },
+   {
+    "score": 0.00734,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia cathartica",
+     "scientificNameAuthorship": "Thouars",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Maunaloa",
+      "Liane Caiman",
+      "Mauna loa"
+     ],
+     "scientificName": "Canavalia cathartica Thouars"
+    },
+    "gbif": {
+     "id": "2962193"
+    },
+    "powo": {
+     "id": "167471-3"
+    }
+   },
+   {
+    "score": 0.00725,
+    "species": {
+     "scientificNameWithoutAuthor": "Aganope stuhlmannii",
+     "scientificNameAuthorship": "(Taub.) Adema",
+     "genus": {
+      "scientificNameWithoutAuthor": "Aganope",
+      "scientificNameAuthorship": "",
+      "scientificName": "Aganope"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Umtundulu",
+      "Wing Bean",
+      "Wing Pod"
+     ],
+     "scientificName": "Aganope stuhlmannii (Taub.) Adema"
+    },
+    "gbif": {
+     "id": "3968934"
+    },
+    "powo": {
+     "id": "1020686-1"
+    },
+    "iucn": {
+     "id": "147040135",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.0062,
+    "species": {
+     "scientificNameWithoutAuthor": "Canavalia ensiformis",
+     "scientificNameAuthorship": "(L.) DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Canavalia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Canavalia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Jack bean",
+      "Horse bean",
+      "Wonder bean"
+     ],
+     "scientificName": "Canavalia ensiformis (L.) DC."
+    },
+    "gbif": {
+     "id": "7799711"
+    },
+    "powo": {
+     "id": "1209500-2"
+    }
+   },
+   {
+    "score": 0.00616,
+    "species": {
+     "scientificNameWithoutAuthor": "Vigna marina",
+     "scientificNameAuthorship": "(Burm.) Merr.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Vigna",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vigna"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Dune bean",
+      "Sea bean",
+      "Notched cowpea"
+     ],
+     "scientificName": "Vigna marina (Burm.) Merr."
+    },
+    "gbif": {
+     "id": "2982571"
+    },
+    "powo": {
+     "id": "525428-1"
+    },
+    "iucn": {
+     "id": "170452",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00478,
+    "species": {
+     "scientificNameWithoutAuthor": "Styphnolobium japonicum",
+     "scientificNameAuthorship": "(L.) Schott",
+     "genus": {
+      "scientificNameWithoutAuthor": "Styphnolobium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Styphnolobium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Japanese pagoda tree",
+      "Pagoda tree",
+      "Scholar tree"
+     ],
+     "scientificName": "Styphnolobium japonicum (L.) Schott"
+    },
+    "gbif": {
+     "id": "2963569"
+    },
+    "powo": {
+     "id": "1119529-2"
+    },
+    "iucn": {
+     "id": "63488",
+     "category": "DD"
+    }
+   },
+   {
+    "score": 0.0039,
+    "species": {
+     "scientificNameWithoutAuthor": "Phaseolus vulgaris",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Phaseolus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Phaseolus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Fabaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Fabaceae"
+     },
+     "commonNames": [
+      "Kidney bean",
+      "Common Bean",
+      "French Bean"
+     ],
+     "scientificName": "Phaseolus vulgaris L."
+    },
+    "gbif": {
+     "id": "5350452"
+    },
+    "powo": {
+     "id": "514191-1"
+    },
+    "iucn": {
+     "id": "71777161",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 494
+ }
+}

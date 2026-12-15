@@ -1,0 +1,310 @@
+{
+ "id": "foto-10",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "ca7fa7ee8dea5c7ff68b60020878c5f9"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "ca7fa7ee8dea5c7ff68b60020878c5f9",
+    "filename": "foto-10.jpg",
+    "organ": "flower",
+    "score": 0.50654
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Calotropis procera (Aiton) W.T.Aiton",
+  "results": [
+   {
+    "score": 0.44801,
+    "species": {
+     "scientificNameWithoutAuthor": "Calotropis procera",
+     "scientificNameAuthorship": "(Aiton) W.T.Aiton",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calotropis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calotropis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Sodom apple",
+      "Apple of Sodom",
+      "French cotton"
+     ],
+     "scientificName": "Calotropis procera (Aiton) W.T.Aiton"
+    },
+    "gbif": {
+     "id": "5414566"
+    },
+    "powo": {
+     "id": "1004515-2"
+    },
+    "iucn": {
+     "id": "19181123",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00395,
+    "species": {
+     "scientificNameWithoutAuthor": "Calotropis gigantea",
+     "scientificNameAuthorship": "(L.) W.T.Aiton",
+     "genus": {
+      "scientificNameWithoutAuthor": "Calotropis",
+      "scientificNameAuthorship": "",
+      "scientificName": "Calotropis"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Giant Milkweed",
+      "Crown flower",
+      "Bowstring hemp"
+     ],
+     "scientificName": "Calotropis gigantea (L.) W.T.Aiton"
+    },
+    "gbif": {
+     "id": "3579089"
+    },
+    "powo": {
+     "id": "95173-1"
+    }
+   },
+   {
+    "score": 0.0028,
+    "species": {
+     "scientificNameWithoutAuthor": "Vitex trifolia",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Vitex",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vitex"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Lamiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Lamiaceae"
+     },
+     "commonNames": [
+      "Simpleleaf Chastetree",
+      "Indian privet",
+      "Indian wild pepper"
+     ],
+     "scientificName": "Vitex trifolia L."
+    },
+    "gbif": {
+     "id": "2925561"
+    },
+    "powo": {
+     "id": "866039-1"
+    },
+    "iucn": {
+     "id": "152177383",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00219,
+    "species": {
+     "scientificNameWithoutAuthor": "Santalum paniculatum",
+     "scientificNameAuthorship": "Hook. & Arn.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Santalum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Santalum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Santalaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Santalaceae"
+     },
+     "commonNames": [
+      "Mountain sandalwood",
+      "Paniculate Sandalwood",
+      "Yellow Dodder"
+     ],
+     "scientificName": "Santalum paniculatum Hook. & Arn."
+    },
+    "gbif": {
+     "id": "2889779"
+    },
+    "powo": {
+     "id": "780633-1"
+    },
+    "iucn": {
+     "id": "116996583",
+     "category": "VU"
+    }
+   },
+   {
+    "score": 0.00206,
+    "species": {
+     "scientificNameWithoutAuthor": "Asclepias syriaca",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Asclepias",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asclepias"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "Common milkweed",
+      "Silkweed",
+      "Silky swallowwort"
+     ],
+     "scientificName": "Asclepias syriaca L."
+    },
+    "gbif": {
+     "id": "3170247"
+    },
+    "powo": {
+     "id": "319076-2"
+    },
+    "iucn": {
+     "id": "82359140",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00157,
+    "species": {
+     "scientificNameWithoutAuthor": "Araujia sericifera",
+     "scientificNameAuthorship": "Brot.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Araujia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Araujia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Apocynaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Apocynaceae"
+     },
+     "commonNames": [
+      "White bladderflower",
+      "Bladder flower",
+      "Moth catcher"
+     ],
+     "scientificName": "Araujia sericifera Brot."
+    },
+    "gbif": {
+     "id": "3170442"
+    },
+    "powo": {
+     "id": "30117279-2"
+    }
+   },
+   {
+    "score": 0.00116,
+    "species": {
+     "scientificNameWithoutAuthor": "Nicotiana tabacum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Nicotiana",
+      "scientificNameAuthorship": "",
+      "scientificName": "Nicotiana"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Solanaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Solanaceae"
+     },
+     "commonNames": [
+      "Tobacco",
+      "Cultivated Tobacco",
+      "Common tobacco"
+     ],
+     "scientificName": "Nicotiana tabacum L."
+    },
+    "gbif": {
+     "id": "2928774"
+    },
+    "powo": {
+     "id": "817077-1"
+    }
+   },
+   {
+    "score": 0.00113,
+    "species": {
+     "scientificNameWithoutAuthor": "Vaccinium corymbosum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Vaccinium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Vaccinium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Ericaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ericaceae"
+     },
+     "commonNames": [
+      "Highbush blueberry",
+      "Blueberry",
+      "Swamp blueberry"
+     ],
+     "scientificName": "Vaccinium corymbosum L."
+    },
+    "gbif": {
+     "id": "2882849"
+    },
+    "powo": {
+     "id": "261823-2"
+    }
+   },
+   {
+    "score": 0.00106,
+    "species": {
+     "scientificNameWithoutAuthor": "Pseuderanthemum maculatum",
+     "scientificNameAuthorship": "(G.Lodd.) I.M.Turner",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pseuderanthemum",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pseuderanthemum"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Acanthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Acanthaceae"
+     },
+     "commonNames": [
+      "Yellow Vein Eranthemum",
+      "Golden Pseuderanthemum",
+      "Purple false eranthemum"
+     ],
+     "scientificName": "Pseuderanthemum maculatum (G.Lodd.) I.M.Turner"
+    },
+    "gbif": {
+     "id": "9450473"
+    },
+    "powo": {
+     "id": "77158889-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 492
+ }
+}

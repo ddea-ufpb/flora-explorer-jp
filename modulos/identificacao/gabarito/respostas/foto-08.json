@@ -1,0 +1,207 @@
+{
+ "id": "foto-08",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "f61ad1f43a6a433ad1c746b067fc7dcd"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "f61ad1f43a6a433ad1c746b067fc7dcd",
+    "filename": "foto-08.jpg",
+    "organ": "habit",
+    "score": 0.82156
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Turnera subulata Sm.",
+  "results": [
+   {
+    "score": 0.91224,
+    "species": {
+     "scientificNameWithoutAuthor": "Turnera subulata",
+     "scientificNameAuthorship": "Sm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Turnera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Turnera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Passifloraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Passifloraceae"
+     },
+     "commonNames": [
+      "White Alder",
+      "Politician's Flower",
+      "Cuban Buttercup"
+     ],
+     "scientificName": "Turnera subulata Sm."
+    },
+    "gbif": {
+     "id": "4161154"
+    },
+    "powo": {
+     "id": "836689-1"
+    }
+   },
+   {
+    "score": 0.01267,
+    "species": {
+     "scientificNameWithoutAuthor": "Turnera ulmifolia",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Turnera",
+      "scientificNameAuthorship": "",
+      "scientificName": "Turnera"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Passifloraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Passifloraceae"
+     },
+     "commonNames": [
+      "Ramgoat dashalong",
+      "Yellow alder",
+      "West Indian holly"
+     ],
+     "scientificName": "Turnera ulmifolia L."
+    },
+    "gbif": {
+     "id": "2874852"
+    },
+    "powo": {
+     "id": "836702-1"
+    },
+    "iucn": {
+     "id": "131292920",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00211,
+    "species": {
+     "scientificNameWithoutAuthor": "Camonea pilosa",
+     "scientificNameAuthorship": "(Houtt.) A.R.Simões & Staples",
+     "genus": {
+      "scientificNameWithoutAuthor": "Camonea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Camonea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Camonea pilosa (Houtt.) A.R.Simões & Staples"
+    },
+    "gbif": {
+     "id": "9387488"
+    },
+    "powo": {
+     "id": "77163300-1"
+    }
+   },
+   {
+    "score": 0.00133,
+    "species": {
+     "scientificNameWithoutAuthor": "Ipomoea imperati",
+     "scientificNameAuthorship": "(Vahl) Griseb.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Ipomoea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Ipomoea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Convolvulaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Convolvulaceae"
+     },
+     "commonNames": [
+      "Beach morning glory",
+      "Fiddle leaf morning-glory",
+      "White flower beach"
+     ],
+     "scientificName": "Ipomoea imperati (Vahl) Griseb."
+    },
+    "gbif": {
+     "id": "2928596"
+    },
+    "powo": {
+     "id": "60442184-2"
+    }
+   },
+   {
+    "score": 0.00117,
+    "species": {
+     "scientificNameWithoutAuthor": "Cordia boissieri",
+     "scientificNameAuthorship": "A.DC.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Cordia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Cordia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Mexican olive",
+      "Texas wild olive",
+      "Anacahuita"
+     ],
+     "scientificName": "Cordia boissieri A.DC."
+    },
+    "gbif": {
+     "id": "5341276"
+    },
+    "powo": {
+     "id": "113994-1"
+    },
+    "iucn": {
+     "id": "144117382",
+     "category": "LC"
+    }
+   },
+   {
+    "score": 0.00105,
+    "species": {
+     "scientificNameWithoutAuthor": "Piriqueta guianensis",
+     "scientificNameAuthorship": "N.E.Br.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Piriqueta",
+      "scientificNameAuthorship": "",
+      "scientificName": "Piriqueta"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Passifloraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Passifloraceae"
+     },
+     "commonNames": [],
+     "scientificName": "Piriqueta guianensis N.E.Br."
+    },
+    "gbif": {
+     "id": "4161019"
+    },
+    "powo": {
+     "id": "311923-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 493
+ }
+}

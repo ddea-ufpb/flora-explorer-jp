@@ -1,0 +1,174 @@
+{
+ "id": "foto-14",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "6ba9f93f457cb95a6b3c924e6f4a5a78"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "6ba9f93f457cb95a6b3c924e6f4a5a78",
+    "filename": "foto-14.jpg",
+    "organ": "flower",
+    "score": 0.62727
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Heliotropium indicum L.",
+  "results": [
+   {
+    "score": 0.90057,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium indicum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Indian heliotrope",
+      "Turnsole",
+      "Indian Turnsole"
+     ],
+     "scientificName": "Heliotropium indicum L."
+    },
+    "gbif": {
+     "id": "2925788"
+    },
+    "powo": {
+     "id": "116938-1"
+    }
+   },
+   {
+    "score": 0.03863,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium elongatum",
+     "scientificNameAuthorship": "(Lehm.) Gürke",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [],
+     "scientificName": "Heliotropium elongatum (Lehm.) Gürke"
+    },
+    "gbif": {
+     "id": "7295355"
+    },
+    "powo": {
+     "id": "1003225-1"
+    }
+   },
+   {
+    "score": 0.00388,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium amplexicaule",
+     "scientificNameAuthorship": "Vahl",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Clasping heliotrope",
+      "Summer heliotrope",
+      "Blue heliotrope"
+     ],
+     "scientificName": "Heliotropium amplexicaule Vahl"
+    },
+    "gbif": {
+     "id": "2925790"
+    },
+    "powo": {
+     "id": "116657-1"
+    }
+   },
+   {
+    "score": 0.00188,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium angiospermum",
+     "scientificNameAuthorship": "Murray",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "Scorpion's Tail",
+      "Eye Bright",
+      "Scorpiontail String of-Stars"
+     ],
+     "scientificName": "Heliotropium angiospermum Murray"
+    },
+    "gbif": {
+     "id": "2925809"
+    },
+    "powo": {
+     "id": "116662-1"
+    }
+   },
+   {
+    "score": 0.00157,
+    "species": {
+     "scientificNameWithoutAuthor": "Heliotropium europaeum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Heliotropium",
+      "scientificNameAuthorship": "",
+      "scientificName": "Heliotropium"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Boraginaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Boraginaceae"
+     },
+     "commonNames": [
+      "European heliotrope",
+      "European Turn sole",
+      "Heliotrope"
+     ],
+     "scientificName": "Heliotropium europaeum L."
+    },
+    "gbif": {
+     "id": "2925767"
+    },
+    "powo": {
+     "id": "116833-1"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 488
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "foto-15",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "1e223c38511eca179b08a2dddc676135"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "1e223c38511eca179b08a2dddc676135",
+    "filename": "foto-15.jpg",
+    "organ": "flower",
+    "score": 0.5671
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Antigonon leptopus Hook. & Arn.",
+  "results": [
+   {
+    "score": 0.98462,
+    "species": {
+     "scientificNameWithoutAuthor": "Antigonon leptopus",
+     "scientificNameAuthorship": "Hook. & Arn.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Antigonon",
+      "scientificNameAuthorship": "",
+      "scientificName": "Antigonon"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Polygonaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Polygonaceae"
+     },
+     "commonNames": [
+      "Coral vine",
+      "Mexican creeper",
+      "Confederate vine"
+     ],
+     "scientificName": "Antigonon leptopus Hook. & Arn."
+    },
+    "gbif": {
+     "id": "2889355"
+    },
+    "powo": {
+     "id": "15860-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 488
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "id": "foto-34",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "16c59788dfc8965b88e6082dcfe0aeb3"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "16c59788dfc8965b88e6082dcfe0aeb3",
+    "filename": "foto-34.jpg",
+    "organ": "leaf",
+    "score": 0.37224
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Sphagneticola trilobata (L.) Pruski",
+  "results": [
+   {
+    "score": 0.94406,
+    "species": {
+     "scientificNameWithoutAuthor": "Sphagneticola trilobata",
+     "scientificNameAuthorship": "(L.) Pruski",
+     "genus": {
+      "scientificNameWithoutAuthor": "Sphagneticola",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sphagneticola"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Asteraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asteraceae"
+     },
+     "commonNames": [
+      "Bay Biscayne creeping oxeye",
+      "Singapore daisy",
+      "Wedelia"
+     ],
+     "scientificName": "Sphagneticola trilobata (L.) Pruski"
+    },
+    "gbif": {
+     "id": "3116842"
+    },
+    "powo": {
+     "id": "1093589-2"
+    }
+   },
+   {
+    "score": 0.00727,
+    "species": {
+     "scientificNameWithoutAuthor": "Sphagneticola calendulacea",
+     "scientificNameAuthorship": "(L.) Pruski",
+     "genus": {
+      "scientificNameWithoutAuthor": "Sphagneticola",
+      "scientificNameAuthorship": "",
+      "scientificName": "Sphagneticola"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Asteraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asteraceae"
+     },
+     "commonNames": [
+      "Wedelia",
+      "Chinese wedelia"
+     ],
+     "scientificName": "Sphagneticola calendulacea (L.) Pruski"
+    },
+    "gbif": {
+     "id": "3116861"
+    },
+    "powo": {
+     "id": "993278-1"
+    }
+   },
+   {
+    "score": 0.0017,
+    "species": {
+     "scientificNameWithoutAuthor": "Aspilia mossambicensis",
+     "scientificNameAuthorship": "(Oliv.) Wild",
+     "genus": {
+      "scientificNameWithoutAuthor": "Aspilia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Aspilia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Asteraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asteraceae"
+     },
+     "commonNames": [],
+     "scientificName": "Aspilia mossambicensis (Oliv.) Wild"
+    },
+    "gbif": {
+     "id": "5396229"
+    },
+    "powo": {
+     "id": "180441-1"
+    }
+   },
+   {
+    "score": 0.00141,
+    "species": {
+     "scientificNameWithoutAuthor": "Wedelia silphioides",
+     "scientificNameAuthorship": "(Hook. & Arn.) B.L.Turner",
+     "genus": {
+      "scientificNameWithoutAuthor": "Wedelia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Wedelia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Asteraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asteraceae"
+     },
+     "commonNames": [],
+     "scientificName": "Wedelia silphioides (Hook. & Arn.) B.L.Turner"
+    },
+    "gbif": {
+     "id": "5396297"
+    },
+    "powo": {
+     "id": "964029-1"
+    }
+   },
+   {
+    "score": 0.00107,
+    "species": {
+     "scientificNameWithoutAuthor": "Helianthus divaricatus",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Helianthus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Helianthus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Asteraceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Asteraceae"
+     },
+     "commonNames": [
+      "Woodland sunflower",
+      "Divergent sunflower",
+      "Rough sunflower"
+     ],
+     "scientificName": "Helianthus divaricatus L."
+    },
+    "gbif": {
+     "id": "3119249"
+    },
+    "powo": {
+     "id": "329245-2"
+    },
+    "iucn": {
+     "id": "20694288",
+     "category": "LC"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 466
+ }
+}

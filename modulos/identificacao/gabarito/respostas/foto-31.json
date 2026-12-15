@@ -1,0 +1,203 @@
+{
+ "id": "foto-31",
+ "status": 200,
+ "resposta": {
+  "query": {
+   "project": "all",
+   "images": [
+    "663e4ac574806f86194f748fa43f0e74"
+   ],
+   "organs": [
+    "auto"
+   ],
+   "includeRelatedImages": false,
+   "noReject": false,
+   "type": null
+  },
+  "predictedOrgans": [
+   {
+    "image": "663e4ac574806f86194f748fa43f0e74",
+    "filename": "foto-31.jpg",
+    "organ": "leaf",
+    "score": 0.61795
+   }
+  ],
+  "language": "en",
+  "preferedReferential": "k-world-flora",
+  "bestMatch": "Pilea microphylla (L.) Liebm.",
+  "results": [
+   {
+    "score": 0.94671,
+    "species": {
+     "scientificNameWithoutAuthor": "Pilea microphylla",
+     "scientificNameAuthorship": "(L.) Liebm.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pilea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pilea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Urticaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Urticaceae"
+     },
+     "commonNames": [
+      "Artillery plant",
+      "Rockweed",
+      "Gunpowder plant"
+     ],
+     "scientificName": "Pilea microphylla (L.) Liebm."
+    },
+    "gbif": {
+     "id": "5361841"
+    },
+    "powo": {
+     "id": "1162156-2"
+    }
+   },
+   {
+    "score": 0.01183,
+    "species": {
+     "scientificNameWithoutAuthor": "Pilea herniarioides",
+     "scientificNameAuthorship": "(Sw.) Lindl.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Pilea",
+      "scientificNameAuthorship": "",
+      "scientificName": "Pilea"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Urticaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Urticaceae"
+     },
+     "commonNames": [
+      "Caribbean clearweed"
+     ],
+     "scientificName": "Pilea herniarioides (Sw.) Lindl."
+    },
+    "gbif": {
+     "id": "5361819"
+    },
+    "powo": {
+     "id": "855465-1"
+    }
+   },
+   {
+    "score": 0.00542,
+    "species": {
+     "scientificNameWithoutAuthor": "Soleirolia soleirolii",
+     "scientificNameAuthorship": "(Req.) Dandy",
+     "genus": {
+      "scientificNameWithoutAuthor": "Soleirolia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Soleirolia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Urticaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Urticaceae"
+     },
+     "commonNames": [
+      "Mind your-own-business",
+      "Baby's tears",
+      "Mother of thousands"
+     ],
+     "scientificName": "Soleirolia soleirolii (Req.) Dandy"
+    },
+    "gbif": {
+     "id": "2984366"
+    },
+    "powo": {
+     "id": "856545-1"
+    }
+   },
+   {
+    "score": 0.00467,
+    "species": {
+     "scientificNameWithoutAuthor": "Valantia muralis",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Valantia",
+      "scientificNameAuthorship": "",
+      "scientificName": "Valantia"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Rubiaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Rubiaceae"
+     },
+     "commonNames": [
+      "Wall Valantia"
+     ],
+     "scientificName": "Valantia muralis L."
+    },
+    "gbif": {
+     "id": "2894036"
+    },
+    "powo": {
+     "id": "769669-1"
+    }
+   },
+   {
+    "score": 0.00399,
+    "species": {
+     "scientificNameWithoutAuthor": "Herniaria glabra",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Herniaria",
+      "scientificNameAuthorship": "",
+      "scientificName": "Herniaria"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Caryophyllaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Caryophyllaceae"
+     },
+     "commonNames": [
+      "Smooth rupturewort",
+      "Rupture Wort",
+      "Glabrous rupturewort"
+     ],
+     "scientificName": "Herniaria glabra L."
+    },
+    "gbif": {
+     "id": "3085798"
+    },
+    "powo": {
+     "id": "434799-1"
+    }
+   },
+   {
+    "score": 0.00118,
+    "species": {
+     "scientificNameWithoutAuthor": "Amaranthus blitum",
+     "scientificNameAuthorship": "L.",
+     "genus": {
+      "scientificNameWithoutAuthor": "Amaranthus",
+      "scientificNameAuthorship": "",
+      "scientificName": "Amaranthus"
+     },
+     "family": {
+      "scientificNameWithoutAuthor": "Amaranthaceae",
+      "scientificNameAuthorship": "",
+      "scientificName": "Amaranthaceae"
+     },
+     "commonNames": [
+      "Purple amaranth",
+      "Guernsey pigweed",
+      "Least Amaranth"
+     ],
+     "scientificName": "Amaranthus blitum L."
+    },
+    "gbif": {
+     "id": "8911082"
+    },
+    "powo": {
+     "id": "10619-2"
+    }
+   }
+  ],
+  "version": "2026-03-20 (7.5)",
+  "remainingIdentificationRequests": 470
+ }
+}
