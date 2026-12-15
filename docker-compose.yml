@@ -138,15 +138,16 @@ services:
       PLANTNET_FALSO_CENARIO: ${PLANTNET_FALSO_CENARIO:-alta}
       PLANTNET_FALSO_LATENCIA_MS: ${PLANTNET_FALSO_LATENCIA_MS:-0}
 
-  # Catálogo e mapa: por enquanto só C5 e C6 (consultas da identificação); o resto é da Fase 3.
+  # Catálogo: rotas da PWA (C10), C5, C8 e recebimento de E1/E3.
   catalogo:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-catalogo:${TAG:-latest}
     pull_policy: always
-    environment:
+    environment: &ambiente-catalogo
       DB_HOST: db
       DB_PORTA: "5432"
       DB_SENHA_CATALOGO: ${DB_SENHA_CATALOGO:?defina no .env}
+      SESSAO_SEGREDO: ${SESSAO_SEGREDO:?defina no .env}
       INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
     depends_on:
       db:
@@ -154,6 +155,20 @@ services:
     ports:
       - "127.0.0.1:${PORTA_CATALOGO:-8003}:8000"
 
+  # Workers que aplicam E1 e E3 ao catálogo. Sem porta.
+  catalogo-trabalhadores:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-catalogo:${TAG:-latest}
+    pull_policy: always
+    command: ["python", "-m", "flora_catalogo.trabalhadores", "--eventos", "2"]
+    environment: *ambiente-catalogo
+    healthcheck:
+      disable: true
+    depends_on:
+      catalogo:
+        condition: service_healthy
+
+  # Mapa: por enquanto só C6 (consulta da identificação); o resto é do plano 03-02.
   mapa:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-mapa:${TAG:-latest}

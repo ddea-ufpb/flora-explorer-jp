@@ -1,11 +1,12 @@
-"""Teste ponta a ponta da Fase 2 no Docker Compose (plano 02-04, AC-4).
+"""Teste ponta a ponta no Docker Compose (planos 02-04 e 03-01).
 
 Faz o papel da PWA contra o stack de pé (infra/e2e/subir.sh):
 1. sessão anônima (C1) e envio de um JPEG com EXIF e GPS de um ponto de João Pessoa (C2);
 2. espera a captura comprimir, a identificação pedir a foto (C3), chamar o plantnet-falso (cenário
    "alta": Opuntia dillenii 0,87), resolver pelo C5 real e devolver o E1 à captura;
 3. confere o resultado, a foto sem EXIF e, no banco, a tarefa e a saída da identificação;
-4. apaga o registro (E3) e espera a identificação apagar o que tinha dele.
+4. espera a espécie aparecer no catálogo pessoal, no coletivo e no detalhe;
+5. apaga o registro (E3) e espera a identificação e o catálogo apagarem o que tinham dele.
 
 Uso: uv run --package flora-captura python infra/e2e/fluxo.py
 Sai com código 1 na primeira expectativa não cumprida, mostrando o último estado visto.
@@ -30,6 +31,7 @@ PONTO = (-7.1195, -34.8631)  # centro de João Pessoa, dentro do limite IBGE
 ESPECIE_ESPERADA = 1613  # Opuntia dillenii no seed especie_catalogo (cenário "alta" do falso)
 CONFIANCA_ESPERADA = 0.87
 PRAZO_IDENTIFICACAO_S = 60
+PRAZO_CATALOGO_S = 30
 PRAZO_REMOCAO_S = 30
 
 
@@ -87,6 +89,7 @@ def jpeg_com_gps() -> bytes:
 def main() -> None:
     env = ler_env()
     captura = f"http://127.0.0.1:{env.get('PORTA_CAPTURA') or '8001'}"
+    catalogo = f"http://127.0.0.1:{env.get('PORTA_CATALOGO') or '8003'}"
     senha = quote(env["POSTGRES_PASSWORD"], safe="")
     banco = f"postgresql://postgres:{senha}@127.0.0.1:{env.get('DB_PORTA') or '5432'}/flora"
 
@@ -94,7 +97,10 @@ def main() -> None:
         with psycopg.connect(banco, autocommit=True) as conn:
             return conn.execute(sql, params).fetchall()
 
-    with httpx.Client(base_url=captura, timeout=10) as http:
+    with (
+        httpx.Client(base_url=captura, timeout=10) as http,
+        httpx.Client(base_url=catalogo, timeout=10) as http_catalogo,
+    ):
         # 1. Sessão (C1) e envio (C2)
         sessao = http.post("/sessao")
         conferir(sessao.status_code == 201, f"POST /sessao → {sessao.status_code} {sessao.text}")
@@ -153,15 +159,42 @@ def main() -> None:
                 " WHERE corpo -> 'dados' ->> 'registro_id' = %s ORDER BY destino",
                 registro_id,
             )
-            # Catálogo e mapa ainda não consomem E1 (Fase 3): o evento fica na fila, pendente.
-            esperado = [("captura", "enviado"), ("catalogo", "pendente"), ("mapa", "pendente")]
+            # O mapa ainda não consome E1 (plano 03-02): o evento dele fica na fila, pendente.
+            esperado = [("captura", "enviado"), ("catalogo", "enviado"), ("mapa", "pendente")]
             normalizado = [(d, "pendente" if e == "em_andamento" else e) for d, e in linhas]
             return linhas if normalizado == esperado else None
 
         esperar("E1 na saída da identificação", 15, saida_esperada)
-        print("4. tarefa concluída; E1 entregue à captura e na fila para catálogo e mapa")
+        print("4. tarefa concluída; E1 entregue à captura e ao catálogo, na fila para o mapa")
 
-        # 5. DELETE (E3) apaga a identificação do registro
+        # 5. Catálogo pessoal, coletivo e detalhe (C10)
+        def ler_catalogo(rota: str) -> dict:
+            resposta = http_catalogo.get(rota, headers=cabecalhos)
+            conferir(
+                resposta.status_code == 200, f"{rota} → {resposta.status_code} {resposta.text}"
+            )
+            return resposta.json()
+
+        meu = esperar(
+            "espécie no catálogo pessoal",
+            PRAZO_CATALOGO_S,
+            lambda: (c := ler_catalogo("/catalogo/meu"))["total_especies"] and c,
+        )
+        conferir(
+            [(e["especie_id"], e["registros"], e["primeiro_registro_id"]) for e in meu["especies"]]
+            == [(ESPECIE_ESPERADA, 1, registro_id)],
+            f"catálogo pessoal inesperado: {meu!r}",
+        )
+        coletivo = ler_catalogo("/catalogo/coletivo")
+        conferir(
+            ESPECIE_ESPERADA in {e["especie_id"] for e in coletivo["especies"]},
+            f"espécie ausente do coletivo: {coletivo!r}",
+        )
+        detalhe = ler_catalogo(f"/catalogo/especies/{ESPECIE_ESPERADA}")
+        conferir(detalhe["registros_meus"] == 1, f"detalhe inesperado: {detalhe!r}")
+        print(f"5. {detalhe['nome_cientifico']} no catálogo em {time.monotonic() - inicio:.1f} s")
+
+        # 6. DELETE (E3) apaga a identificação e a contribuição do registro
         inicio = time.monotonic()
         apagado = http.delete(f"/registros/{registro_id}", headers=cabecalhos)
         conferir(apagado.status_code == 204, f"DELETE → {apagado.status_code} {apagado.text}")
@@ -181,7 +214,16 @@ def main() -> None:
             return restos if restos == (0, 0, 0, 1) else None
 
         esperar("remoção na identificação (E3)", PRAZO_REMOCAO_S, sem_restos)
-        print(f"5. E3 aplicado na identificação em {time.monotonic() - inicio:.1f} s")
+        esperar(
+            "remoção no catálogo (E3)",
+            PRAZO_REMOCAO_S,
+            lambda: ler_catalogo("/catalogo/meu")["total_especies"] == 0,
+        )
+        lapides = consulta(
+            "SELECT count(*) FROM catalogo.registro_apagado WHERE registro_id = %s", registro_id
+        )
+        conferir(lapides == [(1,)], f"lápide do catálogo: {lapides!r}")
+        print(f"6. E3 aplicado na identificação e no catálogo em {time.monotonic() - inicio:.1f} s")
 
         conferir(
             http.get(f"/registros/{registro_id}", headers=cabecalhos).status_code == 404,

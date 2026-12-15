@@ -147,27 +147,29 @@ passar.
 
 Sobe tudo a partir do código local e faz o papel da PWA: sessão, envio de uma foto com GPS no
 EXIF, compressão sem EXIF, identificação pelo `plantnet-falso` com a espécie resolvida no catálogo
-real (C5), resultado de volta na captura (E1) e remoção (E3).
+real (C5), resultado de volta na captura e no catálogo (E1) e remoção (E3).
 
 ```bash
 cp .env.example .env    # e troque os valores troque-me (o CI gera aleatórios)
-infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 9 serviços (--limpar apaga os volumes antes)
+infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 10 serviços (--limpar apaga os volumes antes)
 uv run --package flora-captura python infra/e2e/fluxo.py
 ```
 
-Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue à captura e na
-fila para catálogo e mapa (que só consomem eventos na Fase 3), e o E3 aplicado na identificação.
+Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue à captura e ao
+catálogo e na fila para o mapa (que passa a consumir eventos no plano 03-02), a espécie no catálogo
+pessoal e o E3 aplicado na identificação e no catálogo.
 O script imprime as latências do envio até o resultado e do DELETE até a remoção.
 
 Os testes dos módulos usam o mesmo banco e esvaziam as filas. Antes de rodar `pytest` com o
 Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
-`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores`.
+`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores catalogo-trabalhadores`.
 
 | Serviço | Porta no host | Papel |
 |---|---|---|
 | `captura`, `identificacao`, `catalogo`, `mapa` | 8001–8004 | APIs |
 | `captura-trabalhadores` | — | compressão e saída (C4, E3, remoção de fotos) |
 | `identificacao-trabalhadores` | — | Pl@ntNet sob semáforo e orçamento, saída de E1 |
+| `catalogo-trabalhadores` | — | aplicam E1 e E3 ao catálogo |
 | `plantnet-falso` | — | duplo do Pl@ntNet (`PLANTNET_FALSO_CENARIO`, padrão `alta`) |
 | `db`, `s3` | `DB_PORTA`, 8333 | Postgres/PostGIS e SeaweedFS (só o S3 aceita conexão de outros containers) |
 
@@ -258,6 +260,35 @@ simultâneas em `/estatisticas`.
 [`gabarito/respostas/README.md`](modulos/identificacao/gabarito/respostas/README.md)). Até lá, os
 testes usam respostas sintéticas com a mesma estrutura.
 
+### API do catálogo (Fase 3)
+
+Catálogo pessoal e coletivo. Contratos C5, C8, C10, E1 e E3 de [`CONTRATOS.md`](CONTRATOS.md):
+
+| Rota | O que faz |
+|---|---|
+| `GET /catalogo/meu` | Espécies do próprio explorador, com registros e primeira descoberta, e a contagem de plantas sem espécie. Filtro `?origem=` |
+| `GET /catalogo/coletivo` | Espécies encontradas por todos, com registros, exploradores e a divisão por origem. Sem autor, data nem lugar |
+| `GET /catalogo/especies/{id}` | Dados do REFLORA e quantas vezes a espécie foi registrada |
+| `POST /eventos` | Só com `INTERNO_TOKEN`: põe E1 e E3 na fila (`202`; repetido, `200`) |
+| `GET /interno/especies/resolver` | C5, para a identificação |
+| `GET /interno/especies` | C8, para o mapa |
+
+As três primeiras exigem o token de sessão (C1).
+
+**Workers.** São o componente concorrente do catálogo: N threads pegam eventos da tabela
+`catalogo.evento` com `FOR UPDATE SKIP LOCKED` e aplicam cada um numa transação, com travas
+consultivas por registro e por par (explorador, espécie). A primeira descoberta é única no banco, e
+os totais saem por consulta, sem contador. Falha passageira tenta 5 vezes com espera crescente; a
+espécie fora do catálogo vai direto para `falhou`. Um evento preso por um worker que morreu volta à
+fila depois de 60 s. O E3 deixa uma lápide: um E1 atrasado não traz o registro de volta.
+
+```bash
+uv run python infra/db/migrar.py --modulo catalogo
+set -a; . ./.env; set +a                          # DB_SENHA_CATALOGO, INTERNO_TOKEN, SESSAO_SEGREDO
+uv run --package flora-catalogo fastapi dev modulos/catalogo/src/flora_catalogo/app.py --port 8003
+uv run --package flora-catalogo python -m flora_catalogo.trabalhadores --eventos 2
+```
+
 ### Banco de dados local
 
 Postgres 17 + PostGIS 3.5 no Docker Compose, com um schema e um papel de login por módulo
@@ -283,7 +314,7 @@ banco recusa sozinho:
 |---|---|
 | `captura` | `foto_chave` é chave de objeto (`[A-Za-z0-9/_.-]`, sem `//`, `..` nem barra inicial), nunca URL; coordenada válida; `celula_publica` no formato `31985:<E>:<N>`; captura não pode ser futura; precisão obrigatória e ≤ 100 m; `client_uuid` único por autor; `motivo` existe só com status `rejeitado`; uma tarefa de compressão por registro |
 | `identificacao` | `resultado = 'identificado'` só com espécie e `confianca >= limiar`; confiança e limiar entre 0 e 1 |
-| `catalogo` | `origem` e `status_ameaca` enumerados; nome científico único |
+| `catalogo` | `origem` e `status_ameaca` enumerados; nome científico único; contribuição tem espécie só se `identificado`; uma primeira descoberta por explorador e espécie |
 | `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`) |
 
 Para recriar o banco do zero: `docker compose down -v` e repetir os passos acima.
