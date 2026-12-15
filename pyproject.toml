@@ -17,6 +17,8 @@ members = [
 
 [dependency-groups]
 dev = ["pytest", "ruff", "httpx", "psycopg[binary]"]
+# Só para medir desempenho (modulos/*/carga): fora do padrão, do CI e das imagens.
+carga = ["locust>=2.32"]
 
 [tool.ruff]
 target-version = "py312"
