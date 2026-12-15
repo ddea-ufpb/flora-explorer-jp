@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from . import banco, equivalencias, problemas
+from . import banco, celulas, equivalencias, eventos, problemas
 
 MODULO = "mapa"
 
@@ -19,6 +19,8 @@ async def ciclo_de_vida(_: FastAPI):
 app = FastAPI(title=f"flora-{MODULO}", lifespan=ciclo_de_vida)
 problemas.instalar(app)
 app.include_router(equivalencias.router)
+app.include_router(eventos.router)
+app.include_router(celulas.router)
 
 
 @app.get("/saude")
