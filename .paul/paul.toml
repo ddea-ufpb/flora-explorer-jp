@@ -15,15 +15,15 @@ status = "in_progress"
 phases = 5
 
 [phase]
-number = 2
-name = "Captura + Identificação"
-status = "complete"
-plans_completed = 4
+number = 3
+name = "Catálogo + Mapa + PWA (fatia mínima)"
+status = "planning"
+plans_completed = 0
 
 [loop]
-position = "UNIFY"
-plan = "02-04"
-plan_path = "phases/02-captura-identificacao/02-04-PLAN.md"
+position = "PLAN"
+plan = "03-01"
+plan_path = "phases/03-catalogo-mapa-pwa/03-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 5
-last_activity = "2026-12-10T21:30:00-03:00"
+last_activity = "2026-12-15T13:04:51-03:00"

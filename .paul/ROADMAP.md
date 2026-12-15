@@ -21,7 +21,7 @@ Phases: 2 of 5 complete
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3 | Complete | 2026-12-03 |
 | 2 | Captura + Identificação | 4 | Complete | 2026-12-10 |
-| 3 | Catálogo + Mapa + PWA (fatia mínima) | TBD | Not started | - |
+| 3 | Catálogo + Mapa + PWA (fatia mínima) | 4 | Planning (0/4) | - |
 | 4 | Gamificação + Painel do gestor | TBD | Not started | - |
 | 5 | Medição e fechamento | TBD | Not started | - |
 
@@ -64,7 +64,14 @@ Phases: 2 of 5 complete
 **Goal:** Fluxo ponta a ponta: espécie identificada entra no catálogo pessoal/coletivo; mapa público agrega por célula de 250 m (nativa/exótica); PWA React cobre captura → resultado → catálogo → mapa.
 **Depends on:** Phase 2 (registro e identificação)
 **Research:** Unlikely
-**Janela:** 10–13/12
+**Entrada:** respostas do `QUESTIONARIO-FASE3.md` (PR #19)
+**Janela:** 10–13/12 (vencida sem início; planejada em 15/12)
+
+**Plans:**
+- [ ] 03-01: Catálogo — consumo de E1/E3 por workers, catálogo pessoal e coletivo, detalhe da espécie, C8
+- [ ] 03-02: Mapa — consumo de E1/E3, células com k ≥ 3 e atraso, camada GBIF, C8; carga sintética da demo e baseline Locust dos dois módulos
+- [ ] 03-03: PWA parte 1 — esqueleto, nginx (proxy e fotos na mesma origem), aviso, câmera, confirmação, fila offline, resultado
+- [ ] 03-04: PWA parte 2 — meu catálogo, detalhe, mapa, Playwright + axe-core no e2e
 
 ### Phase 4: Gamificação + Painel do gestor
 
@@ -82,4 +89,4 @@ Phases: 2 of 5 complete
 
 ---
 *Roadmap created: 2026-12-02*
-*Last updated: 2026-12-10 (Phase 2 complete)*
+*Last updated: 2026-12-15 (Phase 3 planejada em 4 planos)*

@@ -11,26 +11,27 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; questionário da Fase 3 na main (PR #16), aguardando respostas
+**Current focus:** v0.1 — Phase 2 completa; Phase 3 em planejamento (03-01 catálogo)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 5 (Captura + Identificação) — Complete (4 of 4 plans)
-Plan: 02-04 complete (PR #15); next: Phase 3 (planejar 03-01)
-Status: Loop closed, phase complete, ready for next PLAN
-Last activity: 2026-12-10 — QUESTIONARIO-FASE3.md mergeado (PR #16); sessão pausada
+Phase: 3 of 5 (Catálogo + Mapa + PWA) — Planning (0 of 4 plans)
+Plan: 03-01 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-15 — respostas da Fase 3 processadas (PR #19); criado .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
 
 Progress:
 - Milestone: [████░░░░░░] 40%
 - Phase 2: [██████████] 100%
+- Phase 3: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - Phase 2 complete]
+  ✓        ○        ○     [03-01 criado, aguardando aprovação]
 ```
 
 ## Accumulated Context
@@ -53,6 +54,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 02-03: identificação com workers asyncio (um laço, semáforo compartilhado); foto por C3 antes de reservar orçamento; abaixo do limiar não consulta C5 nem vira candidato; log do httpx silenciado (api-key na URL)
 - 02-04: C5/C6 reais no catálogo e no mapa (sobre os seeds) em vez de duplos; docker-compose.local.yml constrói flora-<m>:local (GHCR da org não publica); PLANTNET_URL padrão do Compose = plantnet-falso; SeaweedFS só com S3 exposto e IAM embutido desligado; job e2e exigido pelo ci-ok
 - 02-03 (revisão): palpite guardado na tarefa (falha de C5/C6 não paga outra chamada); C4 idempotente em qualquer estado (reidentificar só por /reprocessar); E3 grava lápide e apaga E1 pendente; E1 gravado para todo destino, mesmo sem URL
+- Fase 3 (QUESTIONARIO-FASE3, PR #19): catálogo, telas 5–6, esqueleto da PWA e Playwright = Lucas; mapa, telas 1–4 e 7 = Deivily; foto na mesma origem do app (nginx repassa `/<bucket>/` ao S3 com o `Host` original), sem domínio próprio; mapa da demo por carga sintética via E1/E3 (`dados.sintetico`), sem coleta de campo; k contado na célula inteira antes dos filtros; invasora só aparece na tela quando houver alguma; lápide do E3 sem prazo
+- Fase 3 (PR #18): LIMIAR calibrado em 0,75 (precisão 94%, 16/17; cobertura 42%); resultado do calibrar.py reproduzido em 15/12
+- 03-01: eventos do catálogo entram por fila própria e workers os aplicam; totais por consulta, sem contador; carga sintética e Locust ficam no 03-02
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -60,24 +64,27 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Polígono IBGE corta a faixa de praia: buffer na consulta se recusar registros legítimos
 - Saída tenta para sempre, inclusive em 4xx; estado terminal + alerta quando houver painel de operação (/code-review 02-02)
 - E1 já em entrega quando chega o E3 pode chegar depois dele: catálogo e mapa devem ignorar E1 de registro apagado (levar ao CONTRATOS na Fase 3) (/code-review 02-03)
-- Calibrar LIMIAR com respostas reais do Pl@ntNet (precisa de PLANTNET_CHAVE do Lucas)
+- LIMIAR 0,75: amostra pequena e fotos talvez vistas no treino; rever com registros reais (PR #18)
 - Pool de captura e identificação não fecha quando o banco está fora (corrigido só em catálogo/mapa) (/code-review 02-04)
 - Pytest local divide o banco com os workers do Compose: banco de teste separado se incomodar (02-04)
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Janela da Fase 2 (06–09/12) termina em 09/12 com 2 planos pendentes
+- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os 4 planos da Fase 3, a Fase 4 e a Fase 5
+- Máquina da demo: o prazo de 12/12 (resposta 0.1) passou sem registro; sem confirmação do professor vale o plano B (notebook do Deivily)
+- PR #19 ainda sem a revisão do Deivily, embora traga respostas das seções dele (0.1, 3.x)
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity
 
-Last session: 2026-12-10
-Stopped at: PR #15 e PR #16 (QUESTIONARIO-FASE3.md) mergeados; aguardando respostas dos alunos (prazo proposto 11/12, 12h)
-Next action: conferir respostas do QUESTIONARIO-FASE3.md na main, depois /paul:plan para a Phase 3 (03-01 catálogo)
-Resume file: .paul/HANDOFF-2026-12-10.md
+Last session: 2026-12-15
+Stopped at: Plan 03-01 created
+Next action: merge dos PRs #18 e #19 (com aprovação), aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-01-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Sem resposta até o prazo: planejar com as sugestões padrão do questionário
+- Branch: paul/plan-03-01
+- Em 15/12 o docker não respondia no WSL: ligar o Docker Desktop (integração WSL) antes do APPLY
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores antes do pytest local
 Git strategy: branch + PR (main protegida)
