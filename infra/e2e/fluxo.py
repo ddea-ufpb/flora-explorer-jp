@@ -182,7 +182,7 @@ def main() -> None:
         )
         conferir(
             [(e["especie_id"], e["registros"], e["primeiro_registro_id"]) for e in meu["especies"]]
-            == [(ESPECIE_ESPERADA, 1, registro_id)],
+            == [(ESPECIE_ESPERADA, 2, registro_id)],
             f"catálogo pessoal inesperado: {meu!r}",
         )
         coletivo = ler_catalogo("/catalogo/coletivo")
