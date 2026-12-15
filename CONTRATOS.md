@@ -34,7 +34,7 @@ publica o contrato tem a palavra final sobre ele.
 | `captura` | Deivily Breno | `registro`, fotos no MinIO, sessão anônima | C1, C2, C3, C7, E3 | C4 (a API da identificação), E1 |
 | `identificacao` | Lucas Gabriel | `identificacao`, fila de tarefas, cota do provedor | C4, E1 | C3, C5, C6, Pl@ntNet |
 | `catalogo` | Lucas Gabriel | `especie_catalogo`, `especie_nome_popular`, catálogo pessoal, pontuação | C5, C8, C10 | E1, E3 |
-| `mapa` | Deivily Breno | `ocorrencia_referencia`, `especie_equivalencia`, agregados por célula | C6, C9 | E1, E3, C7, C8 |
+| `mapa` | Deivily Breno | `ocorrencia_referencia`, `especie_equivalencia`, agregados por célula | C6, C9, C11 | E1, E3, C7, C8 |
 
 Fluxo da fatia mínima: a PWA envia a foto (C2) → a `captura` comprime e cria a tarefa (C4) → a
 `identificacao` pede a foto (C3), consulta o Pl@ntNet, resolve a espécie (C5, C6) e publica E1 →
@@ -179,6 +179,27 @@ mudam.
   bioma, registros_meus, registros_todos, fonte}`, ou `404`.
 
 `nome_popular`, `familia` e `bioma` podem ser `null`.
+
+**Duplo para a PWA:** MSW, com as respostas acima.
+
+### C11 · Mapa público (dono: `mapa`; consumidor: PWA)
+
+Rotas **sem token**: são o mapa público, iguais para todos. Filtros opcionais nas duas:
+`bbox=lon1,lat1,lon2,lat2` (sem ele, o município inteiro), `origem` e `especie_id`.
+
+- `GET /mapa/celulas` → `200` com um `FeatureCollection` em 4326, mais `k_minimo` e
+  `inclui_sinteticos`. Cada `Feature` é o polígono de uma célula de 250 m, com `properties`:
+  `{celula, registros, especies, nativas, exoticas, invasoras, sem_origem, sem_especie, lista:
+  [{especie_id, nome_cientifico, origem, registros}]}`.
+- `GET /mapa/referencia` → o mesmo formato com as ocorrências do GBIF, sem k, mais `atribuicao:
+  {texto, url, consulta_em}`, que a tela mostra com a camada ligada.
+
+`nativas`, `exoticas`, `invasoras`, `sem_origem` e `sem_especie` contam registros e somam o total.
+`sem_especie` é a planta `nao_identificado`. `sem_origem` é a espécie fora do catálogo da PB: na
+referência ela vem com `especie_id` e `origem` nulos e o binômio do GBIF.
+
+Só aparece célula com 3 ou mais autores, contados na célula inteira, antes dos filtros, e só entram
+registros com mais de `ATRASO_PUBLICACAO_H` horas desde a captura (2.5).
 
 **Duplo para a PWA:** MSW, com as respostas acima.
 

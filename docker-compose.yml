@@ -168,21 +168,39 @@ services:
       catalogo:
         condition: service_healthy
 
-  # Mapa: por enquanto só C6 (consulta da identificação); o resto é do plano 03-02.
+  # Mapa: rotas públicas (C11), C6 e recebimento de E1/E3.
   mapa:
     profiles: [apps]
     image: ghcr.io/ddea-ufpb/flora-mapa:${TAG:-latest}
     pull_policy: always
-    environment:
+    environment: &ambiente-mapa
       DB_HOST: db
       DB_PORTA: "5432"
       DB_SENHA_MAPA: ${DB_SENHA_MAPA:?defina no .env}
       INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
+      CATALOGO_URL: http://catalogo:8000
+      # Horas até um registro aparecer na célula pública. 0 só na demo e no e2e.
+      ATRASO_PUBLICACAO_H: ${ATRASO_PUBLICACAO_H:-24}
     depends_on:
       db:
         condition: service_healthy
     ports:
       - "127.0.0.1:${PORTA_MAPA:-8004}:8000"
+
+  # Workers do mapa: E1 e E3, recálculo do agregado e cópia das espécies (C8). Sem porta.
+  mapa-trabalhadores:
+    profiles: [apps]
+    image: ghcr.io/ddea-ufpb/flora-mapa:${TAG:-latest}
+    pull_policy: always
+    command: ["python", "-m", "flora_mapa.trabalhadores", "--eventos", "2"]
+    environment: *ambiente-mapa
+    healthcheck:
+      disable: true
+    depends_on:
+      mapa:
+        condition: service_healthy
+      catalogo:
+        condition: service_healthy
 
 volumes:
   dados_db:

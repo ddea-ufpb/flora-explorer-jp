@@ -189,6 +189,9 @@ jobs:
             esac
           done < .env.example > .env
           if grep -q troque-me .env; then echo "sobrou troque-me no .env"; exit 1; fi
+          # O teste confere o k ≥ 3 do mapa com registros feitos na hora.
+          sed -i 's/^ATRASO_PUBLICACAO_H=.*/ATRASO_PUBLICACAO_H=0/' .env
+          grep -qx 'ATRASO_PUBLICACAO_H=0' .env
 
       - name: Subir o Compose (build local, migrações, seeds)
         run: infra/e2e/subir.sh
