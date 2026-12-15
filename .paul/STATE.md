@@ -11,15 +11,15 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 completo; próximo 03-02 (mapa)
+**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 completo; 03-02 (mapa) planejado
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
 Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (1 of 4 plans)
-Plan: 03-01 complete (PR #20); next: 03-02
-Status: Loop closed, ready for next PLAN
-Last activity: 2026-12-15 — UNIFY 03-01 (.paul/phases/03-catalogo-mapa-pwa/03-01-SUMMARY.md)
+Plan: 03-02 created, awaiting approval (03-01 na main, PR #20)
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-15 — criado .paul/phases/03-catalogo-mapa-pwa/03-02-PLAN.md
 
 Progress:
 - Milestone: [████░░░░░░] 40%
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - 03-01]
+  ✓        ○        ○     [03-02 criado, aguardando aprovação]
 ```
 
 ## Accumulated Context
@@ -59,6 +59,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 03-01: eventos do catálogo entram por fila própria e workers os aplicam; totais por consulta, sem contador; carga sintética e Locust ficam no 03-02
 - 03-01 (revisão): falha passageira de evento tenta sem limite (E3 nunca é descartado); travar os pares antes de mudar a contribuição; datas de evento limitadas a 2000–2099. Repetir no mapa
 - 15/12: Fase 4 fora da entrega de 17/12; a ordem é Fase 3 e depois a medição (Fase 5)
+- 15/12: o usuário considera feitas as revisões do Deivily (respostas do PR #19 e CONTRATOS do PR #20)
+- 03-02: k = 3 fixo dentro da materialized view, sem variável que o reduza; rotas do mapa públicas, sem token; 65% das ocorrências do GBIF (2.989 de 4.573) não têm espécie no catálogo e contam como "origem não informada"
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -75,18 +77,17 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Prazo curto: 2026-12-17
 - Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para os planos 03-02 a 03-04 e a Fase 5
 - Máquina da demo: o prazo de 12/12 (resposta 0.1) passou sem registro; sem confirmação do professor vale o plano B (notebook do Deivily)
-- PR #19 ainda sem a revisão do Deivily, embora traga respostas das seções dele (0.1, 3.x)
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: UNIFY 03-01 completo (PR #20 aguardando aprovação de merge)
-Next action: merge do PR #20 (com aprovação), depois /paul:plan 03-02 (mapa)
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-01-SUMMARY.md
+Stopped at: Plan 03-02 created
+Next action: aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-02-PLAN.md
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-02-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-03-01
+- Branch: paul/plan-03-02
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo) antes do pytest local
 Git strategy: branch + PR (main protegida)
