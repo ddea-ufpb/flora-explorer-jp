@@ -6,6 +6,7 @@ publicador não travar.
 """
 
 import uuid
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Response
@@ -22,11 +23,17 @@ E1 = "identificacao.concluida"
 E3 = "registro.apagado"
 INT4_MAX = 2_147_483_647
 
+# Data fora do que o Python representa entra no Postgres, mas não sai: o evento travaria a fila.
+Momento = Annotated[
+    AwareDatetime,
+    Field(ge=datetime(2000, 1, 1, tzinfo=UTC), lt=datetime(2100, 1, 1, tzinfo=UTC)),
+]
+
 
 class Envelope(BaseModel):
     evento_id: uuid.UUID
     tipo: str = Field(min_length=1, max_length=100)
-    ocorrido_em: AwareDatetime
+    ocorrido_em: Momento
     dados: dict
 
 
@@ -35,7 +42,7 @@ class DadosE1(BaseModel):
 
     registro_id: uuid.UUID
     autor_id: uuid.UUID
-    capturado_em: AwareDatetime
+    capturado_em: Momento
     resultado: Literal["identificado", "nao_identificado", "rejeitado"]
     especie_id: Annotated[int, Field(ge=1, le=INT4_MAX)] | None = None
     sintetico: bool = False

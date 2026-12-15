@@ -159,6 +159,12 @@ def test_sintetico_e_declarado_na_resposta(catalogo, autor) -> None:
     assert catalogo.meu(autor)["inclui_sinteticos"] is False
 
 
+@pytest.mark.parametrize("data", ["9999-12-31T23:59:59-03:00", "0001-01-01T00:00:00+14:00"])
+def test_ocorrido_em_absurdo_nao_entra_na_fila(catalogo, autor, data) -> None:
+    resposta = catalogo.e1(uuid.uuid4(), autor, ocorrido_em=datetime.fromisoformat(data))
+    assert resposta.status_code == 422
+
+
 def test_tipo_desconhecido_e_ignorado_com_200(catalogo) -> None:
     resposta = catalogo.publicar("outro.evento", {})
     assert (resposta.status_code, resposta.json()["ignorado"]) == (200, True)
@@ -169,6 +175,7 @@ def test_tipo_desconhecido_e_ignorado_com_200(catalogo) -> None:
     [
         {"registro_id": "x"},
         {"capturado_em": "2026-12-14T12:00:00"},  # sem fuso
+        {"capturado_em": "9999-12-31T23:59:59-03:00"},  # o Postgres aceita, o Python não lê
         {"resultado": "identificado", "especie_id": None},
         {"resultado": "nao_identificado"},
         {"especie_id": 3_000_000_000},

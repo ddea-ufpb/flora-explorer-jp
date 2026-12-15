@@ -24,8 +24,8 @@ from .eventos import E1, DadosE1, DadosE3
 log = logging.getLogger(__name__)
 
 PRAZO_S = 60
-TENTATIVAS_MAX = 5
 ESPERA_MAX_S = 300
+TENTATIVAS_ALERTA = 5  # a partir daqui a falha vai para o log como erro
 
 _SQL_PEGAR = """
 UPDATE evento e
@@ -184,28 +184,40 @@ def _aplicar(pool, evento: Evento) -> str:
     return situacao
 
 
-def _reagendar(pool, evento: Evento, erro: Exception, definitivo: bool) -> None:
+def _reagendar(pool, evento: Evento, erro: Exception) -> None:
+    """Falha passageira volta à fila sem limite de tentativas, com espera de até 5 min.
+
+    O publicador já recebeu 2xx e não reenvia: desistir perderia a espécie ou, no E3, deixaria no
+    catálogo um registro que a pessoa apagou.
+    """
     tentativas = evento.tentativas + 1
-    falhou = definitivo or tentativas >= TENTATIVAS_MAX
-    espera = min(2**tentativas, ESPERA_MAX_S) * random.uniform(1, 1.5)
+    espera = min(2 ** min(tentativas, 10), ESPERA_MAX_S) * random.uniform(1, 1.5)
     with pool.connection() as conn, conn.transaction():
         if not _ainda_meu(conn, evento):
             return
         conn.execute(
-            "UPDATE evento SET estado = %s, tentativas = %s, ultimo_erro = %s,"
+            "UPDATE evento SET estado = 'pendente', tentativas = %s, ultimo_erro = %s,"
             " disponivel_em = now() + make_interval(secs => %s) WHERE evento_id = %s",
-            (
-                "falhou" if falhou else "pendente",
-                tentativas,
-                type(erro).__name__,
-                espera,
-                evento.id,
-            ),
+            (tentativas, type(erro).__name__, espera, evento.id),
         )
-    if falhou:
-        log.error("evento %s falhou de vez: %s", evento.id, type(erro).__name__)
-    else:
-        log.warning("evento %s reagendado: %s", evento.id, type(erro).__name__)
+    nivel = logging.ERROR if tentativas >= TENTATIVAS_ALERTA else logging.WARNING
+    log.log(nivel, "evento %s: tentativa %d, %s", evento.id, tentativas, type(erro).__name__)
+
+
+def _falhar(pool, evento: Evento, erro: Exception) -> None:
+    """Encerra um evento que nunca vai dar certo, sem guardar dado de registro já apagado."""
+    with pool.connection() as conn, conn.transaction():
+        if not _ainda_meu(conn, evento):
+            return
+        # Mesma trava do E3: ou ele já deixou a lápide, ou vai ver este evento como `falhou`.
+        _travar(conn, f"registro:{evento.dados['registro_id']}")
+        conn.execute(
+            "UPDATE evento SET estado = 'falhou', tentativas = tentativas + 1, ultimo_erro = %s,"
+            " dados = CASE WHEN EXISTS (SELECT 1 FROM registro_apagado WHERE registro_id = %s)"
+            " THEN '{}'::jsonb ELSE dados END WHERE evento_id = %s",
+            (type(erro).__name__, evento.dados["registro_id"], evento.id),
+        )
+    log.error("evento %s falhou de vez: %s", evento.id, type(erro).__name__)
 
 
 def processar_um(pool) -> bool:
@@ -221,7 +233,7 @@ def processar_um(pool) -> bool:
         _aplicar(pool, evento)
     except errors.ForeignKeyViolation as erro:
         # Espécie fora do catálogo: tentar de novo não muda o resultado.
-        _reagendar(pool, evento, erro, definitivo=True)
+        _falhar(pool, evento, erro)
     except Exception as erro:
-        _reagendar(pool, evento, erro, definitivo=False)
+        _reagendar(pool, evento, erro)
     return True

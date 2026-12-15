@@ -114,19 +114,43 @@ def test_evento_de_worker_morto_volta_quando_o_prazo_vence(catalogo) -> None:
     assert catalogo.meu(autor)["especies"][0]["registros"] == 1
 
 
-def test_erro_passageiro_reagenda_e_depois_de_cinco_falha(catalogo, monkeypatch) -> None:
-    catalogo.e1(uuid.uuid4(), uuid.uuid4())
-    evento = uuid.UUID(catalogo.eventos[0])
+def test_erro_passageiro_nunca_descarta_a_remocao(catalogo, monkeypatch) -> None:
+    autor, registro = uuid.uuid4(), uuid.uuid4()
+    catalogo.e1(registro, autor)
+    catalogo.processar()
+    catalogo.e3(registro, autor)
+    evento = uuid.UUID(catalogo.eventos[-1])
 
     def quebra(*_):
         raise RuntimeError("passageiro")
 
-    monkeypatch.setattr(contribuicoes, "_aplicar_e1", quebra)
-    estados = []
-    for _ in range(contribuicoes.TENTATIVAS_MAX):
-        catalogo.processar()
-        estados.append(catalogo.estado(evento))
-        catalogo.consulta(
-            "UPDATE evento SET disponivel_em = now() WHERE evento_id = %s RETURNING 1", evento
-        )
-    assert estados == ["pendente"] * 4 + ["falhou"]
+    with monkeypatch.context() as m:
+        m.setattr(contribuicoes, "_aplicar_e3", quebra)
+        for _ in range(12):
+            catalogo.processar()
+            assert catalogo.estado(evento) == "pendente"
+            catalogo.consulta(
+                "UPDATE evento SET disponivel_em = now() WHERE evento_id = %s RETURNING 1", evento
+            )
+    catalogo.processar()
+    assert catalogo.estado(evento) == "concluido"
+    assert catalogo.meu(autor)["especies"] == []
+
+
+def test_e1_que_falha_depois_do_e3_nao_guarda_dados(catalogo, monkeypatch) -> None:
+    """O E3 é aplicado entre o erro do E1 e a marca de `falhou`."""
+    autor, registro = uuid.uuid4(), uuid.uuid4()
+    catalogo.e1(registro, autor, 2_000_000_000)  # espécie fora do catálogo
+    e1 = catalogo.eventos[0]
+    falhar = contribuicoes._falhar
+
+    def e3_no_meio(pool, evento, erro):
+        catalogo.e3(registro, autor)
+        assert contribuicoes.processar_um(pool)
+        falhar(pool, evento, erro)
+
+    monkeypatch.setattr(contribuicoes, "_falhar", e3_no_meio)
+    catalogo.processar()
+    assert catalogo.consulta("SELECT estado, dados FROM evento WHERE evento_id = %s", e1) == [
+        ("falhou", {})
+    ]

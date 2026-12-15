@@ -278,8 +278,8 @@ As três primeiras exigem o token de sessão (C1).
 **Workers.** São o componente concorrente do catálogo: N threads pegam eventos da tabela
 `catalogo.evento` com `FOR UPDATE SKIP LOCKED` e aplicam cada um numa transação, com travas
 consultivas por registro e por par (explorador, espécie). A primeira descoberta é única no banco, e
-os totais saem por consulta, sem contador. Falha passageira tenta 5 vezes com espera crescente; a
-espécie fora do catálogo vai direto para `falhou`. Um evento preso por um worker que morreu volta à
+os totais saem por consulta, sem contador. Falha passageira volta à fila sem limite de
+tentativas, com espera de até 5 min; a espécie fora do catálogo vai direto para `falhou`. Um evento preso por um worker que morreu volta à
 fila depois de 60 s. O E3 deixa uma lápide: um E1 atrasado não traz o registro de volta.
 
 ```bash
