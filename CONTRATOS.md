@@ -33,7 +33,7 @@ publica o contrato tem a palavra final sobre ele.
 |---|---|---|---|---|
 | `captura` | Deivily Breno | `registro`, fotos no MinIO, sessão anônima | C1, C2, C3, C7, E3 | C4 (a API da identificação), E1 |
 | `identificacao` | Lucas Gabriel | `identificacao`, fila de tarefas, cota do provedor | C4, E1 | C3, C5, C6, Pl@ntNet |
-| `catalogo` | Lucas Gabriel | `especie_catalogo`, `especie_nome_popular`, catálogo pessoal, pontuação | C5, C8 | E1, E3 |
+| `catalogo` | Lucas Gabriel | `especie_catalogo`, `especie_nome_popular`, catálogo pessoal, pontuação | C5, C8, C10 | E1, E3 |
 | `mapa` | Deivily Breno | `ocorrencia_referencia`, `especie_equivalencia`, agregados por célula | C6, C9 | E1, E3, C7, C8 |
 
 Fluxo da fatia mínima: a PWA envia a foto (C2) → a `captura` comprime e cria a tarefa (C4) → a
@@ -103,8 +103,8 @@ arquivos com as fotos do gabarito (4.2).
 }
 ```
 
-Respostas: `202 {tarefa_id}`, e `200` com a mesma tarefa se o `registro_id` já tem tarefa aberta
-(idempotente, `UNIQUE (registro_id) WHERE estado <> 'concluida'`). Também existe
+Respostas: `202 {tarefa_id}`; `200` com a tarefa mais recente se o `registro_id` já tem tarefa, em
+qualquer estado (idempotente); e `200 {tarefa_id: null}` se o registro já foi apagado (E3). Também existe
 `POST /interno/tarefas/{registro_id}/reprocessar`, que reabre um registro `rejeitado` (4.5).
 
 `autor_id`, `celula_publica` e `capturado_em` vão na tarefa só para que E1 os repasse ao `catalogo`
@@ -161,6 +161,27 @@ essa lista para "ainda não encontradas" (5.2).
 
 **Duplo no `catalogo`:** um arquivo JSON fixo.
 
+### C10 · Catálogo para a PWA (dono: `catalogo`; consumidor: PWA)
+
+As três rotas exigem o token de sessão (C1) e respondem com `Cache-Control: private, no-store`.
+`origem` é opcional (`nativa`, `exotica` ou `exotica_invasora`) e filtra só a lista: os totais não
+mudam.
+
+- `GET /catalogo/meu?origem=` → `200 {total_especies, sem_especie, inclui_sinteticos, especies:
+  [{especie_id, nome_cientifico, nome_popular, familia, origem, registros, primeira_descoberta_em,
+  primeiro_registro_id}]}`, da descoberta mais recente para a mais antiga. A foto vem de C2, pelo
+  `primeiro_registro_id`.
+- `GET /catalogo/coletivo?origem=` → `200 {total_especies, por_origem: {nativa, exotica,
+  exotica_invasora}, inclui_sinteticos, especies: [{especie_id, nome_cientifico, nome_popular,
+  familia, origem, registros, exploradores}]}`. `por_origem` conta espécies. Nenhum autor, data,
+  registro ou lugar aparece.
+- `GET /catalogo/especies/{id}` → `200 {especie_id, nome_cientifico, nome_popular, familia, origem,
+  bioma, registros_meus, registros_todos, fonte}`, ou `404`.
+
+`nome_popular`, `familia` e `bioma` podem ser `null`.
+
+**Duplo para a PWA:** MSW, com as respostas acima.
+
 ## 4. Eventos
 
 Os eventos vão por `POST /eventos` no consumidor, com o envelope abaixo:
@@ -183,6 +204,7 @@ Os eventos vão por `POST /eventos` no consumidor, com o envelope abaixo:
 | `confianca` | número 0–1 \| null | null em `rejeitado` |
 | `limiar` | número 0–1 | o limiar em vigor (4.2) |
 | `motivo` | text \| null | só com `rejeitado` |
+| `sintetico` | bool, opcional | `true` só na carga de demonstração; ausente = `false` |
 
 O mesmo registro pode gerar mais de um E1 quando é reprocessado (1 registro → N identificações).
 Vale o de `ocorrido_em` mais recente. O que cada consumidor faz com E1:
@@ -201,6 +223,10 @@ Vale o de `ocorrido_em` mais recente. O que cada consumidor faz com E1:
 `dados: {registro_id, autor_id}`. Cada consumidor apaga o que tem desse registro: as identificações
 e a evidência; a contribuição no catálogo e a pontuação, recalculadas; a contribuição na célula,
 recalculada no próximo ciclo (2.6).
+
+**E1 depois do E3.** A entrega não garante ordem. O consumidor de E1 guarda o `registro_id` de cada E3
+recebido, sem prazo, e ignora E1 de registro já apagado. Na `captura`, dona do registro, basta ele não
+existir mais. O E1 ignorado responde `2xx`: com erro, a saída da identificação tentaria para sempre.
 
 **Duplo:** o mesmo arquivo de eventos fixo, com um E3.
 

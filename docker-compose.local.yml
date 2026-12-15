@@ -36,6 +36,9 @@ services:
     build:
       <<: *build
       args: {MODULO: catalogo}
+  catalogo-trabalhadores:
+    image: flora-catalogo:local
+    pull_policy: never
   mapa:
     image: flora-mapa:local
     pull_policy: build

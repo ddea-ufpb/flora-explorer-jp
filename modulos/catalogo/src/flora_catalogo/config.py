@@ -41,3 +41,13 @@ def interno_token() -> str:
     if segredo.startswith("troque-me"):
         raise ConfiguracaoAusente("INTERNO_TOKEN ainda é o valor de exemplo; gere um aleatório")
     return segredo
+
+
+def segredo_sessao() -> str:
+    """Segredo que assina o token de sessão (CONTRATOS C1). O catálogo só valida o token."""
+    segredo = _obrigatoria("SESSAO_SEGREDO")
+    if len(segredo.encode()) < SEGREDO_MIN_BYTES:
+        raise ConfiguracaoAusente(f"SESSAO_SEGREDO precisa de pelo menos {SEGREDO_MIN_BYTES} bytes")
+    if segredo.startswith("troque-me"):
+        raise ConfiguracaoAusente("SESSAO_SEGREDO ainda é o valor de exemplo; gere um aleatório")
+    return segredo
