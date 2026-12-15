@@ -41,3 +41,22 @@ def interno_token() -> str:
     if segredo.startswith("troque-me"):
         raise ConfiguracaoAusente("INTERNO_TOKEN ainda é o valor de exemplo; gere um aleatório")
     return segredo
+
+
+ATRASO_PADRAO_H = 24
+ATRASO_MAX_H = 24 * 365
+
+
+def atraso_publicacao_h() -> int:
+    """Horas entre a captura e a publicação na célula (QUESTIONARIO 2.5). 0 só na demo e no e2e."""
+    bruto = os.environ.get("ATRASO_PUBLICACAO_H") or str(ATRASO_PADRAO_H)
+    if not (bruto.isascii() and bruto.isdigit() and int(bruto) <= ATRASO_MAX_H):
+        raise ConfiguracaoAusente(
+            f"ATRASO_PUBLICACAO_H precisa ser um inteiro de 0 a {ATRASO_MAX_H}"
+        )
+    return int(bruto)
+
+
+def catalogo_url() -> str:
+    """Endereço do catálogo, para copiar as espécies (C8)."""
+    return _obrigatoria("CATALOGO_URL").rstrip("/")

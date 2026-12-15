@@ -23,10 +23,12 @@ E1 = "identificacao.concluida"
 E3 = "registro.apagado"
 INT4_MAX = 2_147_483_647
 
-# Data fora do que o Python representa entra no Postgres, mas não sai: o evento travaria a fila.
+# Data fora do que o Python representa entra no Postgres, mas não sai: o evento travaria a fila. O
+# mínimo fica no limite do Python porque a captura aceita qualquer data passada (relógio do celular
+# zerado), e um 422 aqui faria a identificação reenviar o E1 para sempre.
 Momento = Annotated[
     AwareDatetime,
-    Field(ge=datetime(2000, 1, 1, tzinfo=UTC), lt=datetime(2100, 1, 1, tzinfo=UTC)),
+    Field(ge=datetime(1, 1, 3, tzinfo=UTC), lt=datetime(2100, 1, 1, tzinfo=UTC)),
 ]
 
 

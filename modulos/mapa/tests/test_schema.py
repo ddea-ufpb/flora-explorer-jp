@@ -55,3 +55,25 @@ def test_geom_tem_indice_gist(conn) -> None:
 def test_mapa_nao_le_schema_do_catalogo(conn) -> None:
     with pytest.raises(errors.InsufficientPrivilege):
         conn.execute("SELECT count(*) FROM catalogo.especie_catalogo")
+
+
+def test_contribuicao_sem_coordenada_e_com_celula_valida(conn) -> None:
+    colunas = {
+        c
+        for (c,) in conn.execute(
+            "SELECT column_name FROM information_schema.columns"
+            " WHERE table_schema = 'mapa' AND table_name = 'contribuicao'"
+        )
+    }
+    assert not colunas & {"latitude", "longitude", "geom", "precisao_m"}
+    with pytest.raises(errors.CheckViolation):
+        conn.execute(
+            "INSERT INTO contribuicao (registro_id, autor_id, celula_publica, resultado,"
+            " capturado_em, ocorrido_em) VALUES (gen_random_uuid(), gen_random_uuid(),"
+            " '4326:1:1', 'nao_identificado', now(), now())"
+        )
+
+
+def test_um_so_parametro(conn) -> None:
+    with pytest.raises(errors.UniqueViolation):
+        conn.execute("INSERT INTO parametro (atraso_h) VALUES (0)")

@@ -147,22 +147,23 @@ passar.
 
 Sobe tudo a partir do código local e faz o papel da PWA: sessão, envio de uma foto com GPS no
 EXIF, compressão sem EXIF, identificação pelo `plantnet-falso` com a espécie resolvida no catálogo
-real (C5), resultado de volta na captura e no catálogo (E1) e remoção (E3).
+real (C5), resultado de volta na captura, no catálogo e no mapa (E1) e remoção (E3).
 
 ```bash
 cp .env.example .env    # e troque os valores troque-me (o CI gera aleatórios)
-infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 10 serviços (--limpar apaga os volumes antes)
+export ATRASO_PUBLICACAO_H=0    # só para o teste: publica no mapa na hora, em vez de em 24 h
+infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 11 serviços (--limpar apaga os volumes antes)
 uv run --package flora-captura python infra/e2e/fluxo.py
 ```
 
-Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue à captura e ao
-catálogo e na fila para o mapa (que passa a consumir eventos no plano 03-02), a espécie no catálogo
-pessoal e o E3 aplicado na identificação e no catálogo.
+Saída esperada: `identificado como 1613 (0.87)`, a foto sem EXIF, o E1 entregue aos três módulos, a
+espécie no catálogo pessoal, a célula do mapa escondida com um autor e visível com três, e o E3
+aplicado na identificação, no catálogo e no mapa.
 O script imprime as latências do envio até o resultado e do DELETE até a remoção.
 
 Os testes dos módulos usam o mesmo banco e esvaziam as filas. Antes de rodar `pytest` com o
 Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
-`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores catalogo-trabalhadores`.
+`docker compose -f docker-compose.yml -f docker-compose.local.yml stop captura-trabalhadores identificacao-trabalhadores catalogo-trabalhadores mapa-trabalhadores`.
 
 | Serviço | Porta no host | Papel |
 |---|---|---|
@@ -170,11 +171,25 @@ Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
 | `captura-trabalhadores` | — | compressão e saída (C4, E3, remoção de fotos) |
 | `identificacao-trabalhadores` | — | Pl@ntNet sob semáforo e orçamento, saída de E1 |
 | `catalogo-trabalhadores` | — | aplicam E1 e E3 ao catálogo |
+| `mapa-trabalhadores` | — | E1 e E3, recálculo do agregado por célula e cópia das espécies (C8) |
 | `plantnet-falso` | — | duplo do Pl@ntNet (`PLANTNET_FALSO_CENARIO`, padrão `alta`) |
 | `db`, `s3` | `DB_PORTA`, 8333 | Postgres/PostGIS e SeaweedFS (só o S3 aceita conexão de outros containers) |
 
 Para usar o Pl@ntNet real, defina `PLANTNET_URL=https://my-api.plantnet.org` e `PLANTNET_CHAVE`
 no `.env` (nunca em arquivo versionado). Cada foto gasta uma chamada da cota de 500 por dia.
+
+**Dados de demonstração.** O mapa só mostra células com 3 ou mais autores. Para a demo, um script
+manda registros sintéticos, marcados como tal, ao catálogo e ao mapa, e depois os apaga:
+
+```bash
+DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py
+DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py --apagar
+```
+
+Uma rodada apagada não volta: para carregar de novo, use outro `--rodada`.
+
+**Desempenho.** Primeira medição com Locust: [catálogo](modulos/catalogo/carga/BASELINE.md) e
+[mapa](modulos/mapa/carga/BASELINE.md).
 
 ### API da captura (Fase 2)
 
@@ -289,6 +304,33 @@ uv run --package flora-catalogo fastapi dev modulos/catalogo/src/flora_catalogo/
 uv run --package flora-catalogo python -m flora_catalogo.trabalhadores --eventos 2
 ```
 
+### API do mapa (Fase 3)
+
+Mapa público por célula de 250 m. Contratos C6, C8, C11, E1 e E3 de [`CONTRATOS.md`](CONTRATOS.md):
+
+| Rota | O que faz |
+|---|---|
+| `GET /mapa/celulas` | Registros dos exploradores por célula, em GeoJSON. Só células com 3 ou mais autores e registros com mais de `ATRASO_PUBLICACAO_H` horas |
+| `GET /mapa/referencia` | Ocorrências do GBIF por célula, no mesmo formato, com a atribuição |
+| `POST /eventos` | Só com `INTERNO_TOKEN`: põe E1 e E3 na fila |
+| `GET /interno/equivalencias` | C6, para a identificação |
+
+As duas primeiras são públicas e aceitam `bbox`, `origem` e `especie_id`. Das 4.573 ocorrências do
+GBIF, 2.989 são de espécies fora do catálogo da PB e aparecem sem origem (`sem_origem`).
+
+**Workers.** O componente concorrente do mapa refaz a materialized view `agregado_celula` com
+`REFRESH MATERIALIZED VIEW CONCURRENTLY`, a cada 60 s ou logo depois de um evento, sem bloquear as
+leituras. O mínimo de 3 autores e o atraso são aplicados dentro da view: célula abaixo do mínimo não
+chega à tabela que a rota lê, e nenhuma variável reduz o mínimo. Os mesmos workers aplicam E1 e E3 e
+copiam as espécies do catálogo a cada hora.
+
+```bash
+uv run python infra/db/migrar.py --modulo mapa
+set -a; . ./.env; set +a                          # DB_SENHA_MAPA, INTERNO_TOKEN, CATALOGO_URL
+uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py --port 8004
+uv run --package flora-mapa python -m flora_mapa.trabalhadores --eventos 2
+```
+
 ### Banco de dados local
 
 Postgres 17 + PostGIS 3.5 no Docker Compose, com um schema e um papel de login por módulo
@@ -315,7 +357,7 @@ banco recusa sozinho:
 | `captura` | `foto_chave` é chave de objeto (`[A-Za-z0-9/_.-]`, sem `//`, `..` nem barra inicial), nunca URL; coordenada válida; `celula_publica` no formato `31985:<E>:<N>`; captura não pode ser futura; precisão obrigatória e ≤ 100 m; `client_uuid` único por autor; `motivo` existe só com status `rejeitado`; uma tarefa de compressão por registro |
 | `identificacao` | `resultado = 'identificado'` só com espécie e `confianca >= limiar`; confiança e limiar entre 0 e 1 |
 | `catalogo` | `origem` e `status_ameaca` enumerados; nome científico único; contribuição tem espécie só se `identificado`; uma primeira descoberta por explorador e espécie |
-| `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`) |
+| `mapa` | célula no formato `31985:<E>:<N>`; licença enumerada; equivalência com `binomio_a < binomio_b` (ordem binária, `COLLATE "C"`); contribuição sem coordenada, com espécie só se `identificado` |
 
 Para recriar o banco do zero: `docker compose down -v` e repetir os passos acima.
 

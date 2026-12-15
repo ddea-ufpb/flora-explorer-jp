@@ -45,3 +45,6 @@ services:
     build:
       <<: *build
       args: {MODULO: mapa}
+  mapa-trabalhadores:
+    image: flora-mapa:local
+    pull_policy: never
