@@ -1,10 +1,14 @@
-"""C5: resolver nome científico (CONTRATOS C5; QUESTIONARIO 4.3). Consumidor: `identificacao`.
+"""C5 e C8: consultas de espécie para os outros módulos.
+
+C5: resolver nome científico (CONTRATOS C5; QUESTIONARIO 4.3). Consumidor: `identificacao`.
 
 `GET /interno/especies/resolver?nome_cientifico=<binômio>` → 200 {especie_id, nome_cientifico,
 origem, via} ou 404 quando a espécie não está no catálogo da PB. O nome é comparado sem o autor e
 sem diferença de maiúsculas; o sinal de híbrido segue o seed ("Citrus ×limon").
 `via` é sempre "exato": os sinônimos do REFLORA ainda não foram
 carregados (4.3, passo 3).
+
+C8: `GET /interno/especies?campos=id,nome_cientifico,origem` → a lista completa. Consumidor: `mapa`.
 """
 
 from typing import Annotated, Literal
@@ -63,3 +67,23 @@ def resolver(
     return EspecieResolvida(
         especie_id=linha[0], nome_cientifico=linha[1], origem=linha[2], via="exato"
     )
+
+
+# C8: só estes campos saem, e o nome da coluna vem daqui, nunca do parâmetro.
+CAMPOS_C8 = ("id", "nome_cientifico", "origem")
+
+
+@router.get("/interno/especies")
+def listar(
+    campos: Annotated[str, Query(min_length=1, max_length=100)] = ",".join(CAMPOS_C8),
+) -> list[dict]:
+    pedidos = {c.strip() for c in campos.split(",")}
+    if not pedidos <= set(CAMPOS_C8):
+        raise Problema(422, f"campos: use só {', '.join(CAMPOS_C8)}")
+    with banco.pool().connection() as conn:
+        linhas = conn.execute(
+            "SELECT id, nome_cientifico, origem FROM especie_catalogo ORDER BY id"
+        ).fetchall()
+    return [
+        {c: v for c, v in zip(CAMPOS_C8, linha, strict=True) if c in pedidos} for linha in linhas
+    ]

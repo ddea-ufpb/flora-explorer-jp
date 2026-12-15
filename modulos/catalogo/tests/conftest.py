@@ -5,9 +5,12 @@ teste de banco pulado em silêncio deixaria o CI verde sem testar nada.
 """
 
 import os
+import uuid
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
+import jwt
 import psycopg
 import pytest
 
@@ -49,6 +52,7 @@ def conn():
 
 
 TOKEN_TESTE = "token-interno-de-teste-com-mais-de-32-bytes"
+SESSAO_TESTE = "segredo-de-sessao-de-teste-com-mais-de-32-bytes"
 INTERNO = {"Authorization": f"Bearer {TOKEN_TESTE}"}
 
 
@@ -62,6 +66,7 @@ def ambiente(monkeypatch):
         if env.get(chave):
             monkeypatch.setenv(chave, env[chave])
     monkeypatch.setenv("INTERNO_TOKEN", TOKEN_TESTE)
+    monkeypatch.setenv("SESSAO_SEGREDO", SESSAO_TESTE)
 
     from flora_catalogo import config
 
@@ -83,3 +88,98 @@ def cliente(ambiente):
 @pytest.fixture
 def interno() -> dict[str, str]:
     return dict(INTERNO)
+
+
+def emitir_token_teste(autor_id, papel="explorador", validade=timedelta(hours=1), segredo=None):
+    """Duplo de C1: o token que a captura emitiria para este autor."""
+    agora = datetime.now(UTC)
+    claims = {"sub": str(autor_id), "papel": papel, "iat": agora, "exp": agora + validade}
+    return jwt.encode(claims, segredo or SESSAO_TESTE, algorithm="HS256")
+
+
+class Catalogo:
+    """Publica eventos pela rota, roda a fila e consulta o banco; limpa o que criou."""
+
+    def __init__(self, cliente, conexao):
+        self.cliente = cliente
+        self.db = conexao
+        self.eventos: list[str] = []
+        self.registros: set[str] = set()
+
+    def publicar(self, tipo, dados, ocorrido_em=None, evento_id=None):
+        envelope = {
+            "evento_id": str(evento_id or uuid.uuid4()),
+            "tipo": tipo,
+            "ocorrido_em": (ocorrido_em or datetime.now(UTC)).isoformat(),
+            "dados": dados,
+        }
+        self.eventos.append(envelope["evento_id"])
+        self.registros.add(str(dados.get("registro_id")))
+        return self.cliente.post("/eventos", json=envelope, headers=INTERNO)
+
+    def e1(self, registro, autor, especie=1613, *, capturado_em=None, ocorrido_em=None, **extra):
+        evento_id = extra.pop("evento_id", None)
+        dados = {
+            "registro_id": str(registro),
+            "autor_id": str(autor),
+            "celula_publica": "31985:1172:36557",
+            "capturado_em": (capturado_em or datetime.now(UTC)).isoformat(),
+            "resultado": "identificado" if especie else "nao_identificado",
+            "especie_id": especie,
+            "nome_sugerido": "Planta de teste",
+            "confianca": 0.87,
+            "limiar": 0.75,
+            "motivo": None,
+            **extra,
+        }
+        return self.publicar("identificacao.concluida", dados, ocorrido_em, evento_id)
+
+    def e3(self, registro, autor):
+        dados = {"registro_id": str(registro), "autor_id": str(autor)}
+        return self.publicar("registro.apagado", dados)
+
+    def processar(self):
+        from flora_catalogo import banco, contribuicoes
+
+        while contribuicoes.processar_um(banco.pool()):
+            pass
+
+    def get(self, rota, autor):
+        token = emitir_token_teste(autor)
+        return self.cliente.get(rota, headers={"Authorization": f"Bearer {token}"})
+
+    def meu(self, autor, **params):
+        filtro = "&".join(f"{k}={v}" for k, v in params.items())
+        resposta = self.get(f"/catalogo/meu?{filtro}", autor)
+        assert resposta.status_code == 200, resposta.text
+        return resposta.json()
+
+    def consulta(self, sql, *params):
+        return self.db.execute(sql, params).fetchall()
+
+    def estado(self, evento_id):
+        return self.consulta("SELECT estado FROM evento WHERE evento_id = %s", evento_id)[0][0]
+
+    def limpar(self):
+        registros = [uuid.UUID(r) for r in self.registros if r != "None"]
+        self.db.execute("DELETE FROM descoberta_pessoal WHERE registro_id = ANY(%s)", (registros,))
+        self.db.execute("DELETE FROM contribuicao WHERE registro_id = ANY(%s)", (registros,))
+        self.db.execute("DELETE FROM registro_apagado WHERE registro_id = ANY(%s)", (registros,))
+        self.db.execute(
+            "DELETE FROM evento WHERE evento_id = ANY(%s)", ([uuid.UUID(e) for e in self.eventos],)
+        )
+
+
+@pytest.fixture
+def catalogo(cliente):
+    with psycopg.connect(_database_url(), autocommit=True) as conexao:
+        conexao.execute(f"SET ROLE {MODULO}_app")
+        conexao.execute(f"SET search_path = {MODULO}, public")
+        c = Catalogo(cliente, conexao)
+        yield c
+        c.limpar()
+
+
+@pytest.fixture
+def emitir_token():
+    return emitir_token_teste

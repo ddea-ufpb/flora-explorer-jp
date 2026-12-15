@@ -609,6 +609,7 @@ source = { editable = "modulos/catalogo" }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "psycopg", extra = ["binary", "pool"] },
+    { name = "pyjwt" },
 ]
 
 [package.dev-dependencies]
@@ -621,6 +622,7 @@ dev = [
 requires-dist = [
     { name = "fastapi", extras = ["standard"] },
     { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3.9" },
+    { name = "pyjwt", specifier = ">=2.15.1" },
 ]
 
 [package.metadata.requires-dev]
