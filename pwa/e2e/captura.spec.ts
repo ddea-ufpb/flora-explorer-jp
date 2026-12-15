@@ -7,7 +7,7 @@ const CIENTIFICO = 'Opuntia dillenii'
 
 test('da câmera à espécie, com a foto, e apagar', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Prova de vermelho' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Que planta é essa?' })).toBeVisible()
   await conferirTela(page, '01-inicio')
 
   await page.getByRole('link', { name: 'Fotografar uma planta' }).click()
@@ -51,7 +51,7 @@ test('da câmera à espécie, com a foto, e apagar', async ({ page }) => {
   await page.getByRole('button', { name: 'Apagar registro' }).click()
   await conferirTela(page, '09-apagar')
   await page.getByRole('button', { name: 'Apagar registro' }).click()
-  await expect(page.getByRole('heading', { name: 'Prova de vermelho' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Que planta é essa?' })).toBeVisible()
 })
 
 test('a foto guardada é JPEG sem EXIF, dentro do limite de tamanho', async ({ page, context }) => {
@@ -136,7 +136,7 @@ test.describe('fora de João Pessoa', () => {
     await conferirTela(page, '12-recusada')
     await page.getByRole('button', { name: 'Descartar foto' }).click()
     await page.getByRole('button', { name: 'Descartar foto' }).click()
-    await expect(page.getByRole('heading', { name: 'Prova de vermelho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Que planta é essa?' })).toBeVisible()
     expect(await lerFila(page)).toEqual([])
   })
 })
