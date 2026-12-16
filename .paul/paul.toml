@@ -21,9 +21,9 @@ status = "in_progress"
 plans_completed = 3
 
 [loop]
-position = "UNIFY"
-plan = "03-03"
-plan_path = "phases/03-catalogo-mapa-pwa/03-03-PLAN.md"
+position = "PLAN"
+plan = "03-04"
+plan_path = "phases/03-catalogo-mapa-pwa/03-04-PLAN.md"
 
 [satellite]
 groom = true
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 5
-last_activity = "2026-12-15T16:26:46-03:00"
+last_activity = "2026-12-15T21:16:16-03:00"
