@@ -1,0 +1,460 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+  /* A barra de ação fixa não pode encobrir o controle com foco (WCAG 2.4.11). */
+  scroll-padding-block: 1rem 7rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 var(--texto-m) / 1.5 var(--fonte);
+  accent-color: var(--mata);
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--mata);
+  color: var(--sobre-mata);
+}
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+h1:focus {
+  outline: none;
+}
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+  font-weight: 750;
+}
+h2 {
+  font-size: var(--texto-g);
+}
+p {
+  text-wrap: pretty;
+  max-width: 60ch;
+}
+svg {
+  display: block;
+  flex: none;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.suave {
+  color: var(--tinta-suave);
+}
+
+/* --- Tela: placa de trilha no topo, conteúdo, ação ao alcance do polegar --- */
+.tela {
+  min-height: 100dvh;
+  max-width: 34rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.placa {
+  background: var(--mata);
+  color: var(--sobre-mata);
+  padding: calc(0.75rem + env(safe-area-inset-top)) var(--margem) 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 4.5rem;
+}
+.placa h1 {
+  font-size: var(--texto-xg);
+}
+.placa .voltar {
+  margin-left: -0.75rem;
+}
+.placa :focus-visible,
+.camera :focus-visible {
+  outline-color: var(--ambar);
+}
+.conteudo {
+  padding: 1.5rem var(--margem);
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+.acoes {
+  position: sticky;
+  bottom: 0;
+  background: var(--papel);
+  border-top: 1px solid var(--linha);
+  padding: 0.75rem var(--margem) calc(0.75rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* --- Controles --- */
+.botao {
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--mata);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--mata);
+  font: 700 var(--texto-m) / 1.25 var(--fonte);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+.botao.cheio {
+  background: var(--mata);
+  color: var(--sobre-mata);
+}
+/* Só com mouse: no toque, o hover fica preso no botão depois de soltar. */
+@media (hover: hover) {
+  .botao:hover {
+    background: var(--broto);
+  }
+  .botao.cheio:hover {
+    background: var(--mata-funda);
+  }
+  .envio:hover {
+    background: var(--folha);
+  }
+  .camera .botao:hover {
+    background: var(--mata);
+  }
+  .camera .botao.cheio:hover {
+    background: var(--ambar-claro);
+  }
+}
+.botao:active {
+  background: var(--broto);
+}
+.botao.cheio:active {
+  background: var(--mata-funda);
+}
+.botao:disabled,
+.botao:disabled:hover {
+  background: var(--papel);
+  border: 2px dashed var(--linha);
+  color: var(--tinta-suave);
+  cursor: not-allowed;
+}
+.botao.discreto {
+  border-color: transparent;
+  min-height: var(--toque);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.botao.perigo {
+  color: var(--barro);
+}
+.icone-botao {
+  width: var(--toque);
+  height: var(--toque);
+  border: 0;
+  border-radius: var(--raio);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* --- Faixa de alerta --- */
+.faixa {
+  background: var(--ambar-claro);
+  color: var(--ambar-tinta);
+  border-radius: var(--raio);
+  padding: 0.875rem 1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: start;
+}
+.faixa .botao {
+  padding-inline: 0;
+  color: inherit;
+}
+
+/* --- Abertura: a placa continua até a pergunta, na primeira visita --- */
+.abertura {
+  margin: -1.5rem calc(-1 * var(--margem)) 0;
+  padding: 2.5rem var(--margem) 3rem;
+  background: var(--mata);
+  color: var(--sobre-mata);
+  display: grid;
+  gap: 1.25rem;
+}
+.abertura h2 {
+  font-size: 3rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.abertura svg {
+  color: var(--ambar);
+}
+
+/* --- Envios --- */
+.envios {
+  list-style: none;
+  padding: 0;
+  margin-inline: calc(-1 * var(--margem));
+  border-top: 1px solid var(--linha);
+}
+.envios > li {
+  border-bottom: 1px solid var(--linha);
+}
+.envio {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.875rem var(--margem);
+  color: inherit;
+  text-decoration: none;
+}
+.envio:focus-visible {
+  outline-offset: -3px;
+}
+.envio strong {
+  display: block;
+  line-height: 1.3;
+}
+.miniatura {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--raio);
+  object-fit: cover;
+  background: var(--broto);
+  color: var(--mata);
+  display: grid;
+  place-items: center;
+}
+.estado {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  color: var(--tinta-suave);
+  font-size: var(--texto-p);
+}
+.grupo {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* --- Aviso --- */
+.texto-aviso {
+  font-size: var(--texto-g);
+  line-height: 1.45;
+}
+.permissoes {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--linha);
+  list-style: none;
+}
+.permissoes li {
+  display: flex;
+  gap: 0.75rem;
+}
+.permissoes svg {
+  color: var(--mata);
+  margin-top: 0.125rem;
+}
+
+/* --- Câmera: fundo escuro para o visor aparecer ao sol --- */
+.camera {
+  height: 100dvh;
+  max-width: 34rem;
+  margin-inline: auto;
+  background: var(--mata-funda);
+  color: var(--sobre-mata);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.camera header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem var(--margem);
+}
+.camera h1 {
+  font-size: var(--texto-g);
+}
+.visor {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.visor video,
+.visor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.visor .moldura {
+  position: absolute;
+  width: min(70%, 18rem);
+  aspect-ratio: 3 / 4;
+  color: var(--ambar);
+}
+.visor .recado {
+  position: relative;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.camera footer {
+  padding: 1rem var(--margem) calc(1.25rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+.disparo {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  border: 4px solid var(--mata-funda);
+  outline: 4px solid var(--ambar);
+  background: var(--ambar);
+  color: var(--ambar-tinta);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.disparo:focus-visible {
+  outline: 4px solid var(--sobre-mata);
+}
+.disparo:active {
+  background: var(--sobre-mata);
+}
+.disparo:disabled {
+  background: transparent;
+  outline: 4px dashed var(--broto);
+  color: var(--broto);
+  cursor: not-allowed;
+}
+.camera .par {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.75rem;
+}
+.camera .botao {
+  border-color: var(--sobre-mata);
+  color: var(--sobre-mata);
+}
+.camera .botao.cheio,
+.camera .botao.cheio:active {
+  background: var(--ambar);
+  border-color: var(--ambar);
+  color: var(--ambar-tinta);
+}
+
+/* --- Prancha: a foto montada numa folha, com a etiqueta de coleta --- */
+.prancha {
+  background: var(--folha);
+  border: 1px solid var(--linha);
+}
+.prancha .foto {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: var(--broto);
+  color: var(--mata);
+}
+.etiqueta {
+  padding: 1rem 1.125rem 1.25rem;
+  display: grid;
+  gap: 0.875rem;
+}
+.etiqueta h2 {
+  font-size: var(--texto-xg);
+}
+.cientifico {
+  font-style: italic;
+}
+.etiqueta dl {
+  border-top: 1px solid var(--linha);
+}
+.etiqueta dl > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--linha);
+}
+.etiqueta dt {
+  color: var(--tinta-suave);
+}
+.etiqueta dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.andamento {
+  height: 0.375rem;
+  background: var(--broto);
+  overflow: hidden;
+}
+.andamento::after {
+  content: '';
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--mata);
+  animation: andar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes andar {
+  to {
+    transform: translateX(186%);
+  }
+}
+.revelada {
+  animation: revelar 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes revelar {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelada {
+    animation: none;
+  }
+  .andamento::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}

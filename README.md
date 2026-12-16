@@ -110,6 +110,8 @@ flora-explorer-jp/
 ├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py, _conexao.py
 ├── infra/docker/          # Dockerfile único (ARG MODULO): uma imagem por módulo
 ├── infra/s3/              # subida do SeaweedFS: identidade da captura e bucket privado
+├── infra/e2e/, infra/demo/  # fluxo ponta a ponta; carga sintética e túnel HTTPS da demo
+├── pwa/                   # app React e o nginx que serve app, APIs e fotos no mesmo endereço
 ├── modulos/
 │   ├── captura/        pyproject.toml  src/flora_captura/  db/{migracoes,dados}/  tests/
 │   ├── identificacao/  pyproject.toml  src/flora_identificacao/  db/migracoes/  gabarito/  tests/
@@ -139,8 +141,8 @@ uv run --package flora-mapa fastapi dev modulos/mapa/src/flora_mapa/app.py   # s
 
 Troque `mapa` por `captura`, `identificacao` ou `catalogo`. Os testes de schema precisam do banco
 (seção abaixo). O CI (`.github/workflows/ci.yml`) roda lint, formatação, migrações, seeds e testes
-para cada módulo, mais o lint de `infra/`, a construção da imagem de cada módulo com teste de
-`/saude` e o fluxo ponta a ponta no Compose (job `e2e`); o job `ci-ok` só fica verde se tudo
+para cada módulo, mais o lint de `infra/`, os testes da PWA (job `pwa`), a construção das imagens com
+teste de `/saude` e o fluxo ponta a ponta no Compose, com a PWA num navegador (job `e2e`); o job `ci-ok` só fica verde se tudo
 passar.
 
 ### Fluxo ponta a ponta no Compose
@@ -152,7 +154,7 @@ real (C5), resultado de volta na captura, no catálogo e no mapa (E1) e remoçã
 ```bash
 cp .env.example .env    # e troque os valores troque-me (o CI gera aleatórios)
 export ATRASO_PUBLICACAO_H=0    # só para o teste: publica no mapa na hora, em vez de em 24 h
-infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 11 serviços (--limpar apaga os volumes antes)
+infra/e2e/subir.sh      # banco, S3, migrações, seeds e os 12 serviços (--limpar apaga os volumes antes)
 uv run --package flora-captura python infra/e2e/fluxo.py
 ```
 
@@ -167,6 +169,7 @@ Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
 
 | Serviço | Porta no host | Papel |
 |---|---|---|
+| `pwa` | `PORTA_PWA`, 8080 | app, APIs e fotos num endereço só |
 | `captura`, `identificacao`, `catalogo`, `mapa` | 8001–8004 | APIs |
 | `captura-trabalhadores` | — | compressão e saída (C4, E3, remoção de fotos) |
 | `identificacao-trabalhadores` | — | Pl@ntNet sob semáforo e orçamento, saída de E1 |
@@ -190,6 +193,26 @@ Uma rodada apagada não volta: para carregar de novo, use outro `--rodada`.
 
 **Desempenho.** Primeira medição com Locust: [catálogo](modulos/catalogo/carga/BASELINE.md) e
 [mapa](modulos/mapa/carga/BASELINE.md).
+
+### PWA (Fase 3)
+
+Com o Compose de pé, abra <http://127.0.0.1:8080> (não `localhost`: a assinatura da foto inclui o
+endereço). Aviso, câmera, confirmação, fila offline e resultado estão prontos; Meu catálogo e o mapa
+vêm no plano 03-04. Visual e componentes: [`pwa/DESIGN.md`](pwa/DESIGN.md).
+
+```bash
+cd pwa && npm ci
+npm run dev                                  # recarrega ao editar; APIs e fotos vêm do Compose
+npm run lint && npm run tipos && npm test    # o que o job pwa do CI roda, além do build
+npx playwright install chromium && npm run e2e    # navegador com câmera falsa, contra o Compose
+```
+
+**Fila offline.** A foto e o local ficam no IndexedDB até o servidor confirmar o recebimento. No Chrome
+Android, o envio sai com o app fechado (Background Sync); no Safari iOS, quando o app é aberto.
+
+**No celular.** Câmera e GPS exigem HTTPS. `infra/demo/tunel.sh` abre um túnel temporário, mostra o
+endereço com um QR code e fecha tudo com Ctrl+C. Enquanto está aberto, quem tiver o endereço acessa o
+app nesta máquina.
 
 ### API da captura (Fase 2)
 

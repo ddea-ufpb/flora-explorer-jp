@@ -1,0 +1,26 @@
+/* Uso ao sol: texto principal a 7:1 ou mais. src/estilo/contraste.test.ts confere os pares. */
+:root {
+  --papel: #f2f6ee;
+  --folha: #ffffff;
+  --tinta: #10251a;
+  --tinta-suave: #33493c;
+  --mata: #0b4a2f;
+  --mata-funda: #07321f;
+  --sobre-mata: #ffffff;
+  --broto: #cfe6c4;
+  --linha: #5f7668;
+  --ambar: #ffc94d;
+  --ambar-claro: #ffe9b3;
+  --ambar-tinta: #3d2600;
+  --barro: #7d2610;
+
+  --fonte: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --texto-p: 1rem;
+  --texto-m: 1.125rem;
+  --texto-g: 1.375rem;
+  --texto-xg: 1.75rem;
+
+  --toque: 3rem;
+  --raio: 0.5rem;
+  --margem: 1.25rem;
+}

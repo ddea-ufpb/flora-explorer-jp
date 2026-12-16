@@ -21,7 +21,7 @@ Phases: 2 of 5 complete
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3 | Complete | 2026-12-03 |
 | 2 | Captura + Identificação | 4 | Complete | 2026-12-10 |
-| 3 | Catálogo + Mapa + PWA (fatia mínima) | 4 | In progress (2/4) | - |
+| 3 | Catálogo + Mapa + PWA (fatia mínima) | 4 | In progress (3/4) | - |
 | 4 | Gamificação + Painel do gestor | TBD | Adiada (fora da entrega de 17/12) | - |
 | 5 | Medição e fechamento | TBD | Not started | - |
 
@@ -70,8 +70,8 @@ Phases: 2 of 5 complete
 **Plans:**
 - [x] 03-01: Catálogo — consumo de E1/E3 por workers, catálogo pessoal e coletivo, detalhe da espécie, C8
 - [x] 03-02: Mapa — consumo de E1/E3, células com k ≥ 3 e atraso, camada GBIF, C8; carga sintética da demo e baseline Locust dos dois módulos
-- [ ] 03-03: PWA parte 1 — esqueleto, nginx (proxy e fotos na mesma origem), aviso, câmera, confirmação, fila offline, resultado
-- [ ] 03-04: PWA parte 2 — meu catálogo, detalhe, mapa, Playwright + axe-core no e2e
+- [x] 03-03: PWA parte 1 — esqueleto, nginx (proxy e fotos na mesma origem), aviso, câmera, confirmação, fila offline, resultado; Playwright + axe-core dessas telas no e2e (teste no celular pendente)
+- [ ] 03-04: PWA parte 2 — meu catálogo, detalhe e mapa, com os mesmos testes
 
 ### Phase 4: Gamificação + Painel do gestor
 
