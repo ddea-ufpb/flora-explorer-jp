@@ -104,6 +104,21 @@ test('camada do GBIF, quadrado ao aproximar e lista pelo teclado', async ({ page
   expect(Math.abs(meio(quadrado).x - meio(mapa).x)).toBeLessThan(30)
   expect(Math.abs(meio(quadrado).y - meio(mapa).y)).toBeLessThan(30)
   await conferirTela(page, '27-quadrado')
+
+  // Mais de perto, o toque vale no quadrado inteiro, longe do centro dele.
+  await page.getByRole('button', { name: 'Aproximar' }).click()
+  await page.waitForTimeout(400)
+  await page.getByRole('button', { name: 'Aproximar' }).click()
+  await page.waitForTimeout(400)
+  await page.locator('.mapa').scrollIntoViewIfNeeded()
+  const grande = await selecionada.boundingBox()
+  if (!grande) throw new Error('célula sem posição')
+  expect(grande.width).toBeGreaterThan(180)
+  const painel = page.getByRole('region', { name: /Centro$/ })
+  const titulo = await painel.getByRole('heading').first().textContent()
+  await page.touchscreen.tap(grande.x + 20, grande.y + grande.height - 20)
+  await expect(painel.getByRole('heading').first()).toHaveText(titulo ?? '')
+  await expect(selecionada).toBeVisible()
 })
 
 test('sem o fundo do mapa, as células e a lista continuam', async ({ page, context }) => {

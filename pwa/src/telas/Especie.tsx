@@ -9,10 +9,12 @@ import { Tela } from '../componentes/Tela'
 import { capitular, contar } from '../componentes/textos'
 import { useVolta } from '../componentes/useVolta'
 import { lerComSessao } from '../fila/sessao'
+import { deOutraSessao, useCapturas } from '../fila/useFila'
 
 export function Especie() {
   const { id = '' } = useParams()
   const volta = useVolta('/catalogo')
+  const { capturas } = useCapturas()
   // Os mesmos 9 dígitos que o nginx deixa passar.
   const valido = /^[1-9][0-9]{0,8}$/.test(id)
   const consulta = useQuery({
@@ -24,7 +26,8 @@ export function Especie() {
   })
   const inexistente =
     !valido || (consulta.error instanceof ErroApi && [404, 422].includes(consulta.error.status))
-  const especie = consulta.data
+  const especie = consulta.data?.dados
+  const vencidas = !!consulta.data && deOutraSessao(capturas, consulta.data.autor_id)
 
   return (
     <Tela
@@ -41,7 +44,7 @@ export function Especie() {
         <div className="grupo">
           <h2>Espécie não encontrada</h2>
           <p>Ela não está no catálogo da Paraíba que o app usa.</p>
-          <Link className="botao" to={volta}>
+          <Link className="botao" {...volta}>
             Voltar
           </Link>
         </div>
@@ -90,7 +93,14 @@ export function Especie() {
                 <dd>
                   {especie.registros_meus > 0
                     ? contar(especie.registros_meus, 'registro', 'registros')
-                    : 'Ainda não encontrada'}
+                    : vencidas
+                      ? 'Não sabemos'
+                      : 'Ainda não encontrada'}
+                  {vencidas && (
+                    <p className="explica">
+                      Sem contar suas fotos mais antigas: o acesso a elas venceu.
+                    </p>
+                  )}
                 </dd>
               </div>
               <div>

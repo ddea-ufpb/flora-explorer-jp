@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { type KeyboardEvent, type ReactNode, useRef } from 'react'
+import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import {
@@ -17,7 +17,7 @@ import { capitular, contar, dia, numero } from '../componentes/textos'
 import { useDaqui } from '../componentes/useVolta'
 import { CATALOGO_ATRASADO_MS, CATALOGO_ATRASADO_VEZES } from '../config'
 import { lerComSessao, lerDaPessoa, SessaoVencida } from '../fila/sessao'
-import { useCapturas } from '../fila/useFila'
+import { deOutraSessao, useCapturas } from '../fila/useFila'
 
 const ABAS = [
   { id: 'minhas', nome: 'Minhas espécies' },
@@ -101,20 +101,30 @@ function Minhas({ origem, aoFiltrar }: AbaProps) {
     queryFn: () => lerDaPessoa(lerMeuCatalogo),
     retry: false,
     staleTime: 0,
-    // O resultado chega à captura e ao catálogo por entregas separadas: se esta lista ainda não tem o
-    // que o aparelho já viu identificado, pergunta de novo por um tempo curto.
-    refetchInterval: (q) => {
-      const meu = q.state.data
-      if (!meu || q.state.dataUpdateCount > CATALOGO_ATRASADO_VEZES) return false
-      const vistas = capturas?.filter(
-        (c) =>
-          c.autor_id === meu.autor_id &&
-          (c.resumo?.resultado === 'identificado' || c.resumo?.resultado === 'nao_identificado'),
-      )
-      const noCatalogo = meu.dados.especies.reduce((n, e) => n + e.registros, meu.dados.sem_especie)
-      return (vistas?.length ?? 0) > noCatalogo ? CATALOGO_ATRASADO_MS : false
-    },
   })
+  const meu = consulta.data
+
+  // O resultado chega à captura e ao catálogo por entregas separadas: se esta lista ainda não tem o que
+  // o aparelho já viu identificado, pergunta de novo, poucas vezes. Um erro para a sequência.
+  const vistas =
+    capturas?.filter(
+      (c) =>
+        c.autor_id === meu?.autor_id &&
+        (c.resumo?.resultado === 'identificado' || c.resumo?.resultado === 'nao_identificado'),
+    ).length ?? 0
+  const noCatalogo = meu?.dados.especies.reduce((n, e) => n + e.registros, meu.dados.sem_especie)
+  const atrasado = noCatalogo !== undefined && vistas > noCatalogo
+  const tentativas = useRef({ vistas: 0, feitas: 0 })
+  const { refetch, dataUpdatedAt } = consulta
+  useEffect(() => {
+    if (tentativas.current.vistas !== vistas) tentativas.current = { vistas, feitas: 0 }
+    if (!atrasado || tentativas.current.feitas >= CATALOGO_ATRASADO_VEZES) return
+    const relogio = window.setTimeout(() => {
+      tentativas.current.feitas += 1
+      void refetch()
+    }, CATALOGO_ATRASADO_MS)
+    return () => window.clearTimeout(relogio)
+  }, [atrasado, vistas, dataUpdatedAt, refetch])
 
   if (consulta.error instanceof SessaoVencida) {
     return (
@@ -131,16 +141,12 @@ function Minhas({ origem, aoFiltrar }: AbaProps) {
     )
   }
 
-  const meu = consulta.data
   const vazio = meu === null || meu?.dados.total_especies === 0
-  // Fotos enviadas por uma sessão que já foi trocada: o catálogo delas não abre mais.
-  const deOutraSessao =
-    !!meu && capturas?.some((c) => c.autor_id !== undefined && c.autor_id !== meu.autor_id)
 
   return (
     <>
       <Situacao consulta={consulta} oque="seu catálogo" />
-      {deOutraSessao && (
+      {meu && deOutraSessao(capturas, meu.autor_id) && (
         <Faixa>
           <p>
             O acesso às suas descobertas mais antigas venceu, depois de 30 dias. Aqui está só o que
@@ -205,7 +211,7 @@ function Cidade({ origem, aoFiltrar }: AbaProps) {
     retry: false,
     staleTime: 0,
   })
-  const cidade = consulta.data
+  const cidade = consulta.data?.dados
   const total = cidade?.total_especies ?? 0
   return (
     <>

@@ -12,12 +12,16 @@ import { AnuncioProvider } from '../componentes/Anuncio'
 import { API, problema, servidor, sessao } from '../testes/servidor'
 
 // O desenho do mapa se confere no navegador (e2e/explorar.spec.ts).
+const mapa = vi.hoisted(() => ({ quebrado: false }))
 vi.mock('../mapa/MapaLeaflet', () => ({
-  default: ({ aoSelecionar }: { aoSelecionar: (id: string) => void }) => (
+  default: ({ aoSelecionar }: { aoSelecionar: (id: string) => void }) => {
+    if (mapa.quebrado) throw new Error('arquivo do mapa não carregou')
+    return (
     <button type="button" onClick={() => aoSelecionar('c-1')}>
       tocar c-1
     </button>
-  ),
+    )
+  },
 }))
 
 function abrir(rota: string) {
@@ -296,3 +300,77 @@ test('erro no mapa não parece mapa vazio', async () => {
   expect(await screen.findByText('Não conseguimos carregar os registros dos exploradores.')).toBeVisible()
   expect(screen.queryByText(/Ainda não há célula/)).toBeNull()
 })
+
+test('mapa que não carrega não derruba a tela: a lista continua', async () => {
+  mapa.quebrado = true
+  vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  servidor.use(exploradores([celula('c-1')]))
+  const pessoa = abrir('/mapa')
+  expect(await screen.findByText(/Não conseguimos abrir o mapa/)).toBeVisible()
+  await pessoa.click(screen.getByRole('radio', { name: 'Lista' }))
+  expect(await screen.findByRole('button', { name: /3,2 km ao sul do Centro/ })).toBeVisible()
+  mapa.quebrado = false
+})
+
+const enviada = (extra: object = {}) => ({
+  client_uuid: 'u-1',
+  capturado_em: '2026-12-15T12:00:00Z',
+  estado: 'enviada' as const,
+  tentativas: 0,
+  proxima_em: 0,
+  registro_id: 'r-1',
+  autor_id: sessao().autor_id,
+  resumo: { resultado: 'identificado' as const },
+  ...extra,
+})
+
+test('com fotos de uma sessão vencida, a espécie não diz que a pessoa nunca a encontrou', async () => {
+  await (await banco()).put('capturas', enviada({ autor_id: 'outro' }))
+  servidor.use(detalhe())
+  abrir('/especies/7')
+  expect(await screen.findByText(/o acesso a elas venceu/)).toBeVisible()
+  expect(screen.queryByText('Ainda não encontrada')).toBeNull()
+})
+
+test('catálogo atrasado: pergunta de novo até alcançar, e para no erro', async () => {
+  await comSessao()
+  await (await banco()).put('capturas', enviada())
+  let pedidos = 0
+  const vazio = { total_especies: 0, sem_especie: 0, inclui_sinteticos: false, especies: [] }
+  servidor.use(
+    http.get(`${API}/catalogo/meu`, () => {
+      pedidos += 1
+      return pedidos === 1 ? HttpResponse.json(vazio) : problema(503, 'fora')
+    }),
+  )
+  abrir('/catalogo')
+  expect(await screen.findByText('Não conseguimos atualizar seu catálogo.', {}, { timeout: 5000 })).toBeVisible()
+  await new Promise((ok) => setTimeout(ok, 3500))
+  expect(pedidos).toBe(2)
+}, 12_000)
+
+test('Voltar refaz o caminho inteiro: catálogo, foto, espécie', async () => {
+  await comSessao()
+  await (await banco()).put('capturas', enviada())
+  servidor.use(
+    meu(),
+    detalhe(),
+    http.get(`${API}/captura/registros/r-1`, () =>
+      HttpResponse.json({
+        registro_id: 'r-1',
+        status: 'processado',
+        identificacao: { resultado: 'identificado', especie_id: 7, nome_sugerido: 'x', confianca: 0.9 },
+        foto_url: null,
+      }),
+    ),
+  )
+  const pessoa = abrir('/catalogo?origem=nativa')
+  await pessoa.click(await screen.findByRole('link', { name: /Ver minha foto/ }))
+  await pessoa.click(await screen.findByRole('link', { name: 'Ver a espécie' }, { timeout: 4000 }))
+  expect(await screen.findByText('Mata Atlântica')).toBeVisible()
+  await pessoa.click(screen.getByRole('link', { name: 'Voltar' }))
+  await screen.findByRole('heading', { name: 'Sua planta' })
+  await pessoa.click(screen.getByRole('link', { name: 'Voltar' }))
+  expect(await screen.findByRole('heading', { name: 'Meu catálogo' })).toBeVisible()
+  expect(await screen.findByRole('radio', { name: 'Nativas' })).toBeChecked()
+}, 10_000)

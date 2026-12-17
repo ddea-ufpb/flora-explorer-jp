@@ -6,8 +6,9 @@ import { type Celula, lerCelulas, lerReferencia } from '../api/cliente'
 import { useAnunciar } from '../componentes/Anuncio'
 import { Icone } from '../componentes/Icone'
 import { Escolha, EtiquetaOrigem, FiltroOrigem, lerOrigem, ORIGENS } from '../componentes/Origem'
+import { Protecao } from '../componentes/Protecao'
 import { Situacao } from '../componentes/Situacao'
-import { Tela } from '../componentes/Tela'
+import { Faixa, Tela } from '../componentes/Tela'
 import { contar, dia, numero } from '../componentes/textos'
 import { useDaqui } from '../componentes/useVolta'
 import { ITENS_POR_VEZ } from '../config'
@@ -102,14 +103,25 @@ export function Mapa() {
 
       {!emLista && (
         <>
-          <Suspense fallback={<div className="mapa" />}>
-            <MapaLeaflet
-              exploradores={minhas}
-              referencia={gbif}
-              selecionada={selecionada}
-              aoSelecionar={selecionar}
-            />
-          </Suspense>
+          <Protecao
+            aviso={
+              <Faixa>
+                <p>Não conseguimos abrir o mapa. A lista tem as mesmas informações.</p>
+                <button type="button" className="botao discreto" onClick={() => location.reload()}>
+                  Recarregar
+                </button>
+              </Faixa>
+            }
+          >
+            <Suspense fallback={<div className="mapa" />}>
+              <MapaLeaflet
+                exploradores={minhas}
+                referencia={gbif}
+                selecionada={selecionada}
+                aoSelecionar={selecionar}
+              />
+            </Suspense>
+          </Protecao>
           {sintetico && <Demonstracao />}
           {alguma ? (
             <section className="prancha painel-celula" aria-labelledby="titulo-celula">
@@ -229,7 +241,7 @@ function ListaDeCelulas({
   celulas: Celula[]
   aoVerNoMapa: (id: string) => void
 }) {
-  const ordenadas = celulas.toSorted((a, b) => b.properties.registros - a.properties.registros)
+  const ordenadas = [...celulas].sort((a, b) => b.properties.registros - a.properties.registros)
   return (
     <section className="grupo" aria-label={titulo}>
       <h2>

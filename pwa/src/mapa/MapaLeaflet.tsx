@@ -12,7 +12,9 @@ const LIMITES = L.latLngBounds([-7.26, -35.0], [-7.04, -34.78])
 const ZOOM_QUADRADO = 15 // daqui em diante a célula de 250 m passa de 50 px
 const ZOOM_DA_LISTA = 14 // quem vem de "Ver no mapa" já chega perto
 const RAIO_TOQUE = 24
-const RAIO_TOQUE_QUADRADO = 40
+
+const vertices = (c: Celula) =>
+  (c.geometry.coordinates[0] ?? []).map(([lon, lat]) => [lat, lon] as [number, number])
 
 interface Props {
   exploradores: Celula[]
@@ -54,8 +56,11 @@ export default function MapaLeaflet({ exploradores, referencia, selecionada, aoS
         const { x, y } = m.latLngToContainerPoint([lat, lon])
         return { id: c.id, x, y }
       })
-      const raio = m.getZoom() >= ZOOM_QUADRADO ? RAIO_TOQUE_QUADRADO : RAIO_TOQUE
-      selecionar(maisProximo(alvos, evento.containerPoint, raio)?.id)
+      // De perto, vale o quadrado inteiro; o raio só ajuda quem toca ao lado.
+      const dentro =
+        m.getZoom() >= ZOOM_QUADRADO &&
+        celulas.current.find((c) => L.latLngBounds(vertices(c)).contains(evento.latlng))
+      selecionar(dentro ? dentro.id : maisProximo(alvos, evento.containerPoint, RAIO_TOQUE)?.id)
     })
     const observador = new ResizeObserver(() => m.invalidateSize())
     observador.observe(div.current)
@@ -81,10 +86,7 @@ export default function MapaLeaflet({ exploradores, referencia, selecionada, aoS
           const opcoes = { className, interactive: false }
           const { lat, lon } = centro(c)
           const forma = quadrado
-            ? L.polygon(
-                (c.geometry.coordinates[0] ?? []).map(([x, y]) => [y, x] as [number, number]),
-                opcoes,
-              )
+            ? L.polygon(vertices(c), opcoes)
             : L.circleMarker([lat, lon], { ...opcoes, radius: faixa(c.properties.registros).raio })
           forma.addTo(grupo)
         }

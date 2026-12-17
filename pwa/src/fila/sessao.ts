@@ -35,14 +35,33 @@ export function obterSessao(recusada?: string): Promise<Sessao> {
   })
 }
 
-/** Leitura igual para todos, que só precisa de uma sessão qualquer. */
-export async function lerComSessao<T>(ler: (token: string) => Promise<T>): Promise<T> {
-  const { token } = await obterSessao()
+/** Só na memória, para quando a guardada for recusada antes de vencer. */
+let provisoria: Sessao | undefined
+
+/**
+ * Leitura igual para todos, que só precisa de uma sessão qualquer. Se a guardada for recusada antes de
+ * vencer, lê com uma provisória: trocar a guardada cortaria a pessoa dos próprios registros, talvez
+ * por uma falha passageira do catálogo.
+ */
+export async function lerComSessao<T>(
+  ler: (token: string) => Promise<T>,
+): Promise<{ autor_id: string; dados: T }> {
+  const com = async (s: Sessao) => ({ autor_id: s.autor_id, dados: await ler(s.token) })
+  const sessao = await obterSessao()
   try {
-    return await ler(token)
+    return await com(sessao)
   } catch (erro) {
     if (!(erro instanceof ErroApi && erro.status === 401)) throw erro
-    return ler((await obterSessao(token)).token)
+  }
+  const outra = await comTrava('flora-sessao', async () => {
+    if (!provisoria || vencida(provisoria)) provisoria = await criarSessao()
+    return provisoria
+  })
+  try {
+    return await com(outra)
+  } catch (erro) {
+    provisoria = undefined
+    throw erro
   }
 }
 

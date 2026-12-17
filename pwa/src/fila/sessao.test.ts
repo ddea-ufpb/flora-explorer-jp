@@ -21,7 +21,7 @@ function contarSessoes() {
 test('pedidos ao mesmo tempo criam uma sessão só', async () => {
   const feitas = contarSessoes()
   const todas = await Promise.all([obterSessao(), obterSessao(), lerComSessao((t) => Promise.resolve({ token: t }))])
-  expect(new Set(todas.map((s) => s.token))).toEqual(new Set(['token-1']))
+  expect(new Set(todas.map((s) => ('dados' in s ? s.dados.token : s.token)))).toEqual(new Set(['token-1']))
   expect(feitas).toHaveLength(1)
 })
 
@@ -29,12 +29,12 @@ test('a leitura não espera um envio preso na fila', async () => {
   contarSessoes()
   let soltar: () => void = () => undefined
   const envio = comTrava('flora-fila', () => new Promise<void>((ok) => (soltar = ok)))
-  await expect(lerComSessao((t) => Promise.resolve(t))).resolves.toBe('token-1')
+  await expect(lerComSessao((t) => Promise.resolve(t))).resolves.toMatchObject({ dados: 'token-1' })
   soltar()
   await envio
 })
 
-test('leitura igual para todos troca a sessão recusada uma vez', async () => {
+test('leitura recusada usa uma sessão provisória e não troca a da pessoa', async () => {
   contarSessoes()
   const usados: string[] = []
   servidor.use(
@@ -47,6 +47,7 @@ test('leitura igual para todos troca a sessão recusada uma vez', async () => {
   const { lerCatalogoDaCidade } = await import('../api/cliente')
   await lerComSessao(lerCatalogoDaCidade)
   expect(usados).toEqual(['Bearer token-1', 'Bearer token-2'])
+  expect((await (await banco()).get('chaves', 'sessao'))?.token).toBe('token-1')
 })
 
 test('o que é da pessoa: nunca teve sessão é vazio; vencida ou recusada é erro, sem criar outra', async () => {

@@ -25,6 +25,10 @@ export function useCapturas(): { capturas: Captura[] | undefined; falhou: boolea
   return { capturas, falhou }
 }
 
+/** Há foto enviada por outra sessão, já vencida: o que se lê com esta não inclui aquelas descobertas. */
+export const deOutraSessao = (capturas: Captura[] | undefined, autorId: string) =>
+  !!capturas?.some((c) => c.autor_id !== undefined && c.autor_id !== autorId)
+
 export function useRede(): boolean {
   const [rede, setRede] = useState(navigator.onLine)
   useEffect(() => {
