@@ -17,11 +17,11 @@ phases = 5
 [phase]
 number = 3
 name = "Catálogo + Mapa + PWA (fatia mínima)"
-status = "in_progress"
-plans_completed = 3
+status = "complete"
+plans_completed = 4
 
 [loop]
-position = "PLAN"
+position = "UNIFY"
 plan = "03-04"
 plan_path = "phases/03-catalogo-mapa-pwa/03-04-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 5
-last_activity = "2026-12-15T21:16:16-03:00"
+last_activity = "2026-12-17T10:50:37-03:00"

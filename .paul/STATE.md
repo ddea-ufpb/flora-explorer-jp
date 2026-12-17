@@ -11,27 +11,27 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 a 03-03 completos; 03-04 (PWA parte 2) planejado
+**Current focus:** v0.1 — Phases 2 e 3 completas; próxima: Phase 5 (medição). Phase 4 fora da entrega de 17/12
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (3 of 4 plans)
-Plan: 03-04 (PWA parte 2) — approved, APPLY in progress
-Status: APPLY in progress
-Last activity: 2026-12-15 — PR #22 mergeado; plano 03-04 criado
+Phase: 3 of 5 (Catálogo + Mapa + PWA) — Complete (4 of 4 plans)
+Plan: 03-04 (PWA parte 2) — completo, loop fechado
+Status: Ready for next PLAN (Phase 5)
+Last activity: 2026-12-17 — plano 03-04 executado e fechado (PR #23); Fase 3 completa
 
 Progress:
-- Milestone: [████░░░░░░] 40%
+- Milestone: [██████░░░░] 60%
 - Phase 2: [██████████] 100%
-- Phase 3: [████████░░] 75%
+- Phase 3: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan approved, APPLY in progress - 03-04]
+  ✓        ✓        ✓     [Loop complete - 03-04]
 ```
 
 ## Accumulated Context
@@ -63,6 +63,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 03-02: k = 3 fixo dentro da materialized view, sem variável que o reduza; rotas do mapa públicas, sem token; 65% das ocorrências do GBIF (2.989 de 4.573) não têm espécie no catálogo e contam como "origem não informada"
 - 03-03: token de sessão no IndexedDB, não no localStorage (o service worker precisa dele); nginx com lista de rotas permitidas; confirmação sem mapa; Playwright das telas 1–4 adiantado do 03-04
 - 03-03: visual aprovado pelo usuário pelas imagens; teste no celular (AC-8) não feito, seguimos sem ele por decisão dele em 15/12
+- 03-04: trava própria para a sessão; uma leitura recusada não troca a sessão da pessoa; só os tiles do OpenStreetMap levam Referer; e2e com a carga da demo e sem internet
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -80,20 +81,20 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Janela da Fase 3 (10–13/12) venceu sem início: em 15/12 faltam 2 dias para o plano 03-04 e a Fase 5
+- Demo: falta o teste em celular real e pôr a chave e o endereço do Pl@ntNet real no `.env` da máquina usada
 - Túnel da Cloudflare: em 15/12 os endereços não entraram no DNS (erro 1016); ter o USB como plano B na demo
 - Máquina da demo: resolvida pelo usuário em 15/12 (casas dos alunos e laboratório). Hospedagem: a definir depois
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
 
 ## Session Continuity
 
-Last session: 2026-12-15
-Stopped at: plano 03-04 criado
-Next action: aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-04-PLAN.md
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-04-PLAN.md
+Last session: 2026-12-17
+Stopped at: Fase 3 completa; PR #23 mergeado
+Next action: ensaio da demo no celular e /paul:plan da Fase 5
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-04-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-03-04
+- Branch: main
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro, com `export ATRASO_PUBLICACAO_H=0`: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo, mapa) antes do pytest local
 Git strategy: branch + PR (main protegida)
