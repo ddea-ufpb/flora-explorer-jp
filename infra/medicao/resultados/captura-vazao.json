@@ -1,0 +1,60 @@
+{
+  "cenario": "captura-vazao",
+  "em": "2026-12-17T17:11:01.805077+00:00",
+  "commit": "0111241",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "fotos_na_fila": 800,
+  "rodadas": [
+    {
+      "workers": 1,
+      "segundos": 52.3,
+      "fotos_por_min": 918,
+      "tarefas_por_worker": {
+        "compressao-1": 800
+      },
+      "soma_dos_workers": 800,
+      "conferencia": {
+        "fotos": 800,
+        "concluidas_uma_vez": 800,
+        "repetidas": 0
+      }
+    },
+    {
+      "workers": 2,
+      "segundos": 30.9,
+      "fotos_por_min": 1553,
+      "tarefas_por_worker": {
+        "compressao-1": 400,
+        "compressao-2": 400
+      },
+      "soma_dos_workers": 800,
+      "conferencia": {
+        "fotos": 800,
+        "concluidas_uma_vez": 800,
+        "repetidas": 0
+      }
+    },
+    {
+      "workers": 4,
+      "segundos": 22.12,
+      "fotos_por_min": 2170,
+      "tarefas_por_worker": {
+        "compressao-2": 200,
+        "compressao-4": 200,
+        "compressao-3": 200,
+        "compressao-1": 200
+      },
+      "soma_dos_workers": 800,
+      "conferencia": {
+        "fotos": 800,
+        "concluidas_uma_vez": 800,
+        "repetidas": 0
+      }
+    }
+  ]
+}

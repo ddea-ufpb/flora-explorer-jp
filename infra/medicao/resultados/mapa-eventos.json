@@ -1,0 +1,71 @@
+{
+  "cenario": "mapa-eventos",
+  "em": "2026-12-17T16:46:10.354612+00:00",
+  "commit": "5882da7",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "usuarios": 21,
+  "aquecimento_s": 60,
+  "medicao_s": 300,
+  "rotas": {
+    "POST /eventos": {
+      "pedidos": 1487,
+      "falhas": 0,
+      "p50_ms": 4,
+      "p95_ms": 42,
+      "p99_ms": 54,
+      "max_ms": 86,
+      "por_s": 4.9
+    },
+    "POST /eventos (remoção)": {
+      "pedidos": 1788,
+      "falhas": 0,
+      "p50_ms": 3,
+      "p95_ms": 4,
+      "p99_ms": 4,
+      "max_ms": 11,
+      "por_s": 5.89
+    },
+    "GET /mapa/celulas": {
+      "pedidos": 1901,
+      "falhas": 0,
+      "p50_ms": 110,
+      "p95_ms": 160,
+      "p99_ms": 200,
+      "max_ms": 256,
+      "por_s": 6.26
+    },
+    "GET /mapa/celulas?bbox": {
+      "pedidos": 3051,
+      "falhas": 0,
+      "p50_ms": 8,
+      "p95_ms": 49,
+      "p99_ms": 71,
+      "max_ms": 146,
+      "por_s": 10.05
+    },
+    "GET /mapa/referencia": {
+      "pedidos": 658,
+      "falhas": 0,
+      "p50_ms": 70,
+      "p95_ms": 98,
+      "p99_ms": 120,
+      "max_ms": 186,
+      "por_s": 2.17
+    },
+    "Aggregated": {
+      "pedidos": 8885,
+      "falhas": 0,
+      "p50_ms": 9,
+      "p95_ms": 120,
+      "p99_ms": 160,
+      "max_ms": 256,
+      "por_s": 29.27
+    }
+  },
+  "acima_de_1s": []
+}

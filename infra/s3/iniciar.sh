@@ -41,7 +41,7 @@ JSON
 # gRPC ficam no loopback: na rede do Compose, os outros serviços não falam com eles sem assinatura.
 # A API IAM embutida no S3 fica desligada: as identidades vêm só deste arquivo.
 mkdir -p /data
-weed server -dir=/data -ip=127.0.0.1 -ip.bind=127.0.0.1 -volume.max=4 \
+weed server -dir=/data -ip=127.0.0.1 -ip.bind=127.0.0.1 -volume.max=8 \
   -s3 -s3.port=8333 -s3.ip.bind=0.0.0.0 -s3.iam=false -s3.config=/tmp/s3.json &
 SERVIDOR=$!
 trap 'kill -TERM "$SERVIDOR" 2>/dev/null' TERM INT
@@ -58,7 +58,19 @@ for _ in $(seq 1 90); do
   sleep 1
 done
 [ -n "$pronto" ] || { echo "SeaweedFS não criou o bucket: $saida" >&2; kill "$SERVIDOR"; exit 1; }
-# Marca de pronto para o healthcheck: servidor no ar e bucket criado.
+
+# Reserva volumes para as fotos. O filer cria volumes de metadados (_meta) aos pares, e num stack que
+# passa alguns minutos sem receber foto eles chegavam a ocupar todos os de -volume.max: daí em diante
+# todo envio falhava ("No writable volumes"). Só na primeira vez: depois os arquivos já existem.
+if ! ls "/data/${FOTOS_BUCKET}"_*.dat >/dev/null 2>&1; then
+  reserva=$(curl -s "http://127.0.0.1:9333/vol/grow?collection=${FOTOS_BUCKET}&count=2" || true)
+  case "$reserva" in
+    *'"count":2'*) echo "volumes reservados para ${FOTOS_BUCKET}" ;;
+    *) echo "SeaweedFS não reservou volumes para as fotos: $reserva" >&2; kill "$SERVIDOR"; exit 1 ;;
+  esac
+fi
+
+# Marca de pronto para o healthcheck: servidor no ar, bucket criado e espaço para as fotos.
 touch /tmp/pronto
 
 wait "$SERVIDOR"

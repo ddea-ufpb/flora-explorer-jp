@@ -1,0 +1,56 @@
+{
+  "cenario": "mapa-parado",
+  "em": "2026-12-17T16:40:00.507065+00:00",
+  "commit": "5882da7",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "usuarios": 20,
+  "aquecimento_s": 60,
+  "medicao_s": 300,
+  "rotas": {
+    "GET /mapa/celulas": {
+      "pedidos": 1873,
+      "falhas": 0,
+      "p50_ms": 100,
+      "p95_ms": 150,
+      "p99_ms": 180,
+      "max_ms": 2007,
+      "por_s": 6.29
+    },
+    "GET /mapa/celulas?bbox": {
+      "pedidos": 3164,
+      "falhas": 0,
+      "p50_ms": 8,
+      "p95_ms": 42,
+      "p99_ms": 57,
+      "max_ms": 89,
+      "por_s": 10.63
+    },
+    "GET /mapa/referencia": {
+      "pedidos": 635,
+      "falhas": 0,
+      "p50_ms": 68,
+      "p95_ms": 91,
+      "p99_ms": 110,
+      "max_ms": 134,
+      "por_s": 2.13
+    },
+    "Aggregated": {
+      "pedidos": 5672,
+      "falhas": 0,
+      "p50_ms": 31,
+      "p95_ms": 120,
+      "p99_ms": 160,
+      "max_ms": 2007,
+      "por_s": 19.06
+    }
+  },
+  "acima_de_1s": [
+    "LENTA 2026-12-17T16:40:00.418176+00:00 1991 ms /mapa/celulas",
+    "LENTA 2026-12-17T16:40:00.418719+00:00 2007 ms /mapa/celulas"
+  ]
+}
