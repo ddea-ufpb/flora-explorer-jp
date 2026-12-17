@@ -10,6 +10,7 @@ import { centro, faixa, maisProximo } from './geo'
 // O município, com folga.
 const LIMITES = L.latLngBounds([-7.26, -35.0], [-7.04, -34.78])
 const ZOOM_QUADRADO = 15 // daqui em diante a célula de 250 m passa de 50 px
+const ZOOM_DA_LISTA = 14 // quem vem de "Ver no mapa" já chega perto
 const RAIO_TOQUE = 24
 const RAIO_TOQUE_QUADRADO = 40
 
@@ -25,6 +26,7 @@ export default function MapaLeaflet({ exploradores, referencia, selecionada, aoS
   const mapa = useRef<L.Map>(undefined)
   const celulas = useRef<Celula[]>([])
   const selecionar = useEffectEvent(aoSelecionar)
+  const daLista = useRef(selecionada !== undefined)
 
   useEffect(() => {
     if (!div.current) return
@@ -32,7 +34,8 @@ export default function MapaLeaflet({ exploradores, referencia, selecionada, aoS
       zoomControl: false,
       minZoom: 11,
       maxZoom: 18,
-      maxBounds: LIMITES.pad(0.3),
+      // Folga para uma célula da borda caber no centro, mesmo no zoom da cidade.
+      maxBounds: LIMITES.pad(0.8),
       // Uma roda do mouse ou um dedo na página não pode ficar preso no mapa.
       scrollWheelZoom: false,
     }).fitBounds(LIMITES)
@@ -102,6 +105,11 @@ export default function MapaLeaflet({ exploradores, referencia, selecionada, aoS
     const alvo = celulas.current.find((c) => c.id === selecionada)
     if (!alvo) return
     const { lat, lon } = centro(alvo)
+    if (daLista.current) {
+      daLista.current = false
+      mapa.current?.setView([lat, lon], ZOOM_DA_LISTA, { animate: false })
+      return
+    }
     mapa.current?.panTo([lat, lon], {
       animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     })

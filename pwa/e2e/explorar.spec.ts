@@ -92,12 +92,17 @@ test('camada do GBIF, quadrado ao aproximar e lista pelo teclado', async ({ page
   // A mesma célula pode estar nas duas camadas.
   const selecionada = page.locator('.mapa .celula.selecionada').first()
   await expect(selecionada).toBeVisible()
-  for (let i = 0; i < 5; i++) {
-    await page.getByRole('button', { name: 'Aproximar' }).click()
-    await page.waitForTimeout(350)
-  }
+  await page.getByRole('button', { name: 'Aproximar' }).click()
   // No zoom 15 ou mais, o caminho da célula é um quadrado (quatro lados), não um círculo (arcos).
   await expect(selecionada).not.toHaveAttribute('d', /a/)
+  const [mapa, quadrado] = await Promise.all([
+    page.locator('.mapa').boundingBox(),
+    selecionada.boundingBox(),
+  ])
+  if (!mapa || !quadrado) throw new Error('célula sem posição')
+  const meio = (c: typeof mapa) => ({ x: c.x + c.width / 2, y: c.y + c.height / 2 })
+  expect(Math.abs(meio(quadrado).x - meio(mapa).x)).toBeLessThan(30)
+  expect(Math.abs(meio(quadrado).y - meio(mapa).y)).toBeLessThan(30)
   await conferirTela(page, '27-quadrado')
 })
 
