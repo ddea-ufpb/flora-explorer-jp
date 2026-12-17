@@ -1,0 +1,66 @@
+# Hospedagem: somado aos outros dois por `infra/implantar.sh producao` (veja README.md).
+#   - o Caddy é o único serviço aberto para a internet; obtém e renova o certificado HTTPS sozinho;
+#   - Pl@ntNet real obrigatório: o plantnet-falso não sobe;
+#   - atraso de publicação do mapa fixo em 24 h e dado sintético recusado;
+#   - tudo volta sozinho quando o servidor reinicia.
+x-sempre: &sempre
+  restart: unless-stopped
+x-captura: &captura
+  restart: unless-stopped
+  environment:
+    S3_ENDPOINT_PUBLICO: https://${DOMINIO:?defina DOMINIO no .env}
+x-identificacao: &identificacao
+  PLANTNET_URL: ${PLANTNET_URL:-https://my-api.plantnet.org}
+  PLANTNET_CHAVE: ${PLANTNET_CHAVE:?defina PLANTNET_CHAVE no .env}
+x-mapa: &mapa
+  restart: unless-stopped
+  environment:
+    ATRASO_PUBLICACAO_H: "24"
+
+services:
+  db: *sempre
+  s3: *sempre
+  captura: *captura
+  captura-trabalhadores: *captura
+  identificacao:
+    restart: unless-stopped
+    environment: *identificacao
+  identificacao-trabalhadores:
+    restart: unless-stopped
+    environment: *identificacao
+    depends_on: !override
+      identificacao:
+        condition: service_healthy
+      catalogo:
+        condition: service_healthy
+      mapa:
+        condition: service_healthy
+  plantnet-falso:
+    profiles: !override [falso]
+  catalogo: *sempre
+  catalogo-trabalhadores: *sempre
+  mapa: *mapa
+  mapa-trabalhadores: *mapa
+  pwa: *sempre
+  carga-demo:
+    environment:
+      AMBIENTE: producao
+
+  caddy:
+    profiles: [apps]
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO no .env}
+    ports:
+      - "${IP_PUBLICO:-0.0.0.0}:80:80"
+      - "${IP_PUBLICO:-0.0.0.0}:443:443"
+    volumes:
+      - ./infra/producao/Caddyfile:/etc/caddy/Caddyfile:ro
+      - dados_caddy:/data
+    depends_on:
+      pwa:
+        condition: service_healthy
+
+volumes:
+  dados_caddy:

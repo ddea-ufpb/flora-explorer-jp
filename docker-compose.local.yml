@@ -53,3 +53,9 @@ services:
     pull_policy: build
     build:
       context: pwa
+  preparar-banco:
+    image: flora-captura:local
+    pull_policy: never
+  carga-demo:
+    image: flora-captura:local
+    pull_policy: never

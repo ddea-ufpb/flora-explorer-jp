@@ -1,0 +1,9 @@
+# Estes arquivos são montados ou copiados para containers Linux: com fim de linha do Windows (CRLF),
+# o banco, o S3 e o nginx não sobem.
+*.sh text eol=lf
+*.sql text eol=lf
+*.inc text eol=lf
+*.template text eol=lf
+.env.example text eol=lf
+Caddyfile text eol=lf
+Dockerfile text eol=lf

@@ -70,7 +70,7 @@ Phases: 4 of 5 complete
 **Plans:**
 - [x] 03-01: Catálogo — consumo de E1/E3 por workers, catálogo pessoal e coletivo, detalhe da espécie, C8
 - [x] 03-02: Mapa — consumo de E1/E3, células com k ≥ 3 e atraso, camada GBIF, C8; carga sintética da demo e baseline Locust dos dois módulos
-- [x] 03-03: PWA parte 1 — esqueleto, nginx (proxy e fotos na mesma origem), aviso, câmera, confirmação, fila offline, resultado; Playwright + axe-core dessas telas no e2e (teste no celular pendente)
+- [x] 03-03: PWA parte 1 — esqueleto, nginx (proxy e fotos na mesma origem), aviso, câmera, confirmação, fila offline, resultado; Playwright + axe-core dessas telas no e2e (teste no celular informado pelo usuário em 17/12)
 - [x] 03-04: PWA parte 2 — meu catálogo, detalhe e mapa, com os mesmos testes
 
 ### Phase 4: Gamificação + Painel do gestor

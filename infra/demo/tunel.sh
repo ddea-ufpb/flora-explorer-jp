@@ -7,7 +7,7 @@
 # RODA, QUALQUER PESSOA COM O ENDEREÇO ACESSA O APP NESTA MÁQUINA. Só o nginx da PWA fica exposto:
 # banco, S3, rotas internas e os outros serviços não têm caminho por ele.
 #
-# O stack precisa estar de pé (infra/e2e/subir.sh), e com o mesmo ambiente (DB_PORTA etc.). A captura é
+# O stack precisa estar de pé (infra/implantar.sh demo), e com o mesmo ambiente (DB_PORTA etc.). A captura é
 # recriada com o endereço do túnel, porque a assinatura da foto inclui o host. Nada vai para o .env.
 set -euo pipefail
 
@@ -21,7 +21,7 @@ recriar_captura() {
 }
 
 pwa=$("${compose[@]}" ps -q pwa)
-[ -n "$pwa" ] || { echo "A PWA não está no ar. Rode antes infra/e2e/subir.sh" >&2; exit 1; }
+[ -n "$pwa" ] || { echo "A PWA não está no ar. Rode antes infra/implantar.sh demo" >&2; exit 1; }
 rede=$(docker inspect -f '{{range $n, $_ := .NetworkSettings.Networks}}{{$n}}{{end}}' "$pwa")
 
 # Se a janela do terminal foi fechada, qualquer echo falha: nada aqui pode depender dele, e o túnel sai
