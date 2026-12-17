@@ -2,14 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 
-import type { Especie } from '../api/cliente'
 import type { Captura } from '../armazem/banco'
 import { useAnunciar } from '../componentes/Anuncio'
 import { Confirmar } from '../componentes/Confirmar'
 import { capitular, dataHora, hora } from '../componentes/textos'
 import { Icone } from '../componentes/Icone'
+import { EtiquetaOrigem, ORIGENS } from '../componentes/Origem'
 import { Faixa, Tela } from '../componentes/Tela'
 import { useUrlDaFoto } from '../componentes/useUrlDaFoto'
+import { useDaqui, useVolta } from '../componentes/useVolta'
 import {
   CONFIANCA_ALTA,
   CONSULTAS_MAX,
@@ -17,17 +18,9 @@ import {
   PRIMEIRA_CONSULTA_MS,
 } from '../config'
 import { descartar } from '../fila/fila'
-import { apagar, type Conferencia, conferir, final, SessaoVencida } from '../fila/resultado'
+import { apagar, type Conferencia, conferir, final } from '../fila/resultado'
+import { SessaoVencida } from '../fila/sessao'
 import { enviarAgora, useCapturas, useRede } from '../fila/useFila'
-
-const ORIGENS: Record<Especie['origem'], { nome: string; explica: string }> = {
-  nativa: { nome: 'Nativa', explica: 'Ocorre naturalmente no Brasil.' },
-  exotica: { nome: 'Exótica', explica: 'Não é nativa do Brasil.' },
-  exotica_invasora: {
-    nome: 'Exótica invasora',
-    explica: 'Ameaça as nativas. Não arranque nem manuseie: seu registro já ajuda.',
-  },
-}
 
 const FotografarOutra = () => (
   <Link className="botao cheio" to="/camera">
@@ -145,6 +138,8 @@ function useConferencia(captura: Captura) {
 
 function Enviada({ captura }: { captura: Captura }) {
   const navegar = useNavigate()
+  const volta = useVolta('/')
+  const daqui = useDaqui()
   const anunciar = useAnunciar()
   const rede = useRede()
   const { consulta, esgotada, conferirDeNovo } = useConferencia(captura)
@@ -176,11 +171,11 @@ function Enviada({ captura }: { captura: Captura }) {
 
   const identificada = resumo.resultado === 'identificado'
   const alt = identificada ? `Sua foto de ${nome}` : 'Sua foto, ainda sem identificação'
-  const origem = especie && ORIGENS[especie.origem]
+  const especieId = identificada ? registro?.identificacao?.especie_id : undefined
   const confianca = registro?.identificacao?.confianca
 
   return (
-    <Tela titulo="Sua planta" voltarPara="/" acoes={<FotografarOutra />}>
+    <Tela titulo="Sua planta" voltarPara={volta} acoes={<FotografarOutra />}>
       <Prancha
         url={fotoUrl}
         alt={alt}
@@ -230,14 +225,12 @@ function Enviada({ captura }: { captura: Captura }) {
                   <dd lang="la">{especie.familia}</dd>
                 </div>
               )}
-              {origem && (
+              {especie && (
                 <div>
                   <dt>Origem</dt>
                   <dd>
-                    {origem.nome}
-                    <p className="suave" style={{ fontWeight: 400 }}>
-                      {origem.explica}
-                    </p>
+                    <EtiquetaOrigem origem={especie.origem} />
+                    <p className="explica">{ORIGENS[especie.origem].explica}</p>
                   </dd>
                 </div>
               )}
@@ -270,6 +263,11 @@ function Enviada({ captura }: { captura: Captura }) {
         )}
         <p className="suave">{dataHora(captura.capturado_em)}</p>
       </Prancha>
+      {especieId && (
+        <Link className="botao" to={`/especies/${especieId}`} state={daqui}>
+          Ver a espécie
+        </Link>
+      )}
       {vencida && (
         <Faixa>
           <p>

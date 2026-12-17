@@ -4,6 +4,7 @@ import { banco, type Captura } from '../armazem/banco'
 import { ESPERA_ENVIO_MAX_MS, ESPERA_ENVIO_MIN_MS, FOTOS_MAX } from '../config'
 import { avisarMudanca } from './mudancas'
 import { obterSessao } from './sessao'
+import { comTrava } from './trava'
 
 /** O servidor não vai aceitar esta captura, por mais que se tente. */
 const DEFINITIVOS = new Set([400, 413, 415, 422])
@@ -128,16 +129,6 @@ async function enviarUma(c: Captura): Promise<Pick<Captura, 'proxima_em' | 'falh
   }
 }
 
-let correnteLocal: Promise<unknown> = Promise.resolve()
-
-/** Um envio por vez entre todas as abas e o service worker. */
-function comTrava<T>(tarefa: () => Promise<T>): Promise<T> {
-  if (navigator.locks) return navigator.locks.request('flora-fila', tarefa) as Promise<T>
-  const vez = correnteLocal.then(tarefa, tarefa)
-  correnteLocal = vez.catch(() => undefined)
-  return vez
-}
-
 /** Adia as outras guardadas junto: a espera é do servidor ou da rede, não de uma foto. */
 async function adiar(falha: Pick<Captura, 'proxima_em' | 'falha_servidor'>): Promise<void> {
   const tx = (await banco()).transaction('capturas', 'readwrite')
@@ -160,7 +151,7 @@ async function adiar(falha: Pick<Captura, 'proxima_em' | 'falha_servidor'>): Pro
 export function enviarFila({
   forcar = false,
 }: { forcar?: boolean | 'rede' } = {}): Promise<number | undefined> {
-  return comTrava(async () => {
+  return comTrava('flora-fila', async () => {
     const db = await banco()
     // Com a trava na mão, "enviando" é sobra de um app fechado no meio do envio.
     const naFila = (c: Captura) => c.estado === 'guardada' || c.estado === 'enviando'

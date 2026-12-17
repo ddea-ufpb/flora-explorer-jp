@@ -1,10 +1,37 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page } from '@playwright/test'
+import { test as base, expect, type Page } from '@playwright/test'
+
+export const TILE = /^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/
+// Cinza de 1 × 1: o OpenStreetMap nunca é chamado pelos testes.
+const CINZA = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGM4AQAAygDJmcpdfgAAAABJRU5ErkJggg==',
+  'base64',
+)
+
+/** Em todo teste, nada sai para a internet: os tiles são respondidos aqui, e o resto é barrado. */
+export const test = base.extend<{ pedidosFora: string[] }>({
+  pedidosFora: [
+    async ({ context, baseURL }, usar) => {
+      const fora: string[] = []
+      await context.route(
+        (url) => /^https?:$/.test(url.protocol) && url.origin !== new URL(baseURL ?? '').origin,
+        (rota) => {
+          fora.push(rota.request().url())
+          return rota.abort()
+        },
+      )
+      await context.route(TILE, (rota) => rota.fulfill({ contentType: 'image/png', body: CINZA }))
+      await usar(fora)
+      expect(fora, 'pedidos para fora do app').toEqual([])
+    },
+    { auto: true },
+  ],
+})
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']
 const TOQUE_MIN = 48
 
-/** axe-core sem violação A/AA e controles de 48 × 48 px. Com CAPTURAS=<pasta>, guarda a imagem. */
+/** axe-core sem violação A/AA e controles de 48 × 48 px (o crédito do mapa é link em texto). Com CAPTURAS=<pasta>, guarda a imagem. */
 export async function conferirTela(page: Page, nome: string) {
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze()
   expect(
@@ -12,7 +39,7 @@ export async function conferirTela(page: Page, nome: string) {
     `axe em "${nome}"`,
   ).toEqual([])
 
-  for (const controle of await page.locator('button:visible, a:visible').all()) {
+  for (const controle of await page.locator('button:visible, a:visible:not(.leaflet-control-attribution a)').all()) {
     const caixa = await controle.boundingBox()
     const rotulo = `${nome}: ${(await controle.textContent()) || (await controle.getAttribute('aria-label'))}`
     expect(caixa?.height, rotulo).toBeGreaterThanOrEqual(TOQUE_MIN)
@@ -21,9 +48,12 @@ export async function conferirTela(page: Page, nome: string) {
   // O controle com foco não pode ficar atrás da barra fixa (WCAG 2.4.11).
   const encoberto = await page.evaluate(() => {
     const foco = document.activeElement
-    const barra = document.querySelector('.acoes')
+    const barra = document.querySelector('.rodape')
     if (!foco || !barra || foco === document.body || barra.contains(foco)) return false
-    return foco.getBoundingClientRect().bottom > barra.getBoundingClientRect().top
+    // O mapa é mais alto que o espaço livre: basta não ficar escondido por inteiro.
+    const caixa = foco.getBoundingClientRect()
+    const ponta = foco.classList.contains('mapa') ? caixa.top : caixa.bottom
+    return ponta > barra.getBoundingClientRect().top
   })
   expect(encoberto, `foco encoberto em "${nome}"`).toBe(false)
   const sobra = await page.evaluate(

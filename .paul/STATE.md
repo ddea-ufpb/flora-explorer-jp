@@ -11,15 +11,15 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 a 03-03 completos; falta o 03-04 (PWA parte 2)
+**Current focus:** v0.1 — Phase 2 completa; Phase 3: 03-01 a 03-03 completos; 03-04 (PWA parte 2) planejado
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
 Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (3 of 4 plans)
-Plan: 03-03 (PWA parte 1) — completo, loop fechado
-Status: Ready for next PLAN (03-04)
-Last activity: 2026-12-15 — plano 03-03 executado e fechado (PR #22)
+Plan: 03-04 (PWA parte 2) — approved, APPLY in progress
+Status: APPLY in progress
+Last activity: 2026-12-15 — PR #22 mergeado; plano 03-04 criado
 
 Progress:
 - Milestone: [████░░░░░░] 40%
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - 03-03]
+  ✓        ○        ○     [Plan approved, APPLY in progress - 03-04]
 ```
 
 ## Accumulated Context
@@ -88,12 +88,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: loop do 03-03 fechado; PR #22 aguardando merge
-Next action: merge do PR #22 (com aprovação do usuário) e /paul:plan do 03-04
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-03-SUMMARY.md
+Stopped at: plano 03-04 criado
+Next action: aprovar o plano e rodar /paul:apply .paul/phases/03-catalogo-mapa-pwa/03-04-PLAN.md
+Resume file: .paul/phases/03-catalogo-mapa-pwa/03-04-PLAN.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-03-03
+- Branch: paul/plan-03-04
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro, com `export ATRASO_PUBLICACAO_H=0`: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo, mapa) antes do pytest local
 Git strategy: branch + PR (main protegida)

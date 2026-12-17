@@ -8,7 +8,7 @@
 html {
   color-scheme: light;
   /* A barra de ação fixa não pode encobrir o controle com foco (WCAG 2.4.11). */
-  scroll-padding-block: 1rem 7rem;
+  scroll-padding-block: 1rem 11rem;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -101,14 +101,46 @@ svg {
   gap: 1.5rem;
   align-content: start;
 }
-.acoes {
+.rodape {
   position: sticky;
   bottom: 0;
+  /* Acima das camadas do Leaflet. */
+  z-index: 1100;
   background: var(--papel);
   border-top: 1px solid var(--linha);
-  padding: 0.75rem var(--margem) calc(0.75rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.acoes {
+  padding: 0.75rem var(--margem);
   display: grid;
   gap: 0.5rem;
+}
+
+.navegacao {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.acoes + .navegacao {
+  border-top: 1px solid var(--linha);
+}
+.navegacao a {
+  min-height: 3.75rem;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.125rem;
+  color: var(--tinta-suave);
+  font-size: var(--texto-p);
+  line-height: 1.25;
+  text-decoration: none;
+}
+.navegacao a:focus-visible {
+  outline-offset: -3px;
+}
+.navegacao a[aria-current] {
+  background: var(--broto);
+  color: var(--mata);
+  font-weight: 750;
 }
 
 /* --- Controles --- */
@@ -456,5 +488,305 @@ svg {
     animation: none;
     width: 100%;
     opacity: 0.6;
+  }
+}
+
+/* --- Explicação dentro de uma ficha --- */
+.explica {
+  color: var(--tinta-suave);
+  font-weight: 400;
+}
+.etiqueta dd .estado {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* --- Catálogo --- */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: -1.5rem calc(-1 * var(--margem)) 0;
+  background: var(--mata);
+}
+.abas button {
+  min-height: 3.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--sobre-mata);
+  font: 600 var(--texto-m) / 1.25 var(--fonte);
+  cursor: pointer;
+}
+/* A aba aberta é da cor da página: o papel continua dentro da placa. */
+.abas button[aria-selected='true'] {
+  background: var(--papel);
+  color: var(--mata);
+  font-weight: 750;
+}
+.abas button:focus-visible {
+  outline-color: var(--ambar);
+  outline-offset: -5px;
+}
+.abas button[aria-selected='true']:focus-visible {
+  outline-color: var(--tinta);
+}
+.conteudo-aba {
+  display: grid;
+  gap: 1.5rem;
+}
+.envio.especie {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.envio .cientifico {
+  display: block;
+}
+.envios > li > .botao {
+  margin: -0.5rem 0 0.5rem;
+  padding-inline: var(--margem);
+}
+.proporcao {
+  display: flex;
+  gap: 2px;
+  height: 1rem;
+}
+.proporcao span {
+  flex-basis: 0;
+}
+.proporcao .nativa,
+.partes .nativa::before {
+  background: var(--mata);
+}
+.proporcao .exotica,
+.partes .exotica::before {
+  background: repeating-linear-gradient(135deg, var(--mata) 0 2px, var(--folha) 2px 6px);
+  box-shadow: inset 0 0 0 1px var(--mata);
+}
+.proporcao .exotica_invasora,
+.partes .exotica_invasora::before {
+  background: var(--barro);
+}
+.partes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.partes li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.partes li::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+}
+
+/* --- Escolha entre poucas opções --- */
+.escolha {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.escolha legend {
+  padding: 0 0 0.25rem;
+  color: var(--tinta-suave);
+  font-size: var(--texto-p);
+}
+.escolha > div {
+  position: relative;
+  display: flex;
+  border: 2px solid var(--mata);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.escolha label {
+  flex: 1 1 auto;
+  min-height: var(--toque);
+  padding: 0.25rem 0.5rem;
+  display: grid;
+  place-items: center;
+  color: var(--mata);
+  font-weight: 600;
+  cursor: pointer;
+}
+.escolha label + label {
+  border-left: 2px solid var(--mata);
+}
+.escolha label:has(:checked) {
+  background: var(--mata);
+  color: var(--sobre-mata);
+}
+.escolha label:has(:focus-visible) {
+  outline: 3px solid var(--ambar);
+  outline-offset: -5px;
+}
+.escolha label:has(:focus-visible):not(:has(:checked)) {
+  outline-color: var(--tinta);
+}
+.marcar {
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.marcar input {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+}
+.marcar .estado {
+  font-weight: 400;
+}
+
+/* --- Mapa --- */
+.mapa {
+  height: clamp(18rem, 52dvh, 34rem);
+  margin-inline: calc(-1 * var(--margem));
+  background: var(--broto);
+  border-block: 1px solid var(--linha);
+}
+.mapa.leaflet-container {
+  font: 400 var(--texto-p) / 1.4 var(--fonte);
+}
+.mapa:focus-visible {
+  outline-offset: -3px;
+}
+/* O mapa base perde cor para as células aparecerem. */
+.mapa .leaflet-tile-pane {
+  filter: grayscale(0.7) contrast(0.85) brightness(1.08);
+}
+.mapa.leaflet-container .leaflet-bar a {
+  width: var(--toque);
+  height: var(--toque);
+  line-height: var(--toque);
+  color: var(--mata);
+  font-size: 1.75rem;
+}
+.mapa.leaflet-container .leaflet-bar a.leaflet-disabled {
+  color: var(--linha);
+}
+.mapa.leaflet-container .leaflet-control-attribution {
+  background: var(--folha);
+  color: var(--tinta);
+  padding: 0.125rem 0.5rem;
+}
+.mapa.leaflet-container .leaflet-control-attribution a {
+  color: var(--mata);
+  display: inline-block;
+  padding-block: 0.125rem;
+  text-decoration: underline;
+}
+.celula {
+  stroke-width: 2px;
+  stroke-opacity: 1;
+}
+.celula.exploradores {
+  stroke: var(--folha);
+  fill: var(--mata);
+  fill-opacity: 0.85;
+}
+.legenda .celula.exploradores {
+  stroke: var(--mata);
+}
+.celula.gbif {
+  stroke: var(--barro);
+  stroke-width: 2.5px;
+  fill: var(--folha);
+  fill-opacity: 0.35;
+}
+.celula.selecionada {
+  stroke: var(--tinta);
+  stroke-width: 5px;
+}
+.painel-celula {
+  padding-top: 1rem;
+}
+.painel-celula > h2 {
+  padding-inline: 1.125rem;
+}
+h3 {
+  margin: 0;
+  font-size: var(--texto-m);
+  line-height: 1.2;
+}
+.especies-celula {
+  list-style: none;
+  padding: 0;
+}
+.especies-celula li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding-block: 0.375rem;
+  border-bottom: 1px solid var(--linha);
+}
+.especies-celula .cientifico {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+.especies-celula a {
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  color: var(--mata);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.quantos {
+  font-variant-numeric: tabular-nums;
+}
+.seta.aberta {
+  transform: rotate(90deg);
+}
+.aberto {
+  padding: 0 var(--margem) 1.25rem;
+}
+.aberto .etiqueta {
+  padding: 0 0 1rem;
+}
+.aberto .botao {
+  width: 100%;
+}
+.legenda {
+  display: grid;
+  gap: 0.5rem;
+}
+.legenda h2 {
+  font-size: var(--texto-m);
+}
+.legenda ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+@media (hover: hover) {
+  .navegacao a:hover {
+    background: var(--folha);
+  }
+  .navegacao a[aria-current]:hover {
+    background: var(--broto);
+  }
+  .abas button:not([aria-selected='true']):hover {
+    background: var(--mata-funda);
   }
 }

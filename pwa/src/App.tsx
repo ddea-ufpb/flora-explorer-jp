@@ -7,8 +7,11 @@ import { AnuncioProvider } from './componentes/Anuncio'
 import { useEnvioAutomatico } from './fila/useFila'
 import { Aviso } from './telas/Aviso'
 import { Camera } from './telas/Camera'
+import { Catalogo } from './telas/Catalogo'
 import { Confirmacao } from './telas/Confirmacao'
 import { Envios } from './telas/Envios'
+import { Especie } from './telas/Especie'
+import { Mapa } from './telas/Mapa'
 import { Resultado } from './telas/Resultado'
 
 export function Rotas() {
@@ -28,6 +31,9 @@ export function Rotas() {
         <Route path="confirmar" element={<Confirmacao />} />
       </Route>
       <Route path="registros/:id" element={<Resultado />} />
+      <Route path="catalogo" element={<Catalogo />} />
+      <Route path="especies/:id" element={<Especie />} />
+      <Route path="mapa" element={<Mapa />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

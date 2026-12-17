@@ -2,6 +2,8 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 
 import { Icone } from './Icone'
+import { Navegacao } from './Navegacao'
+import type { Volta } from './useVolta'
 
 /** Título da página e foco no h1 a cada tela nova, para o leitor de tela saber que mudou. */
 export function useTitulo(titulo: string) {
@@ -15,18 +17,24 @@ export function useTitulo(titulo: string) {
 
 interface Props {
   titulo: string
-  voltarPara?: string
+  voltarPara?: string | Volta
   acoes?: ReactNode
+  /** Mostra a barra com as três telas principais. */
+  principal?: boolean
   children: ReactNode
 }
 
-export function Tela({ titulo, voltarPara, acoes, children }: Props) {
+export function Tela({ titulo, voltarPara, acoes, principal, children }: Props) {
   const h1 = useTitulo(titulo)
   return (
     <div className="tela">
       <header className="placa">
         {voltarPara && (
-          <Link className="icone-botao voltar" to={voltarPara} aria-label="Voltar">
+          <Link
+            className="icone-botao voltar"
+            {...(typeof voltarPara === 'string' ? { to: voltarPara } : voltarPara)}
+            aria-label="Voltar"
+          >
             <Icone nome="voltar" tamanho={28} />
           </Link>
         )}
@@ -35,7 +43,12 @@ export function Tela({ titulo, voltarPara, acoes, children }: Props) {
         </h1>
       </header>
       <main className="conteudo">{children}</main>
-      {acoes && <div className="acoes">{acoes}</div>}
+      {(acoes || principal) && (
+        <div className="rodape">
+          {acoes && <div className="acoes">{acoes}</div>}
+          {principal && <Navegacao />}
+        </div>
+      )}
     </div>
   )
 }

@@ -24,12 +24,84 @@ export interface Registro {
   foto_url: string | null
 }
 
-export interface Especie {
+export type Origem = 'nativa' | 'exotica' | 'exotica_invasora'
+
+interface EspecieBase {
   especie_id: number
   nome_cientifico: string
   nome_popular: string | null
   familia: string | null
-  origem: 'nativa' | 'exotica' | 'exotica_invasora'
+  origem: Origem
+}
+
+export interface Especie extends EspecieBase {
+  bioma: string | null
+  registros_meus: number
+  registros_todos: number
+  fonte: string
+}
+
+export interface EspecieMinha extends EspecieBase {
+  registros: number
+  primeira_descoberta_em: string
+  primeiro_registro_id: string
+}
+
+export interface MeuCatalogo {
+  total_especies: number
+  sem_especie: number
+  inclui_sinteticos: boolean
+  especies: EspecieMinha[]
+}
+
+export interface EspecieDaCidade extends EspecieBase {
+  registros: number
+  exploradores: number
+}
+
+export interface CatalogoDaCidade {
+  total_especies: number
+  por_origem: Record<Origem, number>
+  inclui_sinteticos: boolean
+  especies: EspecieDaCidade[]
+}
+
+export interface EspecieNaCelula {
+  /** Nulo quando a espécie está fora do catálogo da Paraíba (só na referência do GBIF). */
+  especie_id: number | null
+  nome_cientifico: string
+  origem: Origem | null
+  registros: number
+}
+
+/** As contagens por origem são de registros, não de espécies (CONTRATOS C11). */
+export interface DadosDaCelula {
+  celula: string
+  registros: number
+  especies: number
+  nativas: number
+  exoticas: number
+  invasoras: number
+  sem_origem: number
+  sem_especie: number
+  lista: EspecieNaCelula[]
+}
+
+export interface Celula {
+  id: string
+  geometry: { type: 'Polygon'; coordinates: [number, number][][] }
+  properties: DadosDaCelula
+}
+
+export interface CamadaExploradores {
+  k_minimo: number
+  inclui_sinteticos: boolean
+  features: Celula[]
+}
+
+export interface CamadaReferencia {
+  atribuicao: { texto: string; url: string; consulta_em: string }
+  features: Celula[]
 }
 
 async function pedir(url: string, opcoes: RequestInit, prazo: number): Promise<Response> {
@@ -89,3 +161,22 @@ export async function lerEspecie(token: string, id: number) {
   )
   return (await resposta.json()) as Especie
 }
+
+async function ler<T>(url: string, token?: string): Promise<T> {
+  const resposta = await pedir(url, token ? { headers: com(token) } : {}, PRAZO_CONSULTA_MS)
+  return (await resposta.json()) as T
+}
+
+export const lerMeuCatalogo = (token: string) => ler<MeuCatalogo>('/api/catalogo/meu', token)
+
+export const lerCatalogoDaCidade = (token: string) =>
+  ler<CatalogoDaCidade>('/api/catalogo/coletivo', token)
+
+const filtro = (origem?: Origem) => (origem ? `?origem=${origem}` : '')
+
+/** O mapa é público: vai sem o token. */
+export const lerCelulas = (origem?: Origem) =>
+  ler<CamadaExploradores>(`/api/mapa/celulas${filtro(origem)}`)
+
+export const lerReferencia = (origem?: Origem) =>
+  ler<CamadaReferencia>(`/api/mapa/referencia${filtro(origem)}`)

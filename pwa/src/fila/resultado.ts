@@ -2,14 +2,7 @@ import { apagarRegistro, ErroApi, type Especie, lerEspecie, lerRegistro, type Re
 import { banco, type Captura, type Resumo } from '../armazem/banco'
 import { avisarMudanca } from './mudancas'
 import { remover } from './fila'
-import { sessaoAtual } from './sessao'
-
-/**
- * A sessão que enviou o registro venceu (30 dias, sem renovação). Ele continua no servidor, mas este
- * aparelho não consegue mais lê-lo nem apagá-lo: o resumo guardado não pode ser trocado por "não
- * encontrado".
- */
-export class SessaoVencida extends Error {}
+import { sessaoAtual, SessaoVencida } from './sessao'
 
 async function tokenDe(c: Captura): Promise<string> {
   const sessao = await sessaoAtual()

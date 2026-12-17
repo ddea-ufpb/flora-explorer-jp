@@ -230,6 +230,12 @@ jobs:
       - name: Fluxo ponta a ponta
         run: uv run --package flora-captura python infra/e2e/fluxo.py
 
+      # Células com 3 ou mais autores para o mapa da PWA. Depois do fluxo, que conta autores.
+      - name: Carga da demo
+        env:
+          DEMO_CARGA_SINTETICA: "1"
+        run: uv run --package flora-captura python infra/demo/carga.py
+
       # A PWA no Chromium, contra o mesmo stack: câmera falsa, fila offline, foto assinada e axe-core.
       - uses: actions/setup-node@v4
         with:
