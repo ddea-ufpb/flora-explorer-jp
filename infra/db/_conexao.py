@@ -2,6 +2,7 @@
 
 Usa DATABASE_URL do ambiente ou do .env na raiz. Sem ela, monta a URL do Postgres do Compose
 a partir de POSTGRES_PASSWORD e DB_PORTA (padrão 5432), as mesmas variáveis do docker-compose.yml.
+O host é 127.0.0.1; dentro do Compose (serviço preparar-banco), DB_HOST aponta para o banco.
 """
 
 import os
@@ -37,7 +38,9 @@ def database_url() -> str:
     if env.get("POSTGRES_PASSWORD"):
         senha = quote(env["POSTGRES_PASSWORD"], safe="")
         porta = env.get("DB_PORTA") or "5432"
-        return f"postgresql://postgres:{senha}@127.0.0.1:{porta}/flora"
+        # Só do ambiente do processo: um DB_HOST no .env não pode levar o script a outro banco.
+        host = os.environ.get("DB_HOST") or "127.0.0.1"
+        return f"postgresql://postgres:{senha}@{host}:{porta}/flora"
     raise SystemExit("Defina DATABASE_URL ou POSTGRES_PASSWORD (ambiente ou .env na raiz).")
 
 

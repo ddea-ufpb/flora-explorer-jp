@@ -1,0 +1,10 @@
+# HTTPS na frente da PWA. O Host original segue para o nginx e o S3: ele entra na assinatura da foto.
+# Sem log de acesso: a URL da foto é uma assinatura válida por 5 minutos.
+{
+	admin off
+}
+
+{$DOMINIO} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy pwa:8000
+}

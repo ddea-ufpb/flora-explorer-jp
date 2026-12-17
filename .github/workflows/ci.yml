@@ -108,6 +108,14 @@ jobs:
           uv run ruff check infra
           uv run ruff format --check infra
 
+      - name: Scripts e Compose de produção válidos
+        run: |
+          shellcheck infra/*.sh infra/*/*.sh
+          sed 's/^DOMINIO=.*/DOMINIO=flora.exemplo.org/; s/^PLANTNET_CHAVE=.*/PLANTNET_CHAVE=so-para-validar/' .env.example > .env
+          docker compose -f docker-compose.yml -f docker-compose.local.yml -f docker-compose.producao.yml --profile apps config -q
+          docker run --rm -e DOMINIO=flora.exemplo.org -v "$PWD/infra/producao/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2.10-alpine caddy validate --config /etc/caddy/Caddyfile
+
   pwa:
     name: pwa
     runs-on: ubuntu-latest
@@ -224,8 +232,9 @@ jobs:
           sed -i 's/^ATRASO_PUBLICACAO_H=.*/ATRASO_PUBLICACAO_H=0/' .env
           grep -qx 'ATRASO_PUBLICACAO_H=0' .env
 
-      - name: Subir o Compose (build local, migrações, seeds)
-        run: infra/e2e/subir.sh
+      # O mesmo comando que instala a demo numa máquina nova. Os dados de demonstração vêm depois do fluxo.
+      - name: Instalar com infra/implantar.sh
+        run: infra/implantar.sh demo --sem-dados
 
       - name: Fluxo ponta a ponta
         run: uv run --package flora-captura python infra/e2e/fluxo.py

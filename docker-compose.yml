@@ -220,6 +220,44 @@ services:
     ports:
       - "127.0.0.1:${PORTA_PWA:-8080}:8000"
 
+  # Tarefas avulsas de infra/implantar.sh: rodam e terminam. Usam a imagem da captura (Python, psycopg e
+  # httpx) e os scripts do repositório, para a máquina só precisar do Docker.
+  preparar-banco:
+    profiles: [tarefas]
+    image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
+    pull_policy: always
+    command: ["sh", "-c", "python infra/db/migrar.py && python infra/db/carregar_seeds.py"]
+    working_dir: /repo
+    environment:
+      DB_HOST: db
+      DB_PORTA: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      PYTHONDONTWRITEBYTECODE: "1"
+    healthcheck:
+      disable: true
+    volumes: &repositorio
+      - ./infra:/repo/infra:ro
+      - ./modulos:/repo/modulos:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  carga-demo:
+    profiles: [tarefas]
+    image: ghcr.io/ddea-ufpb/flora-captura:${TAG:-latest}
+    pull_policy: always
+    command: ["python", "infra/demo/carga.py"]
+    working_dir: /repo
+    environment:
+      CARGA_NO_COMPOSE: "1"
+      DEMO_CARGA_SINTETICA: ${DEMO_CARGA_SINTETICA:-}
+      AMBIENTE: ${AMBIENTE:-}
+      INTERNO_TOKEN: ${INTERNO_TOKEN:?defina no .env}
+      PYTHONDONTWRITEBYTECODE: "1"
+    healthcheck:
+      disable: true
+    volumes: *repositorio
+
 volumes:
   dados_db:
   dados_s3:

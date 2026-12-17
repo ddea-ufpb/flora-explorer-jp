@@ -20,3 +20,4 @@ infra/db
 docker-compose.yml
 *.md
 **/*.md
+copias

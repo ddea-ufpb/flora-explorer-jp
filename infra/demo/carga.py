@@ -5,7 +5,7 @@ script simula os autores que faltam, pelos contratos de sempre: manda E1 com `si
 POST /eventos do catálogo e do mapa e apaga mandando o E3 de cada registro. As telas mostram "inclui
 dados de demonstração" enquanto houver registro sintético.
 
-Uso, com o stack de pé:
+`infra/implantar.sh demo` já roda este script, dentro do Compose. Uso direto, com o stack de pé:
   DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py
   DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py --apagar
 
@@ -72,6 +72,8 @@ def exigir_permissao(env: dict[str, str]) -> None:
 
 
 def enderecos(env: dict[str, str]) -> dict[str, str]:
+    if os.environ.get("CARGA_NO_COMPOSE") == "1":  # serviço carga-demo do docker-compose.yml
+        return {"catalogo": "http://catalogo:8000", "mapa": "http://mapa:8000"}
     return {
         "catalogo": f"http://127.0.0.1:{env.get('PORTA_CATALOGO') or '8003'}",
         "mapa": f"http://127.0.0.1:{env.get('PORTA_MAPA') or '8004'}",
