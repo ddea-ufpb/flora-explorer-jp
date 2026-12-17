@@ -95,6 +95,10 @@ outra rota de `/api/` dá `404`:
 Uma rota nova para a PWA precisa entrar em `pwa/nginx/default.conf.template`. O token de sessão fica no
 IndexedDB do aparelho: o service worker também envia registros e não lê o `localStorage`.
 
+O mapa usa as imagens de `https://tile.openstreetmap.org`, único endereço de fora no CSP, e só para
+imagem. O OpenStreetMap exige o `Referer`, e a página não manda nenhum; por isso só os tiles levam a
+origem do app. A política deles proíbe guardar mapa para uso offline: o service worker não guarda tiles.
+
 ### C3 · Foto para identificação (dono: `captura`; consumidor: `identificacao`)
 
 `GET /interno/registros/{id}/foto` → `200 {url: string, expira_em: datetime}`, uma URL assinada de

@@ -17,8 +17,8 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 
 Milestone: v0.1 Initial Release
 Phase: 3 of 5 (Catálogo + Mapa + PWA) — In Progress (3 of 4 plans)
-Plan: 03-04 (PWA parte 2) — created, awaiting approval
-Status: PLAN created, ready for APPLY
+Plan: 03-04 (PWA parte 2) — approved, APPLY in progress
+Status: APPLY in progress
 Last activity: 2026-12-15 — PR #22 mergeado; plano 03-04 criado
 
 Progress:
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval - 03-04]
+  ✓        ○        ○     [Plan approved, APPLY in progress - 03-04]
 ```
 
 ## Accumulated Context

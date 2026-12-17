@@ -18,3 +18,8 @@ export const ATUALIZAR_LISTA_MIN_MS = 5_000
 export const ATUALIZAR_LISTA_MAX_MS = 60_000
 export const CONFIANCA_ALTA = 0.9 // A05
 export const ETIQUETA_SYNC = 'enviar-fila'
+
+export const ITENS_POR_VEZ = 20 // células e espécies na lista do mapa
+/** "Minhas espécies" espera o catálogo alcançar o que o aparelho já viu identificado. */
+export const CATALOGO_ATRASADO_MS = 3_000
+export const CATALOGO_ATRASADO_VEZES = 10

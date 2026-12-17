@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 
 import { Icone } from './Icone'
+import { Navegacao } from './Navegacao'
 
 /** Título da página e foco no h1 a cada tela nova, para o leitor de tela saber que mudou. */
 export function useTitulo(titulo: string) {
@@ -17,10 +18,12 @@ interface Props {
   titulo: string
   voltarPara?: string
   acoes?: ReactNode
+  /** Mostra a barra com as três telas principais. */
+  principal?: boolean
   children: ReactNode
 }
 
-export function Tela({ titulo, voltarPara, acoes, children }: Props) {
+export function Tela({ titulo, voltarPara, acoes, principal, children }: Props) {
   const h1 = useTitulo(titulo)
   return (
     <div className="tela">
@@ -35,7 +38,12 @@ export function Tela({ titulo, voltarPara, acoes, children }: Props) {
         </h1>
       </header>
       <main className="conteudo">{children}</main>
-      {acoes && <div className="acoes">{acoes}</div>}
+      {(acoes || principal) && (
+        <div className="rodape">
+          {acoes && <div className="acoes">{acoes}</div>}
+          {principal && <Navegacao />}
+        </div>
+      )}
     </div>
   )
 }

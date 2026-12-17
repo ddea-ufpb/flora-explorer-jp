@@ -197,8 +197,18 @@ Uma rodada apagada não volta: para carregar de novo, use outro `--rodada`.
 ### PWA (Fase 3)
 
 Com o Compose de pé, abra <http://127.0.0.1:8080> (não `localhost`: a assinatura da foto inclui o
-endereço). Aviso, câmera, confirmação, fila offline e resultado estão prontos; Meu catálogo e o mapa
-vêm no plano 03-04. Visual e componentes: [`pwa/DESIGN.md`](pwa/DESIGN.md).
+endereço). São 7 telas: aviso, câmera, confirmação, resultado, Meu catálogo (minhas espécies e todas da
+cidade), espécie e mapa. Visual e componentes: [`pwa/DESIGN.md`](pwa/DESIGN.md).
+
+O mapa só mostra lugares com 3 ou mais autores. Num banco vazio, carregue os dados de demonstração antes
+de abrir o mapa ou rodar o Playwright; as telas avisam que eles estão ali:
+
+```bash
+DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py
+```
+
+Rode `infra/e2e/fluxo.py` antes do Playwright, que envia registros. O fundo do mapa vem do
+OpenStreetMap e precisa de internet; sem ela, as marcas e a lista continuam funcionando.
 
 ```bash
 cd pwa && npm ci

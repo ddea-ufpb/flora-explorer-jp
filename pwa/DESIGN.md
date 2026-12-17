@@ -31,6 +31,15 @@ se confundem. Corpo de 18 px. Nome científico em itálico, com `lang="la"`.
 - **Confirmar:** ação sem volta vira pergunta no próprio lugar, com o foco em Cancelar.
 - **Ícones:** traço único de 2 px (`Icone.tsx`), sempre com texto ou nome acessível.
 
+- **Barra principal:** Fotos, Catálogo e Mapa, só nessas três telas. A atual tem fundo e peso, além da
+  cor.
+- **Abas:** a aba aberta é da cor do papel e continua na página.
+- **Escolha:** poucas opções exclusivas (origem, mapa ou lista), com botões de rádio por baixo.
+- **Origem:** sempre ícone e rótulo (`Origem.tsx`). Na proporção, nativa é cheia e exótica, listrada.
+- **Mapa:** exploradores em círculo cheio, GBIF só no contorno; o tamanho é a faixa de registros. Do
+  zoom 15 em diante, o quadrado real de 250 m. O mapa base perde cor para as marcas aparecerem. Toda
+  informação do mapa existe também na lista.
+
 ## Regras
 - Controles de 48 × 48 px ou mais.
 - Estado nunca só por cor. Mudança de estado em `aria-live`.

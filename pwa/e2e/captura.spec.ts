@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
 
-import { aceitarAviso, conferirTela, esperarServiceWorker, fotografar, lerFila, lerFoto } from './apoio'
+import { aceitarAviso, conferirTela, esperarServiceWorker, fotografar, lerFila, lerFoto, test } from './apoio'
 
 // Cenário "alta" do plantnet-falso.
 const CIENTIFICO = 'Opuntia dillenii'

@@ -107,6 +107,7 @@ export function Envios() {
   return (
     <Tela
       titulo="Flora Explorer JP"
+      principal
       acoes={
         <Link className="botao cheio" to="/camera">
           <Icone nome="camera" />
