@@ -230,6 +230,8 @@ class Medicao:
         inicio = um("SELECT now()")[0]
         resultado = self.locust("captura", "modulos/captura/carga/locustfile.py", "PORTA_CAPTURA")
         self._esvaziar_compressao(inicio)
+        if not um("SELECT count(*) FROM captura.registro WHERE recebido_em >= %s", inicio)[0]:
+            raise RuntimeError("nenhuma foto foi aceita; veja o log da captura e do s3")
         depois = "r.recebido_em >= %s + make_interval(secs => %s)"
         de = "FROM captura.fila_compressao f JOIN captura.registro r ON r.id = f.registro_id"
         corte = (inicio, self.aquecimento)
@@ -501,8 +503,21 @@ class Medicao:
         )
 
 
+def reservar_fotos() -> None:
+    """Reserva volumes do SeaweedFS para as fotos.
+
+    Com -volume.max=4 (infra/s3/iniciar.sh), os metadados tomam os quatro em cerca de 5 min sem
+    nenhuma foto, e daí em diante todo envio responde 503.
+    """
+    roteiro = 'curl -sf "http://127.0.0.1:9333/vol/grow?collection=$FOTOS_BUCKET&count=2"'
+    feito = json.loads(compose("exec", "-T", "s3", "sh", "-c", roteiro).stdout or "{}")
+    if feito.get("count") != 2:
+        raise RuntimeError(f"o SeaweedFS não reservou volume para as fotos: {feito}")
+
+
 def subir() -> None:
     compose("up", "-d", "--wait", "db", "s3")
+    reservar_fotos()
     for roteiro in ("migrar.py", "carregar_seeds.py"):
         subprocess.run([sys.executable, f"infra/db/{roteiro}"], cwd=RAIZ, env=AMBIENTE, check=True)
     compose("up", "-d", "--build", "--wait", *SERVICOS)
