@@ -1,0 +1,56 @@
+{
+  "cenario": "catalogo",
+  "em": "2026-12-17T16:33:56.187419+00:00",
+  "commit": "5882da7",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "usuarios": 20,
+  "aquecimento_s": 60,
+  "medicao_s": 300,
+  "rotas": {
+    "GET /catalogo/coletivo": {
+      "pedidos": 1276,
+      "falhas": 0,
+      "p50_ms": 5,
+      "p95_ms": 6,
+      "p99_ms": 7,
+      "max_ms": 2068,
+      "por_s": 4.29
+    },
+    "GET /catalogo/especies/{id}": {
+      "pedidos": 1941,
+      "falhas": 0,
+      "p50_ms": 3,
+      "p95_ms": 4,
+      "p99_ms": 5,
+      "max_ms": 16,
+      "por_s": 6.53
+    },
+    "GET /catalogo/meu": {
+      "pedidos": 2706,
+      "falhas": 0,
+      "p50_ms": 4,
+      "p95_ms": 5,
+      "p99_ms": 6,
+      "max_ms": 2066,
+      "por_s": 9.1
+    },
+    "Aggregated": {
+      "pedidos": 5923,
+      "falhas": 0,
+      "p50_ms": 4,
+      "p95_ms": 5,
+      "p99_ms": 6,
+      "max_ms": 2068,
+      "por_s": 19.92
+    }
+  },
+  "acima_de_1s": [
+    "LENTA 2026-12-17T16:33:56.130739+00:00 2066 ms /catalogo/meu",
+    "LENTA 2026-12-17T16:33:56.130940+00:00 2068 ms /catalogo/coletivo"
+  ]
+}

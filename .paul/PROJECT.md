@@ -124,12 +124,12 @@ Relações: `registro` 1→N `identificacao` (reidentificação); identificaçã
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Fatia mínima | Funciona ponta a ponta no Docker Compose | - | Not started |
-| CI | Falha quando deve (teste de falha proposital comprova) | - | Not started |
-| Restrições de dados | Declaradas no schema (CHECK/FK/UNIQUE) | - | Not started |
-| Limiar de confiança | Nenhum registro abaixo dele exibido como espécie identificada | - | Not started |
-| Privacidade do ponto | Nenhuma rota pública devolve coordenada precisa | - | Not started |
-| Desempenho | Latência medida e documentada por módulo | - | Not started |
+| Fatia mínima | Funciona ponta a ponta no Docker Compose | `infra/e2e/fluxo.py` e Playwright no job e2e do CI; sem prova em celular real | Achieved |
+| CI | Falha quando deve (teste de falha proposital comprova) | Vermelho proposital em vários planos; o último em aa333fe (03-04) | Achieved |
+| Restrições de dados | Declaradas no schema (CHECK/FK/UNIQUE) | `modulos/*/db/migracoes/` | Achieved |
+| Limiar de confiança | Nenhum registro abaixo dele exibido como espécie identificada | CHECK em `identificacao.identificacao`; limiar 0,75 | Achieved |
+| Privacidade do ponto | Nenhuma rota pública devolve coordenada precisa | O mapa só recebe a célula (E1 não tem ponto) e aplica k ≥ 3 | Achieved |
+| Desempenho | Latência medida e documentada por módulo | `modulos/*/MEDICAO.md` (17/12); alvos atendidos | Achieved |
 
 ## Tech Stack / Tools
 

@@ -111,6 +111,7 @@ flora-explorer-jp/
 ├── infra/docker/          # Dockerfile único (ARG MODULO): uma imagem por módulo
 ├── infra/s3/              # subida do SeaweedFS: identidade da captura e bucket privado
 ├── infra/e2e/, infra/demo/  # fluxo ponta a ponta; carga sintética e túnel HTTPS da demo
+├── infra/medicao/       # stack isolado e cenários da medição de desempenho
 ├── pwa/                   # app React e o nginx que serve app, APIs e fotos no mesmo endereço
 ├── modulos/
 │   ├── captura/        pyproject.toml  src/flora_captura/  db/{migracoes,dados}/  tests/
@@ -191,8 +192,18 @@ DEMO_CARGA_SINTETICA=1 uv run --package flora-captura python infra/demo/carga.py
 
 Uma rodada apagada não volta: para carregar de novo, use outro `--rodada`.
 
-**Desempenho.** Primeira medição com Locust: [catálogo](modulos/catalogo/carga/BASELINE.md) e
-[mapa](modulos/mapa/carga/BASELINE.md).
+**Desempenho.** Medição oficial de 17/12, com 20 usuários (QUESTIONARIO 8.2). Cada relatório traz o
+componente concorrente sob carga, as condições, os limites e como repetir:
+
+| Módulo | Resultado (p95) | Alvo | Relatório |
+|---|---|---|---|
+| `captura` | envio em 19 ms; foto comprimida em 1 s | < 2 s no envio | [MEDICAO](modulos/captura/MEDICAO.md) |
+| `identificacao` | 3,6 s da fila ao resultado, com o provedor simulado | sem alvo fixo | [MEDICAO](modulos/identificacao/MEDICAO.md) |
+| `catalogo` | leituras em 5 ms | < 300 ms | [MEDICAO](modulos/catalogo/MEDICAO.md) |
+| `mapa` | leituras em até 160 ms, com recálculo | < 300 ms | [MEDICAO](modulos/mapa/MEDICAO.md) |
+
+A carga roda num stack à parte ([`infra/medicao/medir.py`](infra/medicao/medir.py)), que recusa começar
+se a identificação não usar o `plantnet-falso`. Os dados brutos estão em `infra/medicao/resultados/`.
 
 ### PWA (Fase 3)
 

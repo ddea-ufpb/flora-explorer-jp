@@ -1,0 +1,24 @@
+{
+  "cenario": "orcamento",
+  "em": "2026-12-17T17:24:36.329483+00:00",
+  "commit": "0111241",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "workers": 16,
+  "orcamento": 50,
+  "usados": 50,
+  "adiadas_para_o_dia_seguinte": 50,
+  "primeira_retomada": "2026-12-18 00:00:36.616681+00:00",
+  "conferencia": {
+    "tarefas": 100,
+    "concluidas_uma_vez": 50,
+    "repetidas": 0,
+    "com_nova_tentativa": 0,
+    "chamadas_ao_falso": 50,
+    "pico_simultaneas": 10
+  }
+}

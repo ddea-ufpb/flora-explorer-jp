@@ -11,27 +11,28 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phases 2 e 3 completas; próxima: Phase 5 (medição). Phase 4 fora da entrega de 17/12
+**Current focus:** v0.1 — Phases 2 e 3 completas; Phase 5 completa (medição). Phase 4 fora da entrega de 17/12
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 3 of 5 (Catálogo + Mapa + PWA) — Complete (4 of 4 plans)
-Plan: 03-04 (PWA parte 2) — completo, loop fechado
-Status: Ready for next PLAN (Phase 5)
-Last activity: 2026-12-17 — plano 03-04 executado e fechado (PR #23); Fase 3 completa
+Phase: 5 of 5 (Medição e fechamento) — Complete (1 of 1 plan)
+Plan: 05-01 (medição) — completo, loop fechado
+Status: Entrega de 17/12 pronta, exceto o teste em celular real
+Last activity: 2026-12-17 — plano 05-01 executado e fechado (PR #25)
 
 Progress:
-- Milestone: [██████░░░░] 60%
+- Milestone: [████████░░] 80% (a Phase 4 foi adiada)
 - Phase 2: [██████████] 100%
 - Phase 3: [██████████] 100%
+- Phase 5: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - 03-04]
+  ✓        ✓        ✓     [Loop complete - 05-01]
 ```
 
 ## Accumulated Context
@@ -64,6 +65,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 03-03: token de sessão no IndexedDB, não no localStorage (o service worker precisa dele); nginx com lista de rotas permitidas; confirmação sem mapa; Playwright das telas 1–4 adiantado do 03-04
 - 03-03: visual aprovado pelo usuário pelas imagens; teste no celular (AC-8) não feito, seguimos sem ele por decisão dele em 15/12
 - 03-04: trava própria para a sessão; uma leitura recusada não troca a sessão da pessoa; só os tiles do OpenStreetMap levam Referer; e2e com a carga da demo e sem internet
+- 05-01: medição só no stack `flora-medicao`, que recusa identificador que não seja o plantnet-falso; SeaweedFS reserva volumes para as fotos ao iniciar
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -76,12 +78,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Pytest local divide o banco com os workers do Compose: banco de teste separado se incomodar (02-04)
 - `test_concorrencia` do catálogo: 1 falha não explicada em 15/12, seguida de 122 rodadas limpas; guardar a saída se voltar
 - Mapa: consulta contínua estima a hora de uma captura anônima; lotes diários resolveriam (decisão do grupo, /security-review 03-02)
-- Mapa: leituras isoladas de cerca de 2 s no baseline, causa não investigada (Fase 5)
+- Mapa: leituras isoladas de cerca de 2 s só no encerramento do Locust (05-01); não isolado com outra ferramenta
 - PWA nunca aberta num celular real (AC-8 do 03-03): testar antes da defesa, pelo túnel ou por USB com `adb reverse`
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Demo: falta o teste em celular real e pôr a chave e o endereço do Pl@ntNet real no `.env` da máquina usada
+- Demo: falta o teste em celular real. Pl@ntNet real configurado e testado nesta máquina em 17/12 (`PLANTNET_URL` só com o endereço base); não rodar `fluxo.py` nem Playwright com ele, que gastam cota
 - Túnel da Cloudflare: em 15/12 os endereços não entraram no DNS (erro 1016); ter o USB como plano B na demo
 - Máquina da demo: resolvida pelo usuário em 15/12 (casas dos alunos e laboratório). Hospedagem: a definir depois
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
@@ -89,12 +91,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-17
-Stopped at: Fase 3 completa; PR #23 mergeado
-Next action: ensaio da demo no celular e /paul:plan da Fase 5
-Resume file: .paul/phases/03-catalogo-mapa-pwa/03-04-SUMMARY.md
+Stopped at: Fase 5 completa; PR #25 aguarda merge
+Next action: testar no celular real por USB e ensaiar a demo
+Resume file: .paul/phases/05-medicao/05-01-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: main
+- Branch: paul/plan-05-01
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro, com `export ATRASO_PUBLICACAO_H=0`: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo, mapa) antes do pytest local
 Git strategy: branch + PR (main protegida)

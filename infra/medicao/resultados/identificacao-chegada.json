@@ -1,0 +1,32 @@
+{
+  "cenario": "identificacao-chegada",
+  "em": "2026-12-17T17:24:20.245832+00:00",
+  "commit": "0111241",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "workers": 2,
+  "intervalo_s": 2.0,
+  "latencia_do_falso_s": [
+    1,
+    3
+  ],
+  "fila_ate_resultado_s": {
+    "n": 150,
+    "p50": 2.575,
+    "p95": 3.628,
+    "p99": 3.851,
+    "max": 3.914
+  },
+  "conferencia": {
+    "tarefas": 150,
+    "concluidas_uma_vez": 150,
+    "repetidas": 0,
+    "com_nova_tentativa": 0,
+    "chamadas_ao_falso": 150,
+    "pico_simultaneas": 2
+  }
+}

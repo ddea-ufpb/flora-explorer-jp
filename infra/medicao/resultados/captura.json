@@ -1,0 +1,56 @@
+{
+  "cenario": "captura",
+  "em": "2026-12-17T17:08:44.037273+00:00",
+  "commit": "0111241",
+  "modulos_alterados": false,
+  "cpu": "AMD Ryzen 9 9900X3D 12-Core Processor",
+  "threads": 24,
+  "memoria_gb": 31,
+  "sistema": "6.18.33.2-microsoft-standard-WSL2",
+  "docker": "29.8.2",
+  "usuarios": 20,
+  "aquecimento_s": 60,
+  "medicao_s": 300,
+  "rotas": {
+    "POST /registros": {
+      "pedidos": 596,
+      "falhas": 0,
+      "p50_ms": 17,
+      "p95_ms": 19,
+      "p99_ms": 23,
+      "max_ms": 26,
+      "por_s": 2.02
+    },
+    "Aggregated": {
+      "pedidos": 596,
+      "falhas": 0,
+      "p50_ms": 17,
+      "p95_ms": 19,
+      "p99_ms": 23,
+      "max_ms": 26,
+      "por_s": 2.02
+    }
+  },
+  "acima_de_1s": [],
+  "fotos": "fotos de 593 a 594 KB",
+  "workers": 2,
+  "espera_na_fila_s": {
+    "n": 607,
+    "p50": 0.445,
+    "p95": 0.914,
+    "p99": 0.963,
+    "max": 0.99
+  },
+  "envio_ate_comprimida_s": {
+    "n": 607,
+    "p50": 0.522,
+    "p95": 0.989,
+    "p99": 1.046,
+    "max": 1.073
+  },
+  "conferencia": {
+    "fotos": 723,
+    "concluidas_uma_vez": 723,
+    "repetidas": 0
+  }
+}
