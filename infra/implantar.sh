@@ -107,6 +107,15 @@ subir=(up -d --no-build --pull missing --wait --wait-timeout 300)
 "${compose[@]}" "${subir[@]}" db s3 || erro "banco ou S3 não subiram. Porta ocupada? Troque DB_PORTA ou S3_PORTA no .env."
 "${tarefa[@]}" preparar-banco
 "${compose[@]}" "${subir[@]}" || erro "os apps não subiram. Veja: infra/operar.sh logs --tail 50"
+# O Docker Desktop pode não publicar uma porta ocupada no Windows e mesmo assim dizer que deu certo.
+conferir_porta() {
+  [ -n "$("${compose[@]}" port "$1" "$2" 2>/dev/null | grep -v ':0$' || true)" ] || erro "a porta $3 não abriu: outro programa a está usando. $4"
+}
+if [ "$modo" = producao ]; then
+  for p in 80 443; do conferir_porta caddy "$p" "$p" "Libere-a e rode de novo."; done
+else
+  conferir_porta pwa 8000 "${porta:-8080}" "Troque PORTA_PWA no .env e rode de novo."
+fi
 if [ "$modo" = demo ] && [ -n "$dados" ]; then
   DEMO_CARGA_SINTETICA=1 "${tarefa[@]}" carga-demo
 fi

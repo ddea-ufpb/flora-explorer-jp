@@ -3,14 +3,16 @@
 Exploração urbana com propósito: fotografar a flora de João Pessoa, identificar a espécie e
 transformar o resultado em catálogo coletivo e mapa de incidência.
 
-> **Status:** Fase 1 (Fundação) em andamento. Já existem os quatro módulos FastAPI (só a rota
-> `GET /saude`), o CI por módulo, o banco Postgres/PostGIS com schema e papel por módulo, restrições
-> de dados no DDL e os seeds do Trabalho 2 carregados, e o deploy: uma imagem por módulo no GHCR,
-> publicada só com o CI verde em `main`. O planejamento fica em [`.paul/`](.paul/ROADMAP.md).
->
-> **Antes da próxima sessão:** responder o [`QUESTIONARIO.md`](QUESTIONARIO.md) (decisões das fases 2 a 5).
+> **Status:** entrega de 17/12/2026. O fluxo inteiro funciona: foto no celular, identificação pelo
+> Pl@ntNet, catálogo e mapa. Missões, pontuação, login e painel do gestor ficaram para a Fase 4. O
+> planejamento está em [`.paul/`](.paul/ROADMAP.md), e o roteiro da apresentação em [`DEFESA.md`](DEFESA.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
+
+**Neste arquivo:** [Instalação](#instalação) ([demo](#demo-na-máquina-da-apresentação) ·
+[produção](#produção-num-servidor)) · [Configuração](#configuração) · [Operação](#operação) ·
+[Problemas comuns](#problemas-comuns) · [Desenvolvimento](#desenvolvimento) ·
+[Publicação das imagens](#publicação-das-imagens)
 
 ---
 
@@ -91,6 +93,304 @@ Detalhes, medições e limites no relatório de cada módulo.
 | `catalogo` | Flora e Funga do Brasil (REFLORA), espécies com ocorrência na PB | `especie_catalogo` (nome aceito, nome popular, família, bioma, origem) e a tabela proposta `especie_nome_popular` (nome popular → espécie) | [`modulos/catalogo/enriquecimento/RELATORIO.md`](modulos/catalogo/enriquecimento/RELATORIO.md) |
 | `mapa` | GBIF, ocorrências georreferenciadas de plantas em João Pessoa | `ocorrencia_referencia` (4.573 ocorrências em células de 250 m) e `especie_equivalencia` (nomes que são a mesma espécie) | [`modulos/mapa/enriquecimento/RELATORIO.md`](modulos/mapa/enriquecimento/RELATORIO.md) |
 
+## Instalação
+
+Um comando instala tudo: cria o `.env` com senhas aleatórias, constrói as imagens, prepara o banco
+(migrações e dados de referência) e sobe os 12 serviços. São dois modos:
+
+| | `demo` | `producao` |
+|---|---|---|
+| Para quê | apresentação, na máquina de um integrante ou do laboratório | servidor aberto ao público |
+| Endereço | `http://127.0.0.1:8080`, só nesta máquina | `https://<seu domínio>`, na internet |
+| Identificação | Pl@ntNet, ou um substituto falso se não houver chave | só Pl@ntNet |
+| Registro aparece no mapa | na hora | depois de 24 h |
+| Dados de demonstração | sim, e as telas avisam | recusados |
+| Volta sozinho ao reiniciar a máquina | não | sim |
+
+Cada pasta clonada guarda um modo só. Para ter os dois, clone duas vezes; na mesma máquina, as portas de
+uma das cópias também precisam mudar ([Configuração](#configuração)).
+
+### O que a máquina precisa ter
+
+- **Docker** com Docker Compose 2.24.4 ou mais novo. No Windows e no macOS, o Docker Desktop traz os dois.
+- **Git** e **bash**. No Windows, use o Git Bash (vem com o Git) ou o WSL.
+- **Internet** na instalação. Depois, só o Pl@ntNet, o fundo do mapa e o túnel dependem dela.
+- Python, uv e Node **não** são necessários: só para desenvolver.
+
+### Demo na máquina da apresentação
+
+**1. Baixe o código**
+
+```bash
+git clone https://github.com/ddea-ufpb/flora-explorer-jp.git
+cd flora-explorer-jp
+```
+
+Se já tiver uma cópia: `git checkout main && git pull`.
+
+**2. Instale**
+
+```bash
+infra/implantar.sh demo
+```
+
+No fim aparece `No ar: http://127.0.0.1:8080`. Sem chave do Pl@ntNet, a identificação é **falsa**:
+responde sempre a mesma planta. Serve para conferir a instalação, não para apresentar.
+
+**3. Ligue o Pl@ntNet real.** Abra o `.env` que o comando criou e preencha a chave da conta do grupo:
+
+```bash
+PLANTNET_CHAVE=<a chave>
+```
+
+Rode `infra/implantar.sh demo` de novo. A última linha deve dizer `Identificação: Pl@ntNet real`.
+
+> **A chave nunca vai para o repositório, que é público, nem para print, vídeo ou grupo aberto.** Passe-a
+> por um canal privado. A cota é de 500 fotos por dia para o grupo inteiro, somando todas as máquinas.
+
+**4. Confira no computador.** Abra <http://127.0.0.1:8080>, e não `localhost`: as fotos só carregam pelo
+primeiro. O mapa deve mostrar células com o aviso de dados de demonstração.
+
+**5. Abra no celular.** Câmera e GPS só funcionam em HTTPS ou em `127.0.0.1`. Há dois caminhos:
+
+*Por cabo USB (Android, sem depender da rede do local)*
+
+1. No celular, ative as **Opções do desenvolvedor** e a **Depuração USB**.
+2. Instale o [adb](https://developer.android.com/tools/releases/platform-tools) no computador.
+3. Conecte o cabo, aceite o aviso no celular e rode:
+   ```bash
+   adb devices                        # o aparelho deve aparecer como "device"
+   adb reverse tcp:8080 tcp:8080
+   ```
+4. No Chrome do celular, abra `http://127.0.0.1:8080`.
+
+Ao desconectar o cabo, repita o `adb reverse`.
+
+*Por túnel HTTPS (qualquer celular, sem cabo)*
+
+```bash
+infra/demo/tunel.sh        # mostra um endereço https://….trycloudflare.com; Ctrl+C fecha
+```
+
+> **Enquanto o túnel está aberto, qualquer pessoa com o endereço acessa o app nesta máquina.** Abra só na
+> hora e feche com Ctrl+C. O endereço muda a cada vez. Em 15/12 alguns endereços não funcionaram (erro
+> 1016 do Cloudflare), e a rede do local pode bloquear o serviço: tenha o cabo USB pronto.
+
+**6. No dia da apresentação**
+
+1. Instale e teste **antes**, na mesma máquina e na mesma rede.
+2. Se a máquina foi reiniciada, suba de novo sem reconstruir: `infra/implantar.sh demo --sem-construir`.
+3. Confira os serviços com `infra/operar.sh ps`.
+4. Faça uma captura de teste dentro de João Pessoa: o app recusa registros fora do município ou com
+   precisão do GPS pior que 100 m.
+
+O roteiro da apresentação está em [`DEFESA.md`](DEFESA.md).
+
+### Produção num servidor
+
+**1. Prepare o servidor**
+
+- Linux com Docker e Git. Não medimos o tamanho mínimo: comece por 2 CPUs, 4 GB de memória e 20 GB de
+  disco, e acompanhe.
+- Um **domínio** ou subdomínio com registro DNS `A` apontando para o IP do servidor.
+- Portas **80 e 443** (TCP) abertas para a internet e livres. As outras podem ficar fechadas: banco, fotos
+  e APIs escutam só em `127.0.0.1`.
+
+**2. Baixe e crie o `.env`**
+
+```bash
+git clone https://github.com/ddea-ufpb/flora-explorer-jp.git
+cd flora-explorer-jp
+infra/implantar.sh producao     # cria o .env e para, pedindo o DOMINIO
+```
+
+**3. Preencha no `.env`**
+
+```bash
+DOMINIO=flora.exemplo.org       # só o nome, sem https:// nem barra
+PLANTNET_CHAVE=<a chave>
+```
+
+**4. Instale**
+
+```bash
+infra/implantar.sh producao
+```
+
+O [Caddy](https://caddyserver.com) obtém e renova o certificado HTTPS sozinho. A primeira vez pode levar
+um minuto. Se a página não abrir, veja `infra/operar.sh logs caddy`.
+
+**5. Guarde uma cópia do `.env` fora do servidor**, num cofre de senhas. Sem ele, o banco e as cópias de
+segurança não abrem.
+
+**6. Antes de divulgar o endereço**, resolva o que esta versão ainda não tem:
+
+- [ ] **Login.** A sessão é anônima, e quem cria várias sessões conta como vários autores no mínimo de 3 do
+  mapa. Consentimento do responsável para menores também ficou para a Fase 4.
+- [ ] **Limite de envios por pessoa.** Uma só pessoa pode gastar a cota diária do Pl@ntNet. O orçamento de
+  450 impede estourar a conta, mas os envios seguintes esperam até o dia seguinte.
+- [ ] **Contato e política de privacidade**, porque o app guarda foto e localização.
+- [ ] **Revisão obrigatória** de outra pessoa nos PRs para `main`.
+- [ ] **Limite de tamanho dos logs do Docker** no servidor (`log-opts` em `/etc/docker/daemon.json`).
+- [ ] **Cópia de segurança agendada** e guardada fora do servidor ([como fazer](#cópia-de-segurança)).
+- [ ] **Papel próprio nos scripts do banco.** As migrações ainda entram como superusuário e trocam de papel.
+
+## Configuração
+
+Tudo fica no `.env`, na raiz, que o Git ignora. O `infra/implantar.sh` cria o arquivo só se ele não
+existir e nunca altera um que já existe. **Depois de mudar um valor, rode `infra/implantar.sh` de novo no
+mesmo modo;** reiniciar os serviços não basta.
+
+**O que se costuma mudar**
+
+| Variável | Padrão | Para que serve |
+|---|---|---|
+| `PLANTNET_CHAVE` | vazia | Chave do [Pl@ntNet](https://my.plantnet.org). Vazia na demo: identificação falsa. Obrigatória na produção |
+| `PLANTNET_URL` | o script preenche | Se definir, use só `https://my-api.plantnet.org`, sem caminho |
+| `DOMINIO` | vazio | Só produção: nome que aponta para o servidor |
+| `LIMIAR` | `0.75` | Confiança mínima para dizer a espécie. Calibrado com 40 fotos: 94% de acerto e 42% identificadas |
+| `ORCAMENTO_DIA` | `450` | Máximo de chamadas ao Pl@ntNet por dia. O dia vira à 00:00 UTC, 21:00 em João Pessoa. Se duas máquinas usam a mesma chave, divida entre elas |
+| `SIMULTANEAS` | `10` | Chamadas ao mesmo tempo. O Pl@ntNet aceita até 20 |
+| `PLANTNET_FALSO_CENARIO` | `alta` | Resposta do identificador falso: `alta`, `baixa`, `sinonimo`, `fora`, `sem_planta`, `cota`, `erro` |
+
+**Portas**, se alguma já estiver em uso nesta máquina. Todas escutam só em `127.0.0.1`.
+
+| Variável | Padrão | Serviço |
+|---|---|---|
+| `PORTA_PWA` | `8080` | o app; muda também o endereço no navegador e no `adb reverse` |
+| `DB_PORTA` | `5432` | banco |
+| `S3_PORTA` | `8333` | fotos |
+| `PORTA_CAPTURA`, `PORTA_IDENTIFICACAO`, `PORTA_CATALOGO`, `PORTA_MAPA` | `8001` a `8004` | APIs |
+
+**Senhas e segredos**, que o script gera aleatórios
+
+| Variável | Para que serve | Se mudar depois |
+|---|---|---|
+| `POSTGRES_PASSWORD`, `DB_SENHA_*` | banco: administrador e um papel por módulo | **Não mude só no `.env`:** o banco guarda a senha da primeira instalação. Troque antes no banco, com `ALTER ROLE` |
+| `SESSAO_SEGREDO` | assina a sessão de cada pessoa | Todos perdem a sessão e o acesso ao próprio catálogo |
+| `INTERNO_TOKEN` | autentica um módulo no outro | Pode mudar: vale para todos na próxima instalação |
+| `S3_ACESSO_CAPTURA`, `S3_SEGREDO_CAPTURA` | acesso às fotos | Pode mudar; links de foto já abertos deixam de valer |
+| `FOTOS_BUCKET` | nome do depósito de fotos | Não mude: as fotos antigas somem do app |
+
+**O que o modo decide, e o `.env` não muda:** o atraso do mapa (`ATRASO_PUBLICACAO_H`, 0 na demo e 24 na
+produção) e, na produção, o endereço das fotos e `AMBIENTE=producao`. As demais variáveis do
+[`.env.example`](.env.example) são para rodar os módulos fora do Compose.
+
+## Operação
+
+`infra/operar.sh` é o `docker compose` com os arquivos certos do modo instalado.
+
+### Dia a dia
+
+| Para | Comando |
+|---|---|
+| Ver o estado dos serviços | `infra/operar.sh ps` |
+| Ver os logs de um serviço | `infra/operar.sh logs -f --tail 50 captura` |
+| Reiniciar um serviço | `infra/operar.sh restart identificacao-trabalhadores` |
+| Parar tudo, sem apagar dados | `infra/operar.sh stop` |
+| Subir de novo | `infra/implantar.sh <modo> --sem-construir` |
+| Uso de CPU e memória | `docker stats --no-stream` |
+
+Serviços com `(healthy)` estão prontos. Os `*-trabalhadores` mostram só `Up`: não têm verificação de saúde.
+
+> Não publique a saída de `infra/operar.sh config`: ela mostra as senhas.
+
+| Serviço | O que faz | Se parar |
+|---|---|---|
+| `caddy` (produção) | HTTPS na entrada | o endereço público sai do ar |
+| `pwa` | o app, e a passagem para as APIs e fotos | o app não abre |
+| `captura` | recebe os registros | as fotos esperam no celular |
+| `captura-trabalhadores` | comprimem, tiram o EXIF e avisam os módulos | os registros ficam em "recebido" |
+| `identificacao` e `identificacao-trabalhadores` | consultam o Pl@ntNet | os registros ficam em "processando" |
+| `catalogo` e `catalogo-trabalhadores` | catálogo pessoal e coletivo | a espécie não entra no catálogo |
+| `mapa` e `mapa-trabalhadores` | células do mapa, recalculadas a cada 60 s ou após um evento | o mapa fica desatualizado |
+| `plantnet-falso` (demo) | identificador falso | só importa sem a chave |
+| `db`, `s3` | dados e fotos | nada funciona |
+
+O trabalho fica em filas no banco. Um trabalhador que para retoma de onde estava ao voltar.
+
+### Atualizar
+
+```bash
+infra/copia.sh guardar            # na produção, sempre antes
+git pull
+infra/implantar.sh <modo>         # reconstrói, migra o banco e troca os serviços; mantém os dados
+```
+
+**Voltar atrás:** `git checkout <commit anterior>`, `infra/implantar.sh <modo>` e, se a versão nova
+tiver migrado o banco, `infra/copia.sh restaurar` com a cópia feita antes.
+
+### Cópia de segurança
+
+```bash
+infra/copia.sh guardar                                  # cria copias/<data>.tar.gz
+infra/copia.sh restaurar copias/2026-12-17-182434.tar.gz
+```
+
+- O app fica fora do ar durante a cópia, para banco e fotos baterem.
+- **Restaurar apaga o banco e as fotos atuais.** O comando pede confirmação.
+- **O arquivo tem fotos e coordenadas exatas de pessoas.** Guarde-o cifrado, fora do servidor, e nunca no
+  repositório. O `.env` não vai junto: guarde-o à parte.
+- Para levar a outra máquina: clone o repositório, copie o `.env`, instale no mesmo modo e restaure.
+
+### Dados de demonstração
+
+A demo já os carrega. O mapa só mostra lugares com 3 ou mais autores, e num banco vazio ele ficaria em
+branco. Para apagar e para carregar outra vez:
+
+```bash
+infra/operar.sh run --rm -T --no-deps -e DEMO_CARGA_SINTETICA=1 carga-demo python infra/demo/carga.py --apagar
+infra/operar.sh run --rm -T --no-deps -e DEMO_CARGA_SINTETICA=1 carga-demo python infra/demo/carga.py --rodada 2
+```
+
+Uma rodada apagada não volta: use outro número. Depois de apagar, instale com `--sem-dados`.
+
+### Acompanhar filas e cota
+
+```bash
+# Chamadas ao Pl@ntNet por dia (UTC)
+infra/operar.sh exec -T db psql -U postgres -d flora -c "SELECT * FROM identificacao.orcamento_diario ORDER BY dia DESC LIMIT 7"
+# Identificações por estado. "pendente" crescendo: trabalhador parado, cota esgotada ou Pl@ntNet fora
+infra/operar.sh exec -T db psql -U postgres -d flora -c "SELECT estado, count(*) FROM identificacao.tarefa GROUP BY 1"
+# Compressão das fotos
+infra/operar.sh exec -T db psql -U postgres -d flora -c "SELECT estado, count(*) FROM captura.fila_compressao GROUP BY 1"
+# Identificações que desistiram, com o motivo
+infra/operar.sh exec -T db psql -U postgres -d flora -c "SELECT registro_id, motivo FROM identificacao.tarefa WHERE estado = 'rejeitada'"
+```
+
+Para tentar de novo uma identificação rejeitada, troque `<registro_id>`:
+
+```bash
+infra/operar.sh exec -T identificacao python -c "import os, sys, httpx; print(httpx.post(f'http://127.0.0.1:8000/interno/tarefas/{sys.argv[1]}/reprocessar', headers={'Authorization': 'Bearer ' + os.environ['INTERNO_TOKEN']}))" <registro_id>
+```
+
+### Desinstalar
+
+**Isto apaga o banco e todas as fotos, sem volta.** Faça uma cópia antes, se precisar dos dados.
+
+```bash
+infra/operar.sh down -v
+rm .implantacao              # libera a pasta para outro modo; apague também o .env para gerar senhas novas
+```
+
+### Problemas comuns
+
+| O que acontece | Causa provável | O que fazer |
+|---|---|---|
+| `o Docker não responde` | Docker Desktop fechado | Abra-o e espere iniciar |
+| `port is already allocated` ou `a porta … não abriu` | outro programa usa a porta | Troque a variável da porta no `.env` e rode de novo. Na produção, libere 80 e 443 |
+| `$'\r': command not found` (Windows) | cópia antiga, com fim de linha do Windows | Clone de novo, ou `git rm --cached -r -q . && git reset --hard`, que **descarta mudanças não salvas** |
+| Toda foto vira a mesma planta | identificador falso | Preencha `PLANTNET_CHAVE` e rode `infra/implantar.sh` |
+| `password authentication failed` | senha do `.env` diferente da do banco | Volte ao `.env` original. Na demo, se os dados não importam, desinstale e instale |
+| A foto não aparece no resultado | aberto por `localhost` ou outro endereço | Use `http://127.0.0.1:8080`, o endereço do túnel ou o domínio |
+| Câmera ou GPS não abrem no celular | endereço sem HTTPS, ou permissão negada | Use `adb reverse` ou o túnel, e libere câmera e local no navegador |
+| Registro recusado por local ou precisão | fora de João Pessoa, ou GPS fraco | Vá para céu aberto. Na faixa de praia, o limite oficial do IBGE pode recusar |
+| Resultado "não identificada" | confiança menor que 0,75 | Esperado em mais da metade das fotos. Aproxime de uma folha ou flor, com boa luz |
+| Fica em "processando" | cota do dia esgotada, ou sem internet | Veja [filas e cota](#acompanhar-filas-e-cota). A cota volta às 21:00 |
+| O registro não aparece no mapa | menos de 3 autores na célula, ou menos de 24 h na produção | É a regra de privacidade. Ele aparece no catálogo pessoal |
+| Mapa sem ruas ao fundo | sem internet | As células e a lista continuam funcionando |
+| Certificado não sai (produção) | DNS errado, ou portas 80/443 fechadas | Corrija e veja `infra/operar.sh logs caddy` |
+
 ## Estrutura do repositório
 
 ```
@@ -107,11 +407,14 @@ flora-explorer-jp/
 ├── docker-compose.yml     # Postgres 17 + PostGIS 3.5, S3 (SeaweedFS); APIs no profile apps
 ├── .dockerignore          # contexto da imagem: só pyproject, uv.lock e código dos módulos
 ├── .env.example           # variáveis de ambiente (copiar para .env)
+├── docker-compose.local.yml, docker-compose.producao.yml  # imagens do código local; hospedagem com HTTPS
+├── infra/implantar.sh, infra/operar.sh, infra/copia.sh    # instalar, operar e copiar os dados
+├── infra/producao/        # Caddyfile: HTTPS na frente da PWA
 ├── infra/db/              # init de schemas/papéis, migrar.py, carregar_seeds.py, _conexao.py
 ├── infra/docker/          # Dockerfile único (ARG MODULO): uma imagem por módulo
 ├── infra/s3/              # subida do SeaweedFS: identidade da captura e bucket privado
 ├── infra/e2e/, infra/demo/  # fluxo ponta a ponta; carga sintética e túnel HTTPS da demo
-├── infra/medicao/       # stack isolado e cenários da medição de desempenho
+├── infra/medicao/         # stack isolado e cenários da medição de desempenho
 ├── pwa/                   # app React e o nginx que serve app, APIs e fotos no mesmo endereço
 ├── modulos/
 │   ├── captura/        pyproject.toml  src/flora_captura/  db/{migracoes,dados}/  tests/
@@ -128,7 +431,9 @@ Em `catalogo` e `mapa`: `coleta/` tem o coletor, o bruto datado, o corpus, os de
 normalização. `enriquecimento/` tem o enriquecedor com modelo local, as especificações, o gabarito, as
 execuções medidas, o `dados.jsonl`, o `ESQUEMA.md`, o script de carga com os seeds e o relatório.
 
-## Como rodar
+## Desenvolvimento
+
+Para só usar ou apresentar o sistema, veja [Instalação](#instalação). Esta parte é para mexer no código.
 
 Requer [uv](https://docs.astral.sh/uv/) e Python 3.12.
 
@@ -179,8 +484,8 @@ Compose de pé, pare os workers, que senão pegam as tarefas dos testes:
 | `plantnet-falso` | — | duplo do Pl@ntNet (`PLANTNET_FALSO_CENARIO`, padrão `alta`) |
 | `db`, `s3` | `DB_PORTA`, 8333 | Postgres/PostGIS e SeaweedFS (só o S3 aceita conexão de outros containers) |
 
-Para usar o Pl@ntNet real, defina `PLANTNET_URL=https://my-api.plantnet.org` e `PLANTNET_CHAVE`
-no `.env` (nunca em arquivo versionado). Cada foto gasta uma chamada da cota de 500 por dia.
+Não rode `fluxo.py`, o Playwright nem os testes de carga com o Pl@ntNet real no `.env`: eles esperam o
+`plantnet-falso`, falhariam e gastariam a cota.
 
 **Dados de demonstração.** O mapa só mostra células com 3 ou mais autores. Para a demo, um script
 manda registros sintéticos, marcados como tal, ao catálogo e ao mapa, e depois os apaga:
@@ -231,9 +536,7 @@ npx playwright install chromium && npm run e2e    # navegador com câmera falsa,
 **Fila offline.** A foto e o local ficam no IndexedDB até o servidor confirmar o recebimento. No Chrome
 Android, o envio sai com o app fechado (Background Sync); no Safari iOS, quando o app é aberto.
 
-**No celular.** Câmera e GPS exigem HTTPS. `infra/demo/tunel.sh` abre um túnel temporário, mostra o
-endereço com um QR code e fecha tudo com Ctrl+C. Enquanto está aberto, quem tiver o endereço acessa o
-app nesta máquina.
+**No celular.** Veja [Demo na máquina da apresentação](#demo-na-máquina-da-apresentação), passo 5.
 
 ### API da captura (Fase 2)
 
@@ -405,12 +708,15 @@ banco recusa sozinho:
 
 Para recriar o banco do zero: `docker compose down -v` e repetir os passos acima.
 
-## Deploy
+## Publicação das imagens
+
+A organização não libera pacotes públicos no GHCR. Por isso a instalação constrói as imagens na própria
+máquina; esta parte serve a quem tem acesso ao registro.
 
 Cada módulo vira uma imagem `ghcr.io/ddea-ufpb/flora-<módulo>`, com só o pacote dele, sem
 dependências de desenvolvimento e rodando sem root. O caminho até o registro é um só:
 
-1. PR para `main`: o CI constrói e testa as quatro imagens, mas não publica.
+1. PR para `main`: o CI constrói e testa as cinco imagens, mas não publica.
 2. `main` é protegida: só aceita merge de PR com o check `ci-ok` verde e o branch atualizado (vale
    também para admins).
 3. No push em `main`, o job `imagem` guarda a imagem que testou; o job `publicar` roda depois do

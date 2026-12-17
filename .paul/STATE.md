@@ -18,8 +18,8 @@ See: .paul/PROJECT.md (updated 2026-12-02)
 Milestone: v0.1 Initial Release
 Phase: 5 of 5 (Medição e fechamento) — Complete (1 of 1 plan)
 Plan: 05-01 (medição) — completo, loop fechado
-Status: Entrega de 17/12 pronta, exceto o teste em celular real
-Last activity: 2026-12-17 — plano 05-01 executado e fechado (PR #25)
+Status: Entrega de 17/12 pronta; implantação por um comando (demo e produção)
+Last activity: 2026-12-17 — instalação, README de operação e DEFESA.md, fora do ciclo de planos, a pedido do usuário
 
 Progress:
 - Milestone: [████████░░] 80% (a Phase 4 foi adiada)
@@ -67,6 +67,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 03-04: trava própria para a sessão; uma leitura recusada não troca a sessão da pessoa; só os tiles do OpenStreetMap levam Referer; e2e com a carga da demo e sem internet
 - 05-01: medição só no stack `flora-medicao`, que recusa identificador que não seja o plantnet-falso; SeaweedFS reserva volumes para as fotos ao iniciar
 
+- 17/12: `infra/implantar.sh demo|producao` instala só com Docker, construindo as imagens na máquina (GHCR fechado); produção = Caddy com HTTPS, Pl@ntNet real obrigatório, atraso de 24 h e sem dado sintético; um modo por pasta
+
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
 - 1 aprovação obrigatória em main + `require_code_owner_reviews` (QUESTIONARIO 1.2; checkpoint do 02-01, adiado)
@@ -79,11 +81,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - `test_concorrencia` do catálogo: 1 falha não explicada em 15/12, seguida de 122 rodadas limpas; guardar a saída se voltar
 - Mapa: consulta contínua estima a hora de uma captura anônima; lotes diários resolveriam (decisão do grupo, /security-review 03-02)
 - Mapa: leituras isoladas de cerca de 2 s só no encerramento do Locust (05-01); não isolado com outra ferramenta
-- PWA nunca aberta num celular real (AC-8 do 03-03): testar antes da defesa, pelo túnel ou por USB com `adb reverse`
+- Celular real: o usuário informou em 17/12 que já foi testado; aparelho, navegador e resultados por tela não registrados
+- Hospedagem: lista do que falta antes de abrir ao público em README, "Produção num servidor", passo 6
 
 ### Blockers/Concerns
 - Prazo curto: 2026-12-17
-- Demo: falta o teste em celular real. Pl@ntNet real configurado e testado nesta máquina em 17/12 (`PLANTNET_URL` só com o endereço base); não rodar `fluxo.py` nem Playwright com ele, que gastam cota
+- Demo: Pl@ntNet real configurado e testado nesta máquina em 17/12 (`PLANTNET_URL` só com o endereço base); não rodar `fluxo.py` nem Playwright com ele, que gastam cota
 - Túnel da Cloudflare: em 15/12 os endereços não entraram no DNS (erro 1016); ter o USB como plano B na demo
 - Máquina da demo: resolvida pelo usuário em 15/12 (casas dos alunos e laboratório). Hospedagem: a definir depois
 - GHCR: a organização bloqueia pacotes públicos ("disabled by organization administrators"); depende do dono da org (QUESTIONARIO §0)
@@ -91,12 +94,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-17
-Stopped at: Fase 5 completa; PR #25 aguarda merge
-Next action: testar no celular real por USB e ensaiar a demo
+Stopped at: implantação e DEFESA.md prontos
+Next action: o grupo preenche DEFESA.md (decisão, vídeo, teste de aceitação) e ensaia na máquina da defesa
 Resume file: .paul/phases/05-medicao/05-01-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
-- Branch: paul/plan-05-01
+- Branch: paul/deploy-demo-hospedagem
 - Porta 55432 ocupada por outro projeto nesta máquina: exportar `DB_PORTA=55442` antes de compose/testes
 - Stack inteiro, com `export ATRASO_PUBLICACAO_H=0`: `infra/e2e/subir.sh` + `uv run --package flora-captura python infra/e2e/fluxo.py`; parar os *-trabalhadores (captura, identificacao, catalogo, mapa) antes do pytest local
 Git strategy: branch + PR (main protegida)

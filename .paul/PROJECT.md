@@ -124,7 +124,7 @@ Relações: `registro` 1→N `identificacao` (reidentificação); identificaçã
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Fatia mínima | Funciona ponta a ponta no Docker Compose | `infra/e2e/fluxo.py` e Playwright no job e2e do CI; sem prova em celular real | Achieved |
+| Fatia mínima | Funciona ponta a ponta no Docker Compose | `infra/e2e/fluxo.py` e Playwright no job e2e do CI; celular real testado, segundo o usuário (17/12) | Achieved |
 | CI | Falha quando deve (teste de falha proposital comprova) | Vermelho proposital em vários planos; o último em aa333fe (03-04) | Achieved |
 | Restrições de dados | Declaradas no schema (CHECK/FK/UNIQUE) | `modulos/*/db/migracoes/` | Achieved |
 | Limiar de confiança | Nenhum registro abaixo dele exibido como espécie identificada | CHECK em `identificacao.identificacao`; limiar 0,75 | Achieved |
