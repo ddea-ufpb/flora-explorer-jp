@@ -13,7 +13,7 @@ Aplicação de exploração urbana em quatro módulos independentes (`captura`, 
 ## Current Milestone
 **v0.1 Initial Release** (v0.1.0)
 Status: In progress
-Phases: 3 of 5 complete
+Phases: 4 of 5 complete
 
 ## Phases
 
@@ -23,7 +23,7 @@ Phases: 3 of 5 complete
 | 2 | Captura + Identificação | 4 | Complete | 2026-12-10 |
 | 3 | Catálogo + Mapa + PWA (fatia mínima) | 4 | Complete | 2026-12-17 |
 | 4 | Gamificação + Painel do gestor | TBD | Adiada (fora da entrega de 17/12) | - |
-| 5 | Medição e fechamento | 1 | Planning | - |
+| 5 | Medição e fechamento | 1 | Complete | 2026-12-17 |
 
 ## Phase Details
 
@@ -88,7 +88,7 @@ Phases: 3 of 5 complete
 **Janela:** 16–17/12
 
 **Plans:**
-- [ ] 05-01: Medição oficial dos quatro módulos em stack isolado, relatórios e roteiro de aceitação no celular
+- [x] 05-01: Medição oficial dos quatro módulos em stack isolado, relatórios e roteiro de aceitação no celular
 
 ---
 *Roadmap created: 2026-12-02*

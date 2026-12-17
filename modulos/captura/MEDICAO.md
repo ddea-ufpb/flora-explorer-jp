@@ -50,7 +50,8 @@ provável, mas não foi isolada.
 Num stack novo que passava minutos sem receber foto, todo envio respondia 503: os metadados do
 SeaweedFS ocupavam os 4 volumes permitidos, e não sobrava nenhum para as fotos. Apareceu na primeira
 tentativa desta medição, que foi descartada. Corrigido em `infra/s3/iniciar.sh`, que agora reserva
-volumes para as fotos ao iniciar. Os números acima são de um stack com a mesma reserva, feita pelo `medir.py`.
+volumes para as fotos ao iniciar. Os números acima são de um stack com a mesma reserva, então
+feita pelo `medir.py`.
 
 ## Condições e limites
 

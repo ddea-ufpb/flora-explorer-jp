@@ -10,6 +10,7 @@ arquivo ter tamanho de foto de verdade. Cada usuário envia uma a cada 5 a 15 s.
 import io
 import os
 import random
+import sys
 import uuid
 from datetime import UTC, datetime
 
@@ -20,6 +21,10 @@ from PIL import Image, ImageFilter
 LADOS = (2048, 1536)
 LON, LAT = (-34.87, -34.84), (-7.17, -7.12)  # retângulo inteiro dentro de João Pessoa
 AQUECIMENTO_S = int(os.environ.get("AQUECIMENTO_S", "60"))
+
+
+if os.environ.get("MEDICAO_ISOLADA") != "1":
+    sys.exit("RECUSADO: rode por infra/medicao/medir.py, que usa um stack sem o Pl@ntNet real")
 
 
 def foto_sintetica(semente: int) -> bytes:

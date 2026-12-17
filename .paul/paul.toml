@@ -17,11 +17,11 @@ phases = 5
 [phase]
 number = 5
 name = "Medição e fechamento"
-status = "in_progress"
-plans_completed = 0
+status = "complete"
+plans_completed = 1
 
 [loop]
-position = "PLAN"
+position = "UNIFY"
 plan = "05-01"
 plan_path = "phases/05-medicao/05-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 1
 total_phases = 5
-last_activity = "2026-12-17T12:46:39-03:00"
+last_activity = "2026-12-17T14:38:04-03:00"

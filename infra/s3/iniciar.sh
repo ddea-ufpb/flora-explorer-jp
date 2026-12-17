@@ -63,11 +63,19 @@ done
 # passa alguns minutos sem receber foto eles chegavam a ocupar todos os de -volume.max: daí em diante
 # todo envio falhava ("No writable volumes"). Só na primeira vez: depois os arquivos já existem.
 if ! ls "/data/${FOTOS_BUCKET}"_*.dat >/dev/null 2>&1; then
-  reserva=$(curl -s "http://127.0.0.1:9333/vol/grow?collection=${FOTOS_BUCKET}&count=2" || true)
-  case "$reserva" in
-    *'"count":2'*) echo "volumes reservados para ${FOTOS_BUCKET}" ;;
-    *) echo "SeaweedFS não reservou volumes para as fotos: $reserva" >&2; kill "$SERVIDOR"; exit 1 ;;
-  esac
+  # O volume server pode se registrar no master depois de o filer responder, e o master segura o
+  # pedido até lá: prazo longo, e confere os arquivos antes de repetir, para não reservar em dobro.
+  reservado=""
+  for _ in $(seq 1 15); do
+    reserva=$(curl -s -m 40 "http://127.0.0.1:9333/vol/grow?collection=${FOTOS_BUCKET}&count=2" || true)
+    case "$reserva" in
+      *'"count":2'*) echo "volumes reservados para ${FOTOS_BUCKET}"; reservado=1; break ;;
+    esac
+    if ls "/data/${FOTOS_BUCKET}"_*.dat >/dev/null 2>&1; then reservado=1; break; fi
+    sleep 1
+  done
+  [ -n "$reservado" ] || {
+    echo "SeaweedFS não reservou volumes para as fotos: $reserva" >&2; kill "$SERVIDOR"; exit 1; }
 fi
 
 # Marca de pronto para o healthcheck: servidor no ar, bucket criado e espaço para as fotos.

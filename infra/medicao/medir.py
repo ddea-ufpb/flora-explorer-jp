@@ -26,17 +26,18 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import httpx
 import psycopg
 
 RAIZ = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(RAIZ / "infra" / "demo"), str(RAIZ / "infra" / "db")]
+sys.path.insert(0, str(RAIZ / "infra" / "demo"))
 import carga  # noqa: E402
-from _conexao import database_url  # noqa: E402
 
 PROJETO = "flora-medicao"
 FALSO = "http://plantnet-falso:8000"
+SIMULTANEAS = 10  # o mesmo de compose.yml
 PRAZO_TAREFA_S = 120  # igual nos dois módulos; a hora da tomada é disponivel_em menos isso
 PORTAS = {
     "DB_PORTA": "15442",
@@ -58,13 +59,43 @@ SERVICOS = [
     "mapa",
     "mapa-trabalhadores",
 ]
-AMBIENTE = {**os.environ, **PORTAS, "ATRASO_PUBLICACAO_H": "0", "DEMO_CARGA_SINTETICA": "1"}
-AMBIENTE.pop("DATABASE_URL", None)
-TOKEN = carga.ler_env().get("INTERNO_TOKEN", "")
+ENV = carga.ler_env()
+TOKEN = ENV.get("INTERNO_TOKEN", "")
+# Explícito, e não só DB_PORTA: um DATABASE_URL no .env venceria e levaria a medição, com os
+# TRUNCATE dela, ao banco da demo.
+BANCO = (
+    f"postgresql://postgres:{quote(ENV.get('POSTGRES_PASSWORD', ''), safe='')}"
+    f"@127.0.0.1:{PORTAS['DB_PORTA']}/flora"
+)
+AMBIENTE = {
+    **os.environ,
+    **PORTAS,
+    "DATABASE_URL": BANCO,
+    "ATRASO_PUBLICACAO_H": "0",
+    "DEMO_CARGA_SINTETICA": "1",
+    "MEDICAO_ISOLADA": "1",
+}
 
 
 class Recusado(Exception):
     pass
+
+
+class Invalida(Exception):
+    """A medição terminou, mas contradiz o que deveria provar."""
+
+
+def divergencias(conferencia: dict, esperadas: int, rotulo: str = "") -> list[str]:
+    achados = []
+    if conferencia["concluidas_uma_vez"] != esperadas:
+        achados.append(f"{conferencia['concluidas_uma_vez']} de {esperadas} concluídas uma vez")
+    if conferencia["repetidas"]:
+        achados.append(f"{conferencia['repetidas']} repetidas")
+    if conferencia.get("pico_simultaneas", 0) > SIMULTANEAS:
+        achados.append(f"pico de {conferencia['pico_simultaneas']} chamadas")
+    if conferencia.get("chamadas_ao_falso", esperadas) != esperadas:
+        achados.append(f"{conferencia['chamadas_ao_falso']} chamadas para {esperadas} tarefas")
+    return [f"{rotulo}{a}" for a in achados]
 
 
 def compose(*args: str, projeto: str = PROJETO, **extra) -> subprocess.CompletedProcess:
@@ -94,9 +125,7 @@ def conferir(projeto: str = PROJETO) -> None:
 
 
 def banco() -> psycopg.Connection:
-    os.environ.pop("DATABASE_URL", None)
-    os.environ["DB_PORTA"] = PORTAS["DB_PORTA"]
-    return psycopg.connect(database_url(), autocommit=True)
+    return psycopg.connect(BANCO, autocommit=True)
 
 
 def um(sql: str, *valores):
@@ -151,11 +180,19 @@ class Medicao:
         self.pasta.mkdir(parents=True, exist_ok=True)
         self.aquecimento, self.medindo = (5, 20) if rapido else (60, 300)
 
-    def gravar(self, nome: str, dados: dict) -> None:
+    def gravar(self, nome: str, dados: dict, problemas: list[str] | None = None) -> None:
+        """Guarda o resultado como saiu e só depois acusa o que não fecha."""
         tudo = {"cenario": nome, "em": datetime.now(UTC).isoformat(), **maquina(), **dados}
         texto = json.dumps(tudo, ensure_ascii=False, indent=2, default=str)
         (self.pasta / f"{nome}.json").write_text(texto + "\n", encoding="utf-8")
         print(texto, flush=True)
+        problemas = list(problemas or [])
+        rotas = dados.get("rotas")
+        if rotas is not None and not rotas:
+            problemas.append("nenhum pedido medido")
+        problemas += [f"{r}: {v['falhas']} falhas" for r, v in (rotas or {}).items() if v["falhas"]]
+        if problemas:
+            raise Invalida(f"{nome}: " + "; ".join(problemas))
 
     def locust(self, nome: str, arquivo: str, porta: str, usuarios: int = 20, **extra) -> dict:
         saida = self.pasta / nome
@@ -175,8 +212,11 @@ class Medicao:
         texto = feito.stdout + feito.stderr
         if "descartados" not in texto:
             raise RuntimeError(f"locust não mediu:\n{texto[-3000:]}")
-        for sobra in ("stats_history", "failures", "exceptions"):
-            (self.pasta / f"{nome}_{sobra}.csv").unlink(missing_ok=True)
+        (self.pasta / f"{nome}_stats_history.csv").unlink(missing_ok=True)
+        for sobra in ("failures", "exceptions"):  # só ficam quando têm o que contar
+            caminho = self.pasta / f"{nome}_{sobra}.csv"
+            if caminho.exists() and len(caminho.read_text(encoding="utf-8").splitlines()) <= 1:
+                caminho.unlink()
         rotas = {}
         with open(f"{saida}_stats.csv", encoding="utf-8") as f:
             for linha in csv.DictReader(f):
@@ -247,7 +287,8 @@ class Medicao:
             *corte,
         )
         resultado["conferencia"] = self._conferir_compressao(inicio)
-        self.gravar("captura", resultado)
+        c = resultado["conferencia"]
+        self.gravar("captura", resultado, divergencias(c, c["fotos"]))
 
     def _esvaziar_compressao(self, desde) -> None:
         esperar(
@@ -279,6 +320,7 @@ class Medicao:
 
     def captura_vazao(self) -> None:
         sys.path.insert(0, str(RAIZ / "modulos" / "captura" / "carga"))
+        os.environ["MEDICAO_ISOLADA"] = "1"
         from locustfile import FOTOS, campos
 
         quantas = 40 if self.rapido else 800
@@ -320,7 +362,21 @@ class Medicao:
             )
             print(rodadas[-1], flush=True)
         self._workers("captura-trabalhadores", MED_COMPRESSAO=2)
-        self.gravar("captura-vazao", {"fotos_na_fila": quantas, "rodadas": rodadas})
+        self.gravar(
+            "captura-vazao",
+            {"fotos_na_fila": quantas, "rodadas": rodadas},
+            self._problemas_das_rodadas(rodadas, lambda _: quantas),
+        )
+
+    @staticmethod
+    def _problemas_das_rodadas(rodadas: list[dict], esperadas) -> list[str]:
+        problemas = []
+        for r in rodadas:
+            rotulo, n = f"{r['workers']} workers: ", esperadas(r["workers"])
+            problemas += divergencias(r["conferencia"], n, rotulo)
+            if r["soma_dos_workers"] != n:
+                problemas.append(f"{rotulo}os workers fizeram {r['soma_dos_workers']} de {n}")
+        return problemas
 
     # --- identificação --------------------------------------------------------------------------
 
@@ -420,7 +476,7 @@ class Medicao:
         rodadas = []
         por_worker = 5 if self.rapido else 60  # perto de 2 min por rodada, com 2 s por chamada
         for workers in (1, 2, 4, 16):
-            quantas = por_worker * min(workers, 10)
+            quantas = por_worker * min(workers, SIMULTANEAS)
             self._enfileirar(self._fila_nova(quantas))
             self._workers("identificacao-trabalhadores", MED_IDENTIFICACAO=workers)
             conferir()
@@ -445,7 +501,11 @@ class Medicao:
             )
             print(rodadas[-1], flush=True)
         self._workers("identificacao-trabalhadores", MED_IDENTIFICACAO=2)
-        self.gravar("identificacao", {"latencia_do_falso_s": [1, 3], "rodadas": rodadas})
+        self.gravar(
+            "identificacao",
+            {"latencia_do_falso_s": [1, 3], "rodadas": rodadas},
+            self._problemas_das_rodadas(rodadas, lambda w: por_worker * min(w, SIMULTANEAS)),
+        )
 
     def identificacao_chegada(self) -> None:
         """Chegada constante, como no uso: 2 workers (o do Compose) e uma foto a cada 2 s."""
@@ -455,6 +515,7 @@ class Medicao:
         conferir()
         self._enfileirar(tarefas, intervalo)
         self._esvaziar_identificacao(120)
+        conferencia = self._conferir_identificacao()
         self.gravar(
             "identificacao-chegada",
             {
@@ -462,8 +523,9 @@ class Medicao:
                 "intervalo_s": intervalo,
                 "latencia_do_falso_s": [1, 3],
                 "fila_ate_resultado_s": percentis(self._FILA_ATE_RESULTADO),
-                "conferencia": self._conferir_identificacao(),
+                "conferencia": conferencia,
             },
+            divergencias(conferencia, quantas),
         )
 
     def orcamento(self) -> None:
@@ -500,24 +562,13 @@ class Medicao:
                 "primeira_retomada": para,
                 "conferencia": conferencia,
             },
+            divergencias(conferencia, orcamento)
+            + ([] if usados == orcamento else [f"{usados} usados de {orcamento}"]),
         )
-
-
-def reservar_fotos() -> None:
-    """Reserva volumes do SeaweedFS para as fotos.
-
-    Com -volume.max=4 (infra/s3/iniciar.sh), os metadados tomam os quatro em cerca de 5 min sem
-    nenhuma foto, e daí em diante todo envio responde 503.
-    """
-    roteiro = 'curl -sf "http://127.0.0.1:9333/vol/grow?collection=$FOTOS_BUCKET&count=2"'
-    feito = json.loads(compose("exec", "-T", "s3", "sh", "-c", roteiro).stdout or "{}")
-    if feito.get("count") != 2:
-        raise RuntimeError(f"o SeaweedFS não reservou volume para as fotos: {feito}")
 
 
 def subir() -> None:
     compose("up", "-d", "--wait", "db", "s3")
-    reservar_fotos()
     for roteiro in ("migrar.py", "carregar_seeds.py"):
         subprocess.run([sys.executable, f"infra/db/{roteiro}"], cwd=RAIZ, env=AMBIENTE, check=True)
     compose("up", "-d", "--build", "--wait", *SERVICOS)
@@ -577,6 +628,9 @@ def main() -> int:
     except Recusado as erro:
         print(f"RECUSADO: {erro}", file=sys.stderr)
         return 1
+    except Invalida as erro:
+        print(f"MEDIÇÃO INVÁLIDA: {erro}", file=sys.stderr)
+        return 2
     return 0
 
 

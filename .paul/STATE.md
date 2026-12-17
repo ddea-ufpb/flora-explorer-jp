@@ -11,27 +11,28 @@ about: "Flora Explorer JP"
 See: .paul/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Moradores de João Pessoa descobrem e registram a flora da rua com o celular; os registros viram catálogo coletivo e mapa de incidência (nativas × exóticas/invasoras) útil para gestores ambientais.
-**Current focus:** v0.1 — Phases 2 e 3 completas; Phase 5: 05-01 (medição) planejado. Phase 4 fora da entrega de 17/12
+**Current focus:** v0.1 — Phases 2 e 3 completas; Phase 5 completa (medição). Phase 4 fora da entrega de 17/12
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 5 of 5 (Medição e fechamento) — Planning
-Plan: 05-01 (medição) — created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-17 — plano 05-01 criado
+Phase: 5 of 5 (Medição e fechamento) — Complete (1 of 1 plan)
+Plan: 05-01 (medição) — completo, loop fechado
+Status: Entrega de 17/12 pronta, exceto o teste em celular real
+Last activity: 2026-12-17 — plano 05-01 executado e fechado (PR #25)
 
 Progress:
-- Milestone: [██████░░░░] 60%
+- Milestone: [████████░░] 80% (a Phase 4 foi adiada)
 - Phase 2: [██████████] 100%
 - Phase 3: [██████████] 100%
+- Phase 5: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval - 05-01]
+  ✓        ✓        ✓     [Loop complete - 05-01]
 ```
 
 ## Accumulated Context
@@ -64,6 +65,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 03-03: token de sessão no IndexedDB, não no localStorage (o service worker precisa dele); nginx com lista de rotas permitidas; confirmação sem mapa; Playwright das telas 1–4 adiantado do 03-04
 - 03-03: visual aprovado pelo usuário pelas imagens; teste no celular (AC-8) não feito, seguimos sem ele por decisão dele em 15/12
 - 03-04: trava própria para a sessão; uma leitura recusada não troca a sessão da pessoa; só os tiles do OpenStreetMap levam Referer; e2e com a carga da demo e sem internet
+- 05-01: medição só no stack `flora-medicao`, que recusa identificador que não seja o plantnet-falso; SeaweedFS reserva volumes para as fotos ao iniciar
 
 ### Deferred Issues
 - Scripts de infra conectam como superusuário + SET ROLE; trocar por conexão direta `<m>_app` antes de banco persistente compartilhado (/security-review 01-02). A API da captura já conecta direto como `captura_app`
@@ -76,7 +78,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Pytest local divide o banco com os workers do Compose: banco de teste separado se incomodar (02-04)
 - `test_concorrencia` do catálogo: 1 falha não explicada em 15/12, seguida de 122 rodadas limpas; guardar a saída se voltar
 - Mapa: consulta contínua estima a hora de uma captura anônima; lotes diários resolveriam (decisão do grupo, /security-review 03-02)
-- Mapa: leituras isoladas de cerca de 2 s no baseline, causa não investigada (Fase 5)
+- Mapa: leituras isoladas de cerca de 2 s só no encerramento do Locust (05-01); não isolado com outra ferramenta
 - PWA nunca aberta num celular real (AC-8 do 03-03): testar antes da defesa, pelo túnel ou por USB com `adb reverse`
 
 ### Blockers/Concerns
@@ -89,9 +91,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-17
-Stopped at: plano 05-01 criado
-Next action: aprovar o plano e rodar /paul:apply .paul/phases/05-medicao/05-01-PLAN.md
-Resume file: .paul/phases/05-medicao/05-01-PLAN.md
+Stopped at: Fase 5 completa; PR #25 aguarda merge
+Next action: testar no celular real por USB e ensaiar a demo
+Resume file: .paul/phases/05-medicao/05-01-SUMMARY.md
 Resume context:
 - main protegida: todo commit (inclusive PAUL) entra por PR com ci-ok verde; merge só com aprovação do usuário
 - Branch: paul/plan-05-01
