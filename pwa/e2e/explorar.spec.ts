@@ -14,7 +14,7 @@ test('da foto ao mapa, pelas 7 telas', async ({ page, pedidosFora }) => {
   await page.getByRole('link', { name: 'Voltar' }).click()
 
   await page.getByRole('link', { name: 'Catálogo' }).click()
-  await expect(page.getByRole('heading', { name: '1 espécie descoberta' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Prova de vermelho' })).toBeVisible()
   await conferirTela(page, '21-minhas')
   await page.getByRole('link', { name: /Ver minha foto/ }).click()
   await expect(page.getByRole('img', { name: /^Sua foto de/ })).toBeVisible()
