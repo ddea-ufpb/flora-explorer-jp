@@ -216,3 +216,10 @@ action = "unify"
 phase = 5
 plan = "05-01"
 at = "2026-12-17T14:38:04-03:00"
+
+[[entry]]
+action = "decision"
+phase = 3
+plan = "03-03"
+at = "2026-12-19T10:04:37-03:00"
+summary = "Recusa da sugestão (a) do QUESTIONARIO-FASE3 0.2 (Cloudflare Tunnel com domínio e endereço separado para fotos): foto na mesma origem do app, nginx repassa /<bucket>/ ao S3 preservando o Host. Defesa: DEFESA.md, seção 1."

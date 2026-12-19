@@ -79,8 +79,12 @@ services:
     pull_policy: always
     command: ["python", "-m", "flora_captura.trabalhadores", "--compressao", "2", "--saida", "1"]
     environment: *ambiente-captura
+    # Sem HTTP para checar: saudável = processo vivo. "disable: true" quebra o "up --wait" do Compose 2.40.
     healthcheck:
-      disable: true
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     depends_on:
       captura:
         condition: service_healthy
@@ -117,8 +121,12 @@ services:
     pull_policy: always
     command: ["python", "-m", "flora_identificacao.trabalhadores", "--identificacao", "2", "--saida", "1"]
     environment: *ambiente-identificacao
+    # Sem HTTP para checar: saudável = processo vivo. "disable: true" quebra o "up --wait" do Compose 2.40.
     healthcheck:
-      disable: true
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     depends_on:
       identificacao:
         condition: service_healthy
@@ -163,8 +171,12 @@ services:
     pull_policy: always
     command: ["python", "-m", "flora_catalogo.trabalhadores", "--eventos", "2"]
     environment: *ambiente-catalogo
+    # Sem HTTP para checar: saudável = processo vivo. "disable: true" quebra o "up --wait" do Compose 2.40.
     healthcheck:
-      disable: true
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     depends_on:
       catalogo:
         condition: service_healthy
@@ -195,8 +207,12 @@ services:
     pull_policy: always
     command: ["python", "-m", "flora_mapa.trabalhadores", "--eventos", "2"]
     environment: *ambiente-mapa
+    # Sem HTTP para checar: saudável = processo vivo. "disable: true" quebra o "up --wait" do Compose 2.40.
     healthcheck:
-      disable: true
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     depends_on:
       mapa:
         condition: service_healthy
