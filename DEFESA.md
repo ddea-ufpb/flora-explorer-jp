@@ -93,9 +93,15 @@ Gravem a tela do celular, sem mostrar chave, `.env`, rosto, casa nem notificaç�
 5. mapa, com o aviso de demonstração;
 6. se der, modo avião: a foto espera em Envios e segue quando a rede volta.
 
-O vídeo não vai para o repositório se mostrar pessoas ou endereço. **Onde está:** ____
+O vídeo não vai para o repositório se mostrar pessoas ou endereço. **Onde está:** enviado ao professor por
+mensagem privada (1min30, gravado no celular com o Pl@ntNet real). Na cópia enviada, a latitude, a longitude
+e o endereço do túnel estão borrados; o original fica só com o grupo. Mostra os passos 1 a 5; o modo avião
+(passo 6) ficou de fora.
 
 ## 4. Teste de aceitação com alguém de fora
+
+**Situação:** combinado com o professor que o teste será aplicado presencialmente, com ele. A folha abaixo
+fica em branco até lá: nenhum resultado foi preenchido antes do teste.
 
 Entreguem o celular com o app aberto e leiam só a tarefa. Não ajudem: anotem onde a pessoa para. Digam antes
 que o app guarda a foto e o local, e que ela pode apagar o registro. Usem só as iniciais.
