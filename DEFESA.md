@@ -38,7 +38,18 @@ com a fonte. Escolham a que vocês de fato discutiram e conseguem defender na ar
 - **Cuidado:** a decisão foi tomada com o professor em 06/12, e o grupo aceitou o limiar inicial sugerido.
 - **Fonte:** `QUESTIONARIO.md`, 4.2; `modulos/identificacao/gabarito/respostas/README.md`.
 
-**Decisão escolhida:** ____  **Por que recusamos, nas nossas palavras:** ____
+**Decisão escolhida:** A, foto no mesmo endereço do app, sem domínio próprio.
+
+**Por que recusamos, nas nossas palavras:** A sugestão (a) partia de um recurso que não temos: um
+domínio. Comprar um só para a apresentação prenderia a demo a um gasto e a um DNS que nenhum de nós
+administra. E as opções sem domínio que o próprio questionário listava deixavam a foto sem carregar. Em vez
+de abrir mão da foto ou da privacidade, mudamos o caminho: a URL assinada aponta para o mesmo endereço do
+app, e o nginx repassa `/<bucket>/` ao depósito preservando o `Host`, só com `GET`. Assim a assinatura
+continua valendo e o depósito continua privado. Na prática, a decisão também nos protegeu: o túnel
+nomeado com DNS nem resolveu no teste (erro 1016), e com um endereço só o túnel rápido e o cabo USB
+servem igualmente. O custo que aceitamos é que a foto depende do endereço configurado em
+`S3_ENDPOINT_PUBLICO`: aberto por `localhost`, ou se o túnel mudar de endereço sem ajustar o `.env`, o
+app não mostra a foto.
 
 Depois da escolha, registrem-na em `.paul/ledger.toml`, como promete a resposta 8.3.
 
